@@ -24,7 +24,30 @@ one, over the integration theory of *Integration in algebraically closed valued 
   `vol_τ(I) = 𝐥`, `vol_τ(K) = 𝐥𝐪² + 𝐪 - 𝐪⁻¹`, the identity `𝐥 = 𝐪 - 𝐪⁻¹` in `KRC`, and the
   construction of the Iwahori–Hecke algebra (its algebra laws are not proved).
 
-The other sections are not yet in this repository.
+**Section 3 (Integrable functions)** is formalized in the library `FourierSection3` (entry point
+`FourierSection3.Library`). There is no `sorry`, and every declaration depends only on the axioms
+`propext`, `Classical.choice` and `Quot.sound`. It contains:
+
+* `fn^b(Ω)`, `fn^b(VF/𝒪)` and `KCC = fn^b(Ω)/fn^b(VF/𝒪)`, a commutative `KRC`-algebra under the
+  normalized convolution; `KRC → KCC` is injective, and `ω ↦ e_ω` is a homomorphism
+  `Ω(S) → KCC^×`, injective when `KRC ≠ 0` (an explicit hypothesis);
+* Lemma 3.1, for any definable family of pairwise disjoint balls (the definability of the map to
+  `Γ^l` is assumed fibre by fibre, over `S⟨γ⟩`); Lemma 3.3 for `fn(VF)^𝔐` and `fn(VF)^𝒪`; Lemma 3.4;
+  and Theorem 3.5 as a ring isomorphism `fn(K)[Ω]/(fn¹(K)[Ω] + 𝒜) ≅ fn^b(Ω)/fn^b(VF/𝒪)` induced
+  by `ρ`, the product of the quotient being induced by the convolution on `VF²`;
+* integrable functions on `VF^{m+1}` and their `KCC`-linear integral (Proposition 3.9), the
+  Fubini property (Proposition 3.11), the change of variables for permutations, translations and
+  linear maps of determinant `±1`, Lemma 3.14 for open polydiscs, and the convolution of integrable
+  functions on `VF^{m+1}` (Proposition 3.16, Corollary 3.17);
+* Lemma 3.15 (the averaging formula), **conditional** on the identity `𝐨_γ 𝐜_{-γ} = 1` for
+  `γ ∈ Γ(S)`, which enters as an explicit hypothesis; Section 2 gives it only for `γ = v(c)` with
+  `c` a unit of `RV(S)`.
+
+Not yet formalized in Section 3: Lemma 3.3 for `fn(VF^×)^{1+𝔐}`, the change of variables for an
+arbitrary definable bijection, and Proposition 3.16 and Corollary 3.17 for groups other than
+`VF^{m+1}`.
+
+Sections 4–7 are placeholders: their libraries are in the repository but contain no results yet.
 
 ## Layout
 
@@ -45,10 +68,12 @@ Lean 4.35.0 and the dependency revisions in `lakefile.toml`.
 
 ```sh
 lake build FourierSection2
+lake build FourierSection3
+lake build
 ```
 
-The default target `FourierACVF` imports every section and builds once all of them are in the
-repository.
+The default target `FourierACVF` imports the entry point of every section, including the
+placeholders of sections 4–7, so `lake build` builds the whole project.
 
 ## License
 
