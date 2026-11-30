@@ -61,6 +61,17 @@ import FourierSection3.IfnCoV
 import FourierSection3.T35Fn1Ideal
 import FourierSection3.IfnModule
 import FourierSection3.CharacterIntegralsG
+import FourierSection3.Codes
+import FourierSection3.ValueWitness
+import FourierSection3.Uniformize
+import FourierSection3.PairConstancy
+import FourierSection3.DiscFamilies
+import FourierSection3.DefinableRadius
+import FourierSection3.CodeEquality
+import FourierSection3.RecenterFamily
+import FourierSection3.UniformLemma33
+import FourierSection3.LastBoundBase
+import FourierSection3.OODecomposition
 
 /-!
 # Section 3: Integrable functions
@@ -170,4 +181,27 @@ over Section 2 (`FourierSection2`) and the pinned `integration_in_acvf`.
   `KCC`-linear (`integralIfnKCC`), Proposition 3.9.
 * `FourierSection3.CharacterIntegralsG`: Lemma 3.14 for every polydisc, open, closed or mixed
   (`lemma_3_14_inside_gen`, `lemma_3_14_outside_gen`).
+
+Definable families (inputs of Lemma B, of the definable radius `ι_f` and of Lemma 4.8):
+* `FourierSection3.Codes`: the code of a term at a point (the fibre of its density graph), a
+  definable function into `P(RV^m)` in the format of *Special transformations*, Lemma 8.9
+  (`code`, `codeGraph`, `codeGraph_definable`, `rvFibre_codeGraph`); equal codes give equal values
+  (`krcExt_krcValue_eq_of_code`, `CodesEq`, `krcExt_value_eq_of_codesEq`).
+* `FourierSection3.ValueWitness`: the points where two functions have equal values form a union of
+  definable sets (`fn_value_eq_iff_valid`), with compactness (`fn_eq_on_definable_base`).
+* `FourierSection3.Uniformize`: fibres at parameters, promotion of sets definable over `S⟨c⟩` to
+  families over `S`, and gluing by compactness (`uniformize`).
+* `FourierSection3.PairConstancy`, `DiscFamilies`, `DefinableRadius`: constancy `f(x) = f(x')` in
+  `KCC_{x,x'}` (`PairConst`), witnessed by formulas (`pairEq_iff_valid`); a definable radius of
+  constancy (`exists_definable_radius`) and, at a definable point, a radius in `Γ(S)`
+  (`exists_base_radius`).
+* `FourierSection3.CodeEquality`, `RecenterFamily`, `UniformLemma33`: Lemma 3.3 uniformly in a
+  parameter: an `𝔐`-invariant function has a representative whose codes are constant on the cosets
+  of `𝔐` in the last coordinate (`exists_mm_codes`).
+* `FourierSection3.LastBoundBase`: a support bound in the last coordinate can be taken in `Γ(S)`
+  (`exists_lastBound_base`, `exists_lastBound_base_of_mem`).
+* `FourierSection3.OODecomposition`: Lemma 3.4 uniformly in a parameter: the restriction of an
+  integrable function to its `𝒪`-exceptional set, a finite union of cosets of `𝒪` at each parameter,
+  has the same class in `ifn` (`exists_ooDecomposition`); normalized representatives
+  (`exists_normal_rep`); equal codes give constancy (`pairConst_of_codesEq`).
 -/
