@@ -8,6 +8,23 @@ one, over the integration theory of *Integration in algebraically closed valued 
 ([arXiv:0809.0473v2](https://arxiv.org/abs/0809.0473v2)), formalized in
 [integration-in-ACVF](https://github.com/daviddhilbert/integration-in-ACVF).
 
+## Sections 2–4 are being redone
+
+The coefficient ring `KRC` used in Sections 2–4 is built, as in the paper, from the classes of all
+definable sets with volume forms. That ring is the zero ring: the form `rv(x)⁻¹` on the bounded
+set `𝔐 ∖ {0}` makes `𝐨₀𝐜₀ = 0`, and inverting `√(𝐜₀𝐨₀)` then gives `1 = 0`. This is proved in
+Lean, for every base, as `FourierSection2.Setting.subsingleton_KRC : Subsingleton S.KRC`, in the
+module `FourierSection2.KRCZero`. So the results of Sections 2–4 listed below compile and are
+correct, but every statement in `KRC`, and in `KCC`, which is built from it, holds trivially.
+
+Sections 2–4 are being redone over the bounded objects of Forey and Yin, *Bounded integral and
+motivic Milnor fiber*, formalized in [diamond-integral](https://github.com/daviddhilbert/diamond-integral).
+These are bounded, locally constant definable sets, with volume forms valued in `Γ` and morphisms
+that are bijections everywhere. In that setting `KRC ≠ 0` holds, by an argument that is being formalized. Functions and integrals are
+restricted to bounded families that are locally constant at a definable radius, which is the
+motivic counterpart of Schwartz–Bruhat functions. The list below describes the current code until
+the new version replaces it.
+
 ## Status
 
 **Section 2 (Preliminaries)** is formalized in the library `FourierSection2` (entry point
