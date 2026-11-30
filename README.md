@@ -42,7 +42,11 @@ one, over the integration theory of *Integration in algebraically closed valued 
   for every `Γ`-definable bijection, Lemma 3.14 for open, closed and mixed polydiscs, and the
   convolution of integrable functions on a definable subgroup of `VF^{m+1}` (Proposition 3.16,
   Corollary 3.17);
-* the identity `𝐨_γ 𝐜_{-γ} = 1` for `γ ∈ Γ(S)`, and Lemma 3.15 (the averaging formula).
+* the identity `𝐨_γ 𝐜_{-γ} = 1` for `γ ∈ Γ(S)`, and Lemma 3.15 (the averaging formula);
+* definable families, the inputs of Lemma B and of Definition 4.5: the codes of representatives as
+  definable functions into `P(RV^m)`, equal codes giving equal values; Lemmas 3.3 and 3.4
+  uniformly in a parameter (by compactness), and support bounds with a radius in `Γ(S)`;
+  constancy of `KCC`-valued functions witnessed by formulas, and a definable radius of constancy.
 
 Sections 4–7 are placeholders: their libraries are in the repository but contain no results yet.
 
