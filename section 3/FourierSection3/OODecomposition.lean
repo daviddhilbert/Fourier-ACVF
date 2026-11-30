@@ -214,17 +214,20 @@ theorem snoc_eq_of_lastInv {x x' : Fin (m+1+1) → VFType (M := M)} (e : VFType 
 
 variable (S)
 
-/-- **The decomposition of Lemma 3.4, uniformly in the parameter.** -/
-theorem exists_ooDecomposition (F : S.Fn (m+1)) (hF : F ∈ intRepSubmodule S m) :
-    ∃ (E : Set (Fin (m+1+1) → M)) (hE : DefinableOverBase S.base (fun _ => .vf) E),
-      (∀ (a : Fin (m+1) → VFType (M := M)) (d d' : VFType (M := M)), d - d' ∈ OOset →
-        (Fin.snoc (vfValues a) d.val ∈ E ↔ Fin.snoc (vfValues a) d'.val ∈ E)) ∧
+/-- **The decomposition of Lemma 3.4 for a given representative** with codes constant on the cosets
+of `𝔐`: the exceptional set `E` of its terms. -/
+theorem ooDecomposition_of_rep (F : S.Fn (m+1)) (hF : F ∈ intRepSubmodule S m) (P : S.FRep (m+1))
+    (hP : (⟦P⟧ : S.Fn (m+1)) = F)
+    (hcodes : ∀ (a : Fin (m+1) → VFType (M := M)) (d d' : VFType (M := M)), d - d' ∈ MMset →
+      CodesEq S P (Fin.snoc a d) (Fin.snoc a d')) :
+    (∀ (a : Fin (m+1) → VFType (M := M)) (d d' : VFType (M := M)), d - d' ∈ OOset →
+        (Fin.snoc (vfValues a) d.val ∈ ooBadSet S (P.pos ++ P.neg) ↔
+          Fin.snoc (vfValues a) d'.val ∈ ooBadSet S (P.pos ++ P.neg))) ∧
       (∀ a : Fin (m+1) → VFType (M := M), ∃ Fs : Finset (VFType (M := M)), ∀ d : VFType (M := M),
-        Fin.snoc (vfValues a) d.val ∈ E → ∃ c ∈ Fs, d - c ∈ OOset) ∧
-      restrictFn S (rawVFSet S E hE) F ∈ intRepSubmodule S m ∧
-      LastInv S OOset (restrictFn S (rawVFSet S E hE) F - F) := by
+        Fin.snoc (vfValues a) d.val ∈ ooBadSet S (P.pos ++ P.neg) → ∃ c ∈ Fs, d - c ∈ OOset) ∧
+      restrictFn S (rawVFSet S (ooBadSet S (P.pos ++ P.neg)) (ooBadSet_definable S _)) F ∈ intRepSubmodule S m ∧
+      LastInv S OOset (restrictFn S (rawVFSet S (ooBadSet S (P.pos ++ P.neg)) (ooBadSet_definable S _)) F - F) := by
   obtain ⟨hmm, γ, hγ⟩ := hF
-  obtain ⟨P, hP, hcodes⟩ := exists_mm_codes S F hmm
   let L := P.pos ++ P.neg
   let E := ooBadSet S L
   let hE := ooBadSet_definable S L
@@ -245,7 +248,7 @@ theorem exists_ooDecomposition (F : S.Fn (m+1)) (hF : F ∈ intRepSubmodule S m)
       show (fun i : Fin (m+1) => x' i.castSucc) = fun i : Fin (m+1) => x i.castSucc from funext hin]
     apply hinv
     rw [sub_sub_cancel]; exact he
-  refine ⟨E, hE, hinv, fun a => ooBadSet_finite L a, ⟨?_, γ, ?_⟩, ?_⟩
+  refine ⟨hinv, fun a => ooBadSet_finite L a, ⟨?_, γ, ?_⟩, ?_⟩
   · -- `𝔐`-invariance
     intro x x' e he hin hlast h h'
     have hD := hDshift x x' e (MMset_subset_OOset he) hin hlast
@@ -292,6 +295,18 @@ theorem exists_ooDecomposition (F : S.Fn (m+1)) (hF : F ∈ intRepSubmodule S m)
           (congrArg (krcExt h') (hFP x')).symm)
       exact (congrArg (krcExt h) e1).trans ((map_neg _ _).trans ((congrArg Neg.neg key).trans
         ((map_neg _ _).symm.trans (congrArg (krcExt h') e2.symm))))
+
+/-- **The decomposition of Lemma 3.4, uniformly in the parameter.** -/
+theorem exists_ooDecomposition (F : S.Fn (m+1)) (hF : F ∈ intRepSubmodule S m) :
+    ∃ (E : Set (Fin (m+1+1) → M)) (hE : DefinableOverBase S.base (fun _ => .vf) E),
+      (∀ (a : Fin (m+1) → VFType (M := M)) (d d' : VFType (M := M)), d - d' ∈ OOset →
+        (Fin.snoc (vfValues a) d.val ∈ E ↔ Fin.snoc (vfValues a) d'.val ∈ E)) ∧
+      (∀ a : Fin (m+1) → VFType (M := M), ∃ Fs : Finset (VFType (M := M)), ∀ d : VFType (M := M),
+        Fin.snoc (vfValues a) d.val ∈ E → ∃ c ∈ Fs, d - c ∈ OOset) ∧
+      restrictFn S (rawVFSet S E hE) F ∈ intRepSubmodule S m ∧
+      LastInv S OOset (restrictFn S (rawVFSet S E hE) F - F) := by
+  obtain ⟨P, hP, hcodes⟩ := exists_mm_codes S F hF.1
+  exact ⟨_, ooBadSet_definable S (P.pos ++ P.neg), ooDecomposition_of_rep S F hF P hP hcodes⟩
 
 /-- **A normalized representative** of an integrable function: its codes are constant on the cosets of
 `𝔐` in the last coordinate, and it vanishes outside `VF^{m+1} × 𝔬(0, δ)` with `δ ∈ Γ(S)`. -/

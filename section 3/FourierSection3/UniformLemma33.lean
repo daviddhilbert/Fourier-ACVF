@@ -374,19 +374,16 @@ def CentreFamily.recenterMap : GPointMap S (m+1) (m+1) :=
 
 /-! ### Lemma 3.3 uniformly in a parameter -/
 
-variable (S) in
-/-- **Lemma 3.3, uniformly in a parameter.** A function on `VF^{m+1} × VF` that is `𝔐`-invariant in
-the last coordinate has a representative whose codes at `(a, d)` and `(a, d')` coincide whenever
-`d - d' ∈ 𝔐`. -/
-theorem exists_mm_codes (F : S.Fn (m+1)) (hF : LastInv S MMset F) :
-    ∃ P : S.FRep (m+1), (⟦P⟧ : S.Fn (m+1)) = F ∧
+/-- **Recentering along a family of centre relations**: the pullback has the same values and codes
+constant on the cosets of `𝔐`. -/
+theorem mm_codes_of_family (F : S.Fn (m+1)) (hF : LastInv S MMset F) (Q : S.FRep (m+1))
+    (hQ : (⟦Q⟧ : S.Fn (m+1)) = F) (K : CentreFamily (Q.pos ++ Q.neg)) :
+    (⟦frepGPull K.recenterMap Q⟧ : S.Fn (m+1)) = F ∧
       ∀ (a : Fin (m+1) → VFType (M := M)) (d d' : VFType (M := M)), d - d' ∈ MMset →
-        CodesEq S P (Fin.snoc a d) (Fin.snoc a d') := by
-  obtain ⟨Q, hQ⟩ := Quotient.exists_rep F
+        CodesEq S (frepGPull K.recenterMap Q) (Fin.snoc a d) (Fin.snoc a d') := by
   let L := Q.pos ++ Q.neg
-  obtain ⟨K⟩ := CentreFamily.exists L
   let θ := K.recenterMap
-  refine ⟨frepGPull θ Q, ?_, ?_⟩
+  refine ⟨?_, ?_⟩
   · -- the values
     rw [← hQ]
     apply Quotient.sound
@@ -464,5 +461,17 @@ theorem exists_mm_codes (F : S.Fn (m+1)) (hF : LastInv S MMset F) :
       rw [e1, e2]
       by_contra hne
       exact h (K.of_bad a d ((mem_mmBadSet L a d).mpr ⟨d', hdd', G, hG, hne⟩))
+
+variable (S) in
+/-- **Lemma 3.3, uniformly in a parameter.** A function on `VF^{m+1} × VF` that is `𝔐`-invariant in
+the last coordinate has a representative whose codes at `(a, d)` and `(a, d')` coincide whenever
+`d - d' ∈ 𝔐`. -/
+theorem exists_mm_codes (F : S.Fn (m+1)) (hF : LastInv S MMset F) :
+    ∃ P : S.FRep (m+1), (⟦P⟧ : S.Fn (m+1)) = F ∧
+      ∀ (a : Fin (m+1) → VFType (M := M)) (d d' : VFType (M := M)), d - d' ∈ MMset →
+        CodesEq S P (Fin.snoc a d) (Fin.snoc a d') := by
+  obtain ⟨Q, hQ⟩ := Quotient.exists_rep F
+  obtain ⟨K⟩ := CentreFamily.exists (Q.pos ++ Q.neg)
+  exact ⟨_, mm_codes_of_family F hF Q hQ K⟩
 
 end FourierSection3

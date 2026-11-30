@@ -48,7 +48,23 @@ one, over the integration theory of *Integration in algebraically closed valued 
   uniformly in a parameter (by compactness), and support bounds with a radius in `Γ(S)`;
   constancy of `KCC`-valued functions witnessed by formulas, and a definable radius of constancy.
 
-Sections 4–7 are placeholders: their libraries are in the repository but contain no results yet.
+**Section 4 (Integration with an additive character)** is formalized in the library `FourierSection4`
+(entry point `FourierSection4.Library`). There is no `sorry`, and every declaration depends only on
+the axioms `propext`, `Classical.choice` and `Quot.sound`. It contains:
+
+* the Fourier transform of bounded integrable functions (Lemma 4.2, Remark 4.3), its `KCC`-linearity,
+  and the convolution formula (Proposition 4.4);
+* the radius of local constancy `ι_f` (Definition 4.5) on any definable set, and Lemma 4.8;
+* Lemma B of Section 7: a function with values in `KCC` is locally constant off a definable set of
+  lower dimension, with a definable `𝔬`-partition; also with parameters in `Γ^l`, coded by points
+  of `VF^l` on which the representative depends only through `rv`;
+* the Fourier inversion formula (Theorem 4.6) at every point of local constancy, hence off a
+  definable set of lower dimension;
+* the Schwartz–Bruhat space `𝒮_n` (Definition 4.7, with a uniform radius of constancy in `Γ(S)`;
+  the pointwise form of the paper is shown to give the same space), Lemma 4.9, Proposition 4.10,
+  Corollaries 4.11 and 4.12, and the Plancherel formula (Theorem 4.13) for `f, f̂, g ∈ ifn^b`.
+
+Sections 5–7 are placeholders: their libraries are in the repository but contain no results yet.
 
 ## Layout
 
@@ -70,11 +86,19 @@ Lean 4.35.0 and the dependency revisions in `lakefile.toml`.
 ```sh
 lake build FourierSection2
 lake build FourierSection3
+lake build FourierSection4
 lake build
 ```
 
 The default target `FourierACVF` imports the entry point of every section, including the
-placeholders of sections 4–7, so `lake build` builds the whole project.
+placeholders of sections 5–7, so `lake build` builds the whole project.
+
+## Continuous integration
+
+The workflow `.github/workflows/lean.yml` builds the whole project on every push to `main`
+and checks with `verification/AxiomAudit.lean` that every theorem and definition of the
+libraries `FourierSection2`–`FourierSection7` depends only on `propext`, `Classical.choice` and
+`Quot.sound` (so in particular uses no `sorry`).
 
 ## License
 

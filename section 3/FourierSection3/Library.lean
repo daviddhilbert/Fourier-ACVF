@@ -72,6 +72,14 @@ import FourierSection3.RecenterFamily
 import FourierSection3.UniformLemma33
 import FourierSection3.LastBoundBase
 import FourierSection3.OODecomposition
+import FourierSection3.Restriction
+import FourierSection3.OODecompositionCodes
+import FourierSection3.UniformizeMixed
+import FourierSection3.GammaCosetUnion
+import FourierSection3.CentresGeneric
+import FourierSection3.PhiCodes
+import FourierSection3.UniformLemma33Inv
+import FourierSection3.UniformCosetBound
 
 /-!
 # Section 3: Integrable functions
@@ -204,4 +212,22 @@ Definable families (inputs of Lemma B, of the definable radius `ι_f` and of Lem
   integrable function to its `𝒪`-exceptional set, a finite union of cosets of `𝒪` at each parameter,
   has the same class in `ifn` (`exists_ooDecomposition`); normalized representatives
   (`exists_normal_rep`); equal codes give constancy (`pairConst_of_codesEq`).
+* `FourierSection3.Restriction`: restriction of representatives to a definable set, with codes empty
+  off the set (`resFRep`, `mk_resFRep`, `code_resFRep_not_mem`, `codesEq_resFRep`).
+* `FourierSection3.OODecompositionCodes`: the decomposition of Lemma 3.4 uniformly in a parameter, with
+  codes empty off a finite union of cosets of `𝒪` (`exists_ooDecomposition_codes`).
+* `FourierSection3.UniformizeMixed`: gluing by compactness over parameters with `RV` coordinates
+  (`uniformizeMixed`); values of codes of the base are definable `Γ`-points (`gammaClosure_cval`,
+  `definable_of_gamma_codes`).
+* `FourierSection3.GammaCosetUnion`: over `RV`-parameters, a union of `𝒪`-invariant finite unions of
+  cosets of `𝒪` is a finite union of cosets of `𝒪` (`finite_cosets_over_rv`).
+* `FourierSection3.CentresGeneric`: centres of the exceptional cosets of a finite list of definable
+  functions `VF → P(RV^k)` (`cRelF`).
+* `FourierSection3.PhiCodes`, `UniformLemma33Inv`: for `Γ`-parameters coded by a block `c` of `VF`
+  coordinates, representatives whose codes depend on `c` only through `rv(c)` (`RvInv`); the
+  normalizations of Lemmas 3.3 and 3.4 keep this property (`exists_mm_codes_inv`,
+  `exists_ooDecomposition_codes_inv`), the centres being chosen independently of `c`.
+* `FourierSection3.UniformCosetBound`: for such a set `E`, one finite family of cosets of `𝒪` at each
+  `a` covers the fibres at all `c` (`cosets_uniform_in_c`), so the codes vanish at `(c, a, d)` for
+  `d ∉ Fs(a) + 𝒪` (`exists_ooDecomposition_codes_inv_uniform`).
 -/
