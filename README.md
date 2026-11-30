@@ -36,16 +36,13 @@ one, over the integration theory of *Integration in algebraically closed valued 
   `fn(VF^×)^{1+𝔐}`; Lemma 3.4;
 * Theorem 3.5 as a ring isomorphism `fn(K)[Ω]/(fn¹(K)[Ω] + 𝒜) ≅ fn^b(Ω)/fn^b(VF/𝒪)` induced by
   `ρ`; `fn(K)[Ω]` is a commutative ring under the normalized convolution on `VF²`, with unit
-  `𝟙_{𝔐×𝔐}`, and `𝒜` and `fn¹(K)[Ω] + 𝒜` are ideals;
-* integrable functions on `VF^{m+1}` and their `KCC`-linear integral (Proposition 3.9), the
-  Fubini property (Proposition 3.11), the change of variables for every `Γ`-definable bijection,
-  Lemma 3.14 for open polydiscs, and the convolution of integrable functions on a definable
-  subgroup of `VF^{m+1}` (Proposition 3.16, Corollary 3.17);
+  `𝟙_{𝔐×𝔐}`, and `fn¹(K)[Ω]`, `𝒜` and `fn¹(K)[Ω] + 𝒜` are ideals;
+* integrable functions on `VF^{m+1}`, a `KCC`-module, and their integral, a homomorphism of
+  `KCC`-modules (Proposition 3.9), the Fubini property (Proposition 3.11), the change of variables
+  for every `Γ`-definable bijection, Lemma 3.14 for open, closed and mixed polydiscs, and the
+  convolution of integrable functions on a definable subgroup of `VF^{m+1}` (Proposition 3.16,
+  Corollary 3.17);
 * the identity `𝐨_γ 𝐜_{-γ} = 1` for `γ ∈ Γ(S)`, and Lemma 3.15 (the averaging formula).
-
-Not yet formalized in Section 3: Lemma 3.14 for closed and mixed polydiscs, the axioms
-`1 f = f` and `(x y) f = x (y f)` of the action of `KCC` on integrable functions, and the statement
-that `fn¹(K)[Ω]` alone is an ideal.
 
 Sections 4–7 are placeholders: their libraries are in the repository but contain no results yet.
 

@@ -58,6 +58,9 @@ import FourierSection3.RecenterGen
 import FourierSection3.Lemma33RV
 import FourierSection3.IfnJacobian
 import FourierSection3.IfnCoV
+import FourierSection3.T35Fn1Ideal
+import FourierSection3.IfnModule
+import FourierSection3.CharacterIntegralsG
 
 /-!
 # Section 3: Integrable functions
@@ -162,4 +165,9 @@ over Section 2 (`FourierSection2`) and the pinned `integration_in_acvf`.
   `Γ`-definable bijection `φ : X → Y` (`jacIfn`).
 * `FourierSection3.IfnCoV`: change of variables on `ifn`, `∫_X f = ∫_Y φ^jcb(f)` for `f ∈ ifn(X)`
   (`integralIfn_jacIfn`), and `φ^jcb(f) ∈ ifn(Y)` (`jacIfn_mem_ifnA`).
+* `FourierSection3.T35Fn1Ideal`: `fn¹(K)[Ω]` is an ideal of `fn(K)[Ω]` (`starK_mem_fn1`).
+* `FourierSection3.IfnModule`: `ifn(VF^{m+1})` is a `KCC`-module (`IfnK.module`) and `∫` is
+  `KCC`-linear (`integralIfnKCC`), Proposition 3.9.
+* `FourierSection3.CharacterIntegralsG`: Lemma 3.14 for every polydisc, open, closed or mixed
+  (`lemma_3_14_inside_gen`, `lemma_3_14_outside_gen`).
 -/
