@@ -32,20 +32,20 @@ one, over the integration theory of *Integration in algebraically closed valued 
   normalized convolution; `KRC → KCC` is injective, and `ω ↦ e_ω` is a homomorphism
   `Ω(S) → KCC^×`, injective when `KRC ≠ 0` (an explicit hypothesis);
 * Lemma 3.1, for any definable family of pairwise disjoint balls (the definability of the map to
-  `Γ^l` is assumed fibre by fibre, over `S⟨γ⟩`); Lemma 3.3 for `fn(VF)^𝔐` and `fn(VF)^𝒪`; Lemma 3.4;
-  and Theorem 3.5 as a ring isomorphism `fn(K)[Ω]/(fn¹(K)[Ω] + 𝒜) ≅ fn^b(Ω)/fn^b(VF/𝒪)` induced
-  by `ρ`, the product of the quotient being induced by the convolution on `VF²`;
+  `Γ^l` is assumed fibre by fibre, over `S⟨γ⟩`); Lemma 3.3 for `fn(VF)^𝔐`, `fn(VF)^𝒪` and
+  `fn(VF^×)^{1+𝔐}`; Lemma 3.4;
+* Theorem 3.5 as a ring isomorphism `fn(K)[Ω]/(fn¹(K)[Ω] + 𝒜) ≅ fn^b(Ω)/fn^b(VF/𝒪)` induced by
+  `ρ`; `fn(K)[Ω]` is a commutative ring under the normalized convolution on `VF²`, with unit
+  `𝟙_{𝔐×𝔐}`, and `𝒜` and `fn¹(K)[Ω] + 𝒜` are ideals;
 * integrable functions on `VF^{m+1}` and their `KCC`-linear integral (Proposition 3.9), the
-  Fubini property (Proposition 3.11), the change of variables for permutations, translations and
-  linear maps of determinant `±1`, Lemma 3.14 for open polydiscs, and the convolution of integrable
-  functions on `VF^{m+1}` (Proposition 3.16, Corollary 3.17);
-* Lemma 3.15 (the averaging formula), **conditional** on the identity `𝐨_γ 𝐜_{-γ} = 1` for
-  `γ ∈ Γ(S)`, which enters as an explicit hypothesis; Section 2 gives it only for `γ = v(c)` with
-  `c` a unit of `RV(S)`.
+  Fubini property (Proposition 3.11), the change of variables for every `Γ`-definable bijection,
+  Lemma 3.14 for open polydiscs, and the convolution of integrable functions on a definable
+  subgroup of `VF^{m+1}` (Proposition 3.16, Corollary 3.17);
+* the identity `𝐨_γ 𝐜_{-γ} = 1` for `γ ∈ Γ(S)`, and Lemma 3.15 (the averaging formula).
 
-Not yet formalized in Section 3: Lemma 3.3 for `fn(VF^×)^{1+𝔐}`, the change of variables for an
-arbitrary definable bijection, and Proposition 3.16 and Corollary 3.17 for groups other than
-`VF^{m+1}`.
+Not yet formalized in Section 3: Lemma 3.14 for closed and mixed polydiscs, the axioms
+`1 f = f` and `(x y) f = x (y f)` of the action of `KCC` on integrable functions, and the statement
+that `fn¹(K)[Ω]` alone is an ideal.
 
 Sections 4–7 are placeholders: their libraries are in the repository but contain no results yet.
 

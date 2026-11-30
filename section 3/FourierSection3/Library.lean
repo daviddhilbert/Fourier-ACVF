@@ -49,6 +49,15 @@ import FourierSection3.LinearCoV
 import FourierSection3.T35Mult
 import FourierSection3.T35Closure
 import FourierSection3.T35Ring
+import FourierSection3.T35Unit
+import FourierSection3.T35ConvLaws
+import FourierSection3.T35UnitLaw
+import FourierSection3.BallProduct
+import FourierSection3.SubgroupConv
+import FourierSection3.RecenterGen
+import FourierSection3.Lemma33RV
+import FourierSection3.IfnJacobian
+import FourierSection3.IfnCoV
 
 /-!
 # Section 3: Integrable functions
@@ -137,4 +146,20 @@ over Section 2 (`FourierSection2`) and the pinned `integration_in_acvf`.
 * `FourierSection3.T35Closure`: `fn(K)[Ω]` is closed under the normalized convolution (`starFn_mem`).
 * `FourierSection3.T35Ring`: Theorem 3.5 as a ring isomorphism (`theorem_3_5_ring`), the product of
   the quotient being induced by the convolution (`kq_mk_mul`).
+* `FourierSection3.T35Unit`: `𝟙_{𝔐×𝔐} ∈ fn(K)[Ω]`, `ρ(𝟙_{𝔐×𝔐}) = 𝟙_𝔐`, and the unit of the quotient
+  is the class of `𝟙_{𝔐×𝔐}` (`kq_one_eq`).
+* `FourierSection3.T35ConvLaws`: the normalized convolution on `VF²` is commutative and associative
+  (`starFn_comm`, `starFn_assoc`), so also on `fn(K)[Ω]` before the quotient; `𝒜` and
+  `fn¹(K)[Ω] + 𝒜` are ideals.
+* `FourierSection3.T35UnitLaw`: `𝟙_{𝔐×𝔐}` is the unit of `⋆` on `fn(K)[Ω]` (`oneK_starK`).
+* `FourierSection3.BallProduct`: `𝐨_γ 𝐜_{-γ} = 1` for every `γ ∈ Γ(S)` (`ballProductHyp`), hence
+  Lemma 3.15 without hypothesis (`lemma_3_15'`).
+* `FourierSection3.SubgroupConv`: Proposition 3.16 and Corollary 3.17 for a definable subgroup
+  `A ⊆ VF^{m+1}` (`convIfnA`, `convIfnA_comm`, `convIfnA_assoc`, `IfnBA.nonUnitalCommRing`).
+* `FourierSection3.RecenterGen`: recentering along any centre relation definable over `S`.
+* `FourierSection3.Lemma33RV`: Lemma 3.3 for `fn(VF^×)^{1+𝔐}` (`lemma_3_3_rv`).
+* `FourierSection3.IfnJacobian`: the Jacobian transform `φ^jcb` on `ifn(VF^{m+1})` for a
+  `Γ`-definable bijection `φ : X → Y` (`jacIfn`).
+* `FourierSection3.IfnCoV`: change of variables on `ifn`, `∫_X f = ∫_Y φ^jcb(f)` for `f ∈ ifn(X)`
+  (`integralIfn_jacIfn`), and `φ^jcb(f) ∈ ifn(Y)` (`jacIfn_mem_ifnA`).
 -/

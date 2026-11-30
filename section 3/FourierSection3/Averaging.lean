@@ -12,8 +12,8 @@ represented by `R = ∫_{(z, y)} F̃` (`avgRep`; `avgRep_value`: `o_{p(x)}^{n} R
 `𝟙_A(y) f̃(y, d)` because `W` is also `{(z, y, x) : y ∈ A, z ∈ 𝔠(0, -p(y)), x ∈ 𝔬(y, p(y))}` and
 `vol(𝔠(0, -γ)) vol(𝔬(y, γ)) = (𝐜_{-γ} 𝐨_γ)^n = 1`.
 
-The identity `𝐨_γ 𝐜_{-γ} = 1` for `γ ∈ Γ(S)` is an explicit hypothesis (`BallProductHyp`);
-Section 2 proves it only for `γ = v(c)` with `c` a unit of `RV(S)` (`ballProduct_of_unit`).
+The identity `𝐨_γ 𝐜_{-γ} = 1` for `γ ∈ Γ(S)` enters as an argument (`BallProductHyp`); it is
+proved in `BallProduct.lean` (`ballProductHyp`), where `lemma_3_15'` is the statement without it.
 -/
 
 noncomputable section
