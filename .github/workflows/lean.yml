@@ -64,3 +64,6 @@ jobs:
 
       - name: Audit the axioms of every declaration
         run: lake env lean verification/AxiomAudit.lean
+
+      - name: Audit the axioms of the bounded rebuild
+        run: lake env lean verification/AxiomAuditBounded.lean

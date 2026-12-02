@@ -1,7 +1,7 @@
 name = "fourier_acvf"
 version = "0.1.0"
 description = "Formalization of Yimu Yin's Fourier transform of the additive group in algebraically closed valued fields"
-defaultTargets = ["FourierACVF"]
+defaultTargets = ["FourierACVF", "FourierACVFBounded"]
 
 # The dependency pins are those of integration-in-ACVF at the pinned revision.
 # Change them only as a deliberate, documented compatibility change.
@@ -53,6 +53,11 @@ rev = "3924de213bae694a226810b5ee5aa0db8d208dec"
 name = "FourierACVF"
 roots = ["FourierACVF"]
 
+# The rebuild of Sections 2-5 over bounded objects.
+[[lean_lib]]
+name = "FourierACVFBounded"
+roots = ["FourierACVFBounded"]
+
 # Section 2 of the paper: Preliminaries.
 [[lean_lib]]
 name = "FourierSection2"
@@ -81,12 +86,8 @@ srcDir = "section 5"
 roots = ["FourierSection5.Library"]
 globs = ["FourierSection5.+"]
 
-# Section 6 of the paper: The (naive) Weil representation of SL_2.
-[[lean_lib]]
-name = "FourierSection6"
-srcDir = "section 6"
-roots = ["FourierSection6.Library"]
-globs = ["FourierSection6.+"]
+# Section 6 of the paper (the Weil representation) is formalized in the separate project
+# Weil-rep, which depends on this one.
 
 # Section 7 of the paper: Some technicalities.
 [[lean_lib]]
