@@ -85,7 +85,7 @@ theorem Dist.lemma_5_13_essential_iff {S : Setting M} {n : ℕ} (D : Dist S n) :
 
 /-! ### Lemma 5.6 on a closed bounded definable set -/
 
-/-- **Lemma 7.5 on a closed bounded set inside `V`**: the `𝔬`-partition of the stabilization data is bounded above on
+/-- **Lemma 6.5 on a closed bounded set inside `V`**: the `𝔬`-partition of the stabilization data is bounded above on
 every closed bounded subset `A ⊆ V` definable over `T`, by the value of a point of `T` finer than the box. -/
 theorem Dist.Stab.exists_bound {S : Setting M} {n : ℕ} {D : Dist S n} (K : D.Stab) (T : Setting M)
     (hST : (S.C.base : Set M) ⊆ T.C.base) (A : Set (Fin n → VF M))

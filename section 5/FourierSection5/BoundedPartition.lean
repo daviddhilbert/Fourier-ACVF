@@ -10,12 +10,12 @@ two distributions agree, which is not available for values in `KCC^⋄`).
 * `exists_named_bound`: **definable completeness of `Γ`**: if `p(A)` is bounded above, for `p : A → Γ` with a graph
   definable over a set `T` of parameters, then its supremum is definable over `T` (the canonical endpoint of the set of
   upper bounds, and the definability of the order on codes).
-* `exists_gamma_bound_ball`: **Lemma 7.5 with a bound in `Γ` of the base**: a definable `𝔬`-partition of a polydisc
+* `exists_gamma_bound_ball`: **Lemma 6.5 with a bound in `Γ` of the base**: a definable `𝔬`-partition of a polydisc
   `𝔬(a, v(c))` is bounded above by a radius definable over the field part of the base
   (`DiamondIntegral.Section2.lemma_2_53_vf` on the polydisc, which is closed and bounded; then `exists_named_bound`).
   `exists_point_bound_ball`: hence by the value of a point of the base (`Setting.exists_point_above`).
 * `VPart.ofPartition`: the data of Lemma 5.3 and Corollary 5.4 (`BoundedVarPartition`) from a definable `𝔬`-partition,
-  with the bound of Lemma 7.5 instead of a bound given as a datum; `Dist.cor_5_4_partition`: Corollary 5.4 in that form.
+  with the bound of Lemma 6.5 instead of a bound given as a datum; `Dist.cor_5_4_partition`: Corollary 5.4 in that form.
 * `Dist.val_eq_of_ball_partition`: **Lemma 5.2 on a polydisc** (the proof of the paper: coherence at a radius above
   the bound). `Dist.val_eq_zero_of_ball_partition`: **Lemma 5.13, first assertion** (on a polydisc).
 * **`Dist.lemma_5_2`**: for an `𝔬`-partition `p` of `VFⁿ` definable over `S`, if `𝔡₁(x, δ) = 𝔡₂(x, δ)` for all `x` and
@@ -265,7 +265,7 @@ theorem inBox_of_ballV {a x : Fin n → VF M} {c e : VF M} (hae : InBox e a) (hc
   have e1 : x i = (x i - a i) + a i := by ring
   rw [e1]; exact Valuation.map_add_le _ ((hx i).le.trans hce) (hae i)
 
-/-- **Lemma 7.5 with a bound in `Γ` of the base**: a definable `𝔬`-partition `p` of the polydisc `𝔬(a, v(c))`, with the
+/-- **Lemma 6.5 with a bound in `Γ` of the base**: a definable `𝔬`-partition `p` of the polydisc `𝔬(a, v(c))`, with the
 graph of `p` over `T`, is bounded above by a radius `β` definable over the field part of `T`. -/
 theorem exists_gamma_bound_ball (T : Setting M) (a : Fin n → VF M) (c : VF M) (hc : c ≠ 0) (e : VF M) (he : e ≠ 0)
     (hae : InBox e a) (hce : Valued.v c ≤ Valued.v e) (p : (Fin n → VF M) → Gamma M)
@@ -278,7 +278,7 @@ theorem exists_gamma_bound_ball (T : Setting M) (a : Fin n → VF M) (c : VF M) 
   have hne : (ballV a c).Nonempty := ⟨a, fun i => by rw [sub_self, map_zero]; exact v_pos hc⟩
   exact exists_named_bound T.C.model00 T.hc hdef hne hbdd
 
-/-- **Lemma 7.5 with a bound in the base**, as the value of a point: the bound of `exists_gamma_bound_ball` is below
+/-- **Lemma 6.5 with a bound in the base**, as the value of a point: the bound of `exists_gamma_bound_ball` is below
 the value of a point of `T`. -/
 theorem exists_point_bound_ball (T : Setting M) (a : Fin n → VF M) (c : VF M) (hc : c ≠ 0) (e : VF M) (he : e ≠ 0)
     (hae : InBox e a) (hce : Valued.v c ≤ Valued.v e) (p : (Fin n → VF M) → Gamma M)
@@ -290,7 +290,7 @@ theorem exists_point_bound_ball (T : Setting M) (a : Fin n → VF M) (c : VF M) 
   exact ⟨r, hr0, hrT, fun x hx => lt_of_le_of_lt (show (p x).val ≤ β.val from hpβ x hx) hlt⟩
 
 /-- **The data of Lemma 5.3 and Corollary 5.4 from a definable `𝔬`-partition**: the bound of the partition is the one of
-Lemma 7.5, not a datum. The radii `p(x) ≥ v(c)` are values of points `ρ(x)` of `T⟨x⟩`. -/
+Lemma 6.5, not a datum. The radii `p(x) ≥ v(c)` are values of points `ρ(x)` of `T⟨x⟩`. -/
 def VPart.ofPartition (T : Setting M) (a : Fin n → VF M) (ha : ∀ i, (a i).val ∈ (T.C.base : Set M)) (c : VF M)
     (hc : c ≠ 0) (hcT : c.val ∈ (T.C.base : Set M)) (e : VF M) (he : e ≠ 0) (heT : e.val ∈ (T.C.base : Set M))
     (hae : InBox e a) (hce : Valued.v c ≤ Valued.v e) (p : (Fin n → VF M) → Gamma M)
@@ -335,7 +335,7 @@ variable {S : Setting M} {n : ℕ}
 
 /-- **Lemma 5.2 on a polydisc**: let `p` be an `𝔬`-partition of `𝔬(a, v(c))` definable over `T`. If
 `𝔡₁(x, δ) = 𝔡₂(x, δ)` for every `x ∈ 𝔬(a, v(c))` and every radius `δ ≥ p(x)`, then `𝔡₁(a, v(c)) = 𝔡₂(a, v(c))`.
-Proof of the paper: `p` is bounded by a radius `β` of the base (Lemma 7.5), and both values are the integral over the
+Proof of the paper: `p` is bounded by a radius `β` of the base (Lemma 6.5), and both values are the integral over the
 polydisc of the common density at the radius `β` (coherence). -/
 theorem Dist.val_eq_of_ball_partition {D₁ D₂ : Dist S n} (T : Setting M) (hST : (S.C.base : Set M) ⊆ T.C.base)
     (a : Fin n → VF M) (ha : ∀ i, (a i).val ∈ (T.C.base : Set M)) (c : VF M) (hc : c ≠ 0)

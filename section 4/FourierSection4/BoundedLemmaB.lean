@@ -1,7 +1,7 @@
 import FourierSection4.BoundedIota
 
 /-!
-# Section 4 over `KRC^⋄`: Lemma B (Section 7) for an open definable set
+# Section 4 over `KRC^⋄`: Lemma B (Section 6) for an open definable set
 
 **`lemmaB_open`**: let `A ⊆ VF^m` be open and definable over the base, and let `F(d, c, a)` be a function, the
 block `c ∈ VF^l` coding the `Γ`-parameters. Then there is an `𝔬`-partition `p` of `A` whose graph is definable

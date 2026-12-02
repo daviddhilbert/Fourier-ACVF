@@ -9,7 +9,7 @@ point `ρ(x)` is only a choice of a point of the model with that value (`gPt`), 
 are Section 3's named polydiscs (`gball`, `gcbox`), the volumes are named (`oProdGNm`), and the value at the radius
 `p(x)` is `Dist.ball` (Definition 5.5).
 
-* `VPartN`, `VPartN.ofPartition` (bound from Lemma 7.5), `VPartN.dens` with `valAt_G`:
+* `VPartN`, `VPartN.ofPartition` (bound from Lemma 6.5), `VPartN.dens` with `valAt_G`:
   `G(x) = 𝐜ⁿ_{-p(x)} 𝔡(x, p(x)) = 𝐨^{-n}_{p(x)} 𝔡(x, p(x))` (`Cn_mul_On`);
 * **`VPartN.lemma_5_3`**, **`VPartN.cor_5_4`**; **`Dist.lemma_5_3_named`** (Lemma 5.3 with Section 4's `ι_f`, `p` with
   named values).
@@ -587,7 +587,7 @@ theorem cor_5_4 : integralIFn T n (V.dens D hST) = D.val T hST V.a V.ha V.c V.hc
 end VPartN
 
 /-- **The data of Lemma 5.3 with named radii from a definable `𝔬`-partition**: `p ≥ v(c)` on `𝔬(a, v(c))`, each `p(x)`
-definable over the field part of `T⟨x⟩`; the bound is the one of Lemma 7.5. -/
+definable over the field part of `T⟨x⟩`; the bound is the one of Lemma 6.5. -/
 def VPartN.ofPartition {n : ℕ} (T : Setting M) (a : Fin n → VF M) (ha : ∀ i, (a i).val ∈ (T.C.base : Set M)) (c : VF M)
     (hc : c ≠ 0) (hcT : c.val ∈ (T.C.base : Set M)) (e : VF M) (he : e ≠ 0) (heT : e.val ∈ (T.C.base : Set M))
     (hae : InBox e a) (hce : Valued.v c ≤ Valued.v e) (p : (Fin n → VF M) → Gamma M)

@@ -15,8 +15,7 @@ in a pinned dependency or in the section of this project that uses it; this modu
 the names of the paper.
 
 In arXiv:0903.1097v3 the technical section is Section 7, after the Weil representation, which is now a
-separate paper. Some modules of Sections 4 and 5 use that numbering: their Lemma 7.5 is Lemma 6.5 here,
-and their "Lemma B (Section 7)" is Lemma B of this section.
+separate paper; there Lemma 6.5 is Lemma 7.5.
 
 * **Lemma 6.3** (definable discs have definable centres): Special transformations, Lemma 3.13.
 * **Definition 6.4** (`𝔬`-partitions) and **Lemma 6.5** (an `𝔬`-partition of a closed bounded set is

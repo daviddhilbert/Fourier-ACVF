@@ -4,7 +4,7 @@ import FourierSection5.BoundedUniq
 # Section 5 over `KRC^⋄`: Lemma 5.3 and Corollary 5.4 with a variable `𝔬`-partition
 
 Data (`VPart`): a polydisc `B = 𝔬(a, v(c))` and an `𝔬`-partition `p` of `B` whose graph is definable over the base
-(diamond's `vfGammaGraph`), with `p ≥ v(c)` and `p ≤ v(c_β)` (the bound of Lemma 7.5, diamond's `lemma_2_53_vf`).
+(diamond's `vfGammaGraph`), with `p ≥ v(c)` and `p ≤ v(c_β)` (the bound of Lemma 6.5, diamond's `lemma_2_53_vf`).
 As for radii elsewhere, `p(x)` is the value of a point `ρ(x)` of `T⟨x⟩` and `c_β` is a point of `T`.
 
 From the graph of `p`, the sets `Q_p = {(x, y) : x ∈ B, y ∈ 𝔬(x, p(x))}` and `W_p = {(x, w) : x ∈ B, |w| ≤ |ρ(x)|⁻¹}` are

@@ -174,7 +174,7 @@ theorem mFactor_eq (a : VF M) (ha : a ≠ 0) (haS : a.val ∈ (S.C.base : Set M)
 
 end Lemma49
 
-/-! ### Lemma B (Section 7) on `VFⁿ`, with `Γ`-parameters -/
+/-! ### Lemma B (Section 6) on `VFⁿ`, with `Γ`-parameters -/
 
 section LemmaB
 

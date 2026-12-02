@@ -17,7 +17,7 @@ The encodings (points standing for radii, the `d`-coordinate of representatives)
   **Proposition 4.4** `convolution_formula`, **Corollary 4.12** `fourier_mul`, **Theorem 4.13**
   `plancherel_formula`.
 * **Definition 4.5 and Lemma 4.8**: `iota_f`.
-* **Lemma B** (Section 7): `GammaFamily` (a function on `VF^m × Γ^l`: a representative in which a point `c` with
+* **Lemma B** (Section 6): `GammaFamily` (a function on `VF^m × Γ^l`: a representative in which a point `c` with
   `v(c) = γ` stands for `γ`), `lemmaB`.
 -/
 
