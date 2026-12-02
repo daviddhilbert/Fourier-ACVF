@@ -1,22 +1,18 @@
-import FourierSection2.Library
-import FourierSection3.Library
-import FourierSection4.Library
-import FourierSection5.Library
-import FourierSection7.Library
 import FourierSection2.KRCZero
 import FourierSection2.NormalizedZero
 
 /-!
-# Fourier transform of the additive group in algebraically closed valued fields
+# Fourier transform of the additive group in algebraically closed valued fields: the first version
 
 A formalization of Yimu Yin's paper (arXiv:0903.1097v3), rederived over the integration
 theory of *Integration in algebraically closed valued fields* (arXiv:0809.0473v2), without
 a cross-section.
 
-Each section of the paper has its own library `FourierSectionN`, in the folder `section N`.
-This file imports the entry point `FourierSectionN.Library` of every section, and the modules
-`FourierSection2.KRCZero` and `FourierSection2.NormalizedZero`, which prove that the coefficient ring
-`KRC` built here from all objects is the zero ring. The rebuild over bounded objects is imported by
-`FourierACVFBounded`; the two cannot be imported together, since some declarations share names. Section 6
-(the Weil representation) is formalized in a separate project that depends on this one.
+The first version built the coefficient ring `KRC` from the classes of all definable sets with volume
+forms valued in `RV`. That ring is the zero ring: `FourierSection2.Setting.subsingleton_KRC`, and in the
+normalized ring of integration-in-ACVF the volume of `𝒪` is `0`
+(`FourierSection2.Setting.normalize_c0_eq_zero`). Only these two modules, with the Section 2 modules they
+use, are kept from the first version. The formalization of the paper is the version over bounded objects,
+imported by `FourierACVFBounded`; the two roots cannot be imported together, since some declarations share
+names.
 -/

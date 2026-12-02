@@ -48,7 +48,7 @@ name = "diamond_integral"
 git = "https://github.com/daviddhilbert/diamond-integral.git"
 rev = "3924de213bae694a226810b5ee5aa0db8d208dec"
 
-# The root imports the entry point of every section.
+# The first version, over the ring of all objects: only the proof that this ring is zero is kept.
 [[lean_lib]]
 name = "FourierACVF"
 roots = ["FourierACVF"]
@@ -69,29 +69,25 @@ globs = ["FourierSection2.+"]
 [[lean_lib]]
 name = "FourierSection3"
 srcDir = "section 3"
-roots = ["FourierSection3.Library"]
+roots = ["FourierSection3.BoundedLibrary"]
 globs = ["FourierSection3.+"]
 
 # Section 4 of the paper: Integration with an additive character.
 [[lean_lib]]
 name = "FourierSection4"
 srcDir = "section 4"
-roots = ["FourierSection4.Library"]
+roots = ["FourierSection4.BoundedLibrary"]
 globs = ["FourierSection4.+"]
 
 # Section 5 of the paper: Definable distributions.
 [[lean_lib]]
 name = "FourierSection5"
 srcDir = "section 5"
-roots = ["FourierSection5.Library"]
+roots = ["FourierSection5.BoundedLibrary"]
 globs = ["FourierSection5.+"]
 
 # Section 6 of the paper (the Weil representation) is formalized in the separate project
 # Weil-rep, which depends on this one.
 
-# Section 7 of the paper: Some technicalities.
-[[lean_lib]]
-name = "FourierSection7"
-srcDir = "section 7"
-roots = ["FourierSection7.Library"]
-globs = ["FourierSection7.+"]
+# The technical section of the paper has no folder: each of its statements is proved upstream or in
+# the section that uses it.
