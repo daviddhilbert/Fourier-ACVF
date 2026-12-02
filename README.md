@@ -1,7 +1,15 @@
 # Fourier transform in algebraically closed valued fields
 
-A Lean 4 formalization, in progress, of Yimu Yin, *Fourier transform of the additive group
-in algebraically closed valued fields* ([arXiv:0903.1097v3](https://arxiv.org/abs/0903.1097v3)).
+A Lean 4 formalization of Yimu Yin, *Fourier transform of the additive group in algebraically
+closed valued fields* ([arXiv:0903.1097v3](https://arxiv.org/abs/0903.1097v3)), in the revised form of
+the paper, which is in this repository: [`paper/fourier-acvf.pdf`](paper/fourier-acvf.pdf) (source
+[`paper/fourier-acvf.tex`](paper/fourier-acvf.tex)).
+
+- [Blueprint](https://daviddhilbert.github.io/Fourier-ACVF/) ([source](blueprint/README.md)): every
+  numbered item of the paper, with its Lean declarations or the reason it is not formalized, and the
+  dependency graph.
+- Release [`v1.0.0`](https://github.com/daviddhilbert/Fourier-ACVF/releases/tag/v1.0.0) is the revision
+  that the paper cites.
 
 The paper is written over a theory with a cross-section. This project rederives it without
 one, over the integration theory of *Integration in algebraically closed valued fields*
@@ -64,7 +72,8 @@ over every setting (`FourierSection2.Setting.krcDiamond_nontrivial`).
   The module `FourierSection6.Technicalities` collects these statements under the numbering of the
   paper; each is proved in a pinned dependency or in the section that uses it.
 
-Open: Corollary C and the regular distribution of `|G|` (`|G|` is not locally constant near the zeros
+Open, and stated as open in the paper: Question C, the analogue of Bernstein's theorem (Corollary C of
+the first version), and the regular distribution of `|G|` (`|G|` is not locally constant near the zeros
 of `G`); Lemma 5.6 for a general distribution; Remark 5.12 for a bound below every element of `Γ(S)`,
 and `ι_𝔡` on definable sets that are not open; whether `𝐥` is a zero divisor of `KCC^⋄` (if it is not, the factor `𝐥`
 can be dropped from the integrals through fibres with parameters in `Γ`); that a definable bijection with
@@ -96,6 +105,9 @@ technical section, Section 7 of the original.
 | `section 5` | `FourierSection5` | Definable distributions |
 | `section 6` | `FourierSection6` | Some technicalities |
 
+`paper/` holds the paper (source and PDF), `blueprint/` the blueprint, and `verification/` the two
+axiom audits.
+
 `FourierACVFBounded.lean` imports the entry points `FourierSectionN.BoundedLibrary`, the modules
 `FourierSectionN.BoundedPaper`, the supplementary Section 2 library and `FourierSection6.Library`. `FourierACVF.lean` imports the
 modules `KRCZero` and `NormalizedZero` of the first version. For Sections 3–5 the
@@ -122,6 +134,10 @@ theorem and definition of the libraries `FourierSection2`–`FourierSection6` im
 two roots depends only on `propext`, `Classical.choice` and `Quot.sound` (so
 in particular uses no `sorry`).
 
+The workflow `.github/workflows/blueprint.yml` checks the blueprint against the Lean sources and
+publishes it with GitHub Pages; see [`blueprint/README.md`](blueprint/README.md).
+
 ## License
 
-This repository is licensed under the [Apache License, Version 2.0](LICENSE).
+This repository, the paper and the blueprint included, is licensed under the
+[Apache License, Version 2.0](LICENSE).

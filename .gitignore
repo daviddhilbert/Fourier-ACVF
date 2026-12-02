@@ -5,3 +5,14 @@ __pycache__/
 *.olean
 *.ilean
 .DS_Store
+
+# Blueprint build output
+blueprint/web/
+blueprint/print/
+blueprint/src/*.aux
+blueprint/src/*.log
+blueprint/src/*.out
+blueprint/src/*.toc
+blueprint/src/*.pdf
+blueprint/src/*.fls
+blueprint/src/*.fdb_latexmk
