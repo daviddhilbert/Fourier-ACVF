@@ -94,7 +94,10 @@ extra = {}
 for n in json.loads((root / 'blueprint/nodes.json').read_text()):
     if not isinstance(check.item_number(n)[1], int):
         extra.setdefault(check.env_name(n), n['number'])
-lines += [f'\\newtheorem*{{{env}}}{{{heading}}}' for env, heading in extra.items()]
+# Each gets its own counter, printed empty: an unnumbered (starred) environment steps no counter, so a
+# \\label inside it would attach to the previous numbered item and the renderer's graph would get a loop.
+for env, heading in extra.items():
+    lines += [f'\\newtheorem{{{env}}}{{{heading}}}', f'\\renewcommand{{\\the{env}}}{{}}']
 web = root / 'blueprint/src/web.tex'
 web.write_text(re.sub(r'thms=[A-Za-z+]+', 'thms=' + '+'.join(NUMBERED + list(extra)), web.read_text(), count=1))
 order = [n for n in defs if n in used]
