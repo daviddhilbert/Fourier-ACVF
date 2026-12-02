@@ -10,7 +10,7 @@ one, over the integration theory of *Integration in algebraically closed valued 
 
 ## Status
 
-The formalization of Sections 2–5 is in the library imported by `FourierACVFBounded`. There is no
+The formalization of Sections 2–6 is in the library imported by `FourierACVFBounded`. There is no
 `sorry`, and every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
 The coefficient ring is built from the bounded, locally constant objects of Forey and Yin, *Bounded
@@ -47,6 +47,11 @@ over every setting (`FourierSection2.Setting.krcDiamond_nontrivial`).
   `𝔬`-partition; Lemma 5.6 is proved for a given open set and `𝔬`-partition of constancy, and without
   that datum for regular distributions, the Dirac distribution and Fourier transforms of distributions
   with bounded support.
+* **Section 6.** The technical section: definable centres of definable discs (Lemma 6.3),
+  `𝔬`-partitions (Definition 6.4, Lemma 6.5), local constancy off a set of smaller dimension
+  (Lemma 6.6), Lemma B, dual polydiscs and dual volumes (Definition 6.7, Corollary 6.8, Notation 6.9).
+  The module `FourierSection6.Technicalities` collects these statements under the numbering of the
+  paper; each is proved in a pinned dependency or in the section that uses it.
 
 Open: Corollary C and the regular distribution of `|G|` (`|G|` is not locally constant near the zeros
 of `G`); Lemma 5.6 for a general distribution; Lemma 5.2 without the `𝔬`-partition.
@@ -61,9 +66,9 @@ the normalized ring of integration-in-ACVF the volume of `𝒪` is `0`
 (`FourierSection2.Setting.normalize_c0_eq_zero`, module `FourierSection2.NormalizedZero`). Only these
 two modules, with the Section 2 modules they use, are kept; they are imported by `FourierACVF`.
 
-Section 6 of the paper (the Weil representation) is formalized in a separate project, which depends on
-this one. The technical section of the paper has no folder: each of its statements is proved in a
-pinned dependency or in the section that uses it.
+The Weil representation, Section 6 of the original paper, will be presented in a separate paper; it is
+formalized in a separate project, which depends on this one. Section 6 of the revised paper is the
+technical section, Section 7 of the original.
 
 ## Layout
 
@@ -73,18 +78,19 @@ pinned dependency or in the section that uses it.
 | `section 3` | `FourierSection3` | Integrable functions |
 | `section 4` | `FourierSection4` | Integration with an additive character |
 | `section 5` | `FourierSection5` | Definable distributions |
+| `section 6` | `FourierSection6` | Some technicalities |
 
 `FourierACVFBounded.lean` imports the entry points `FourierSectionN.BoundedLibrary`, the modules
-`FourierSectionN.BoundedPaper` and the supplementary Section 2 library. `FourierACVF.lean` imports the
-modules `KRCZero` and `NormalizedZero` of the first version. Each section's `BoundedLibrary` is also
-the root of its library in `lakefile.toml`.
+`FourierSectionN.BoundedPaper`, the supplementary Section 2 library and `FourierSection6.Library`. `FourierACVF.lean` imports the
+modules `KRCZero` and `NormalizedZero` of the first version. For Sections 3–5 the
+`BoundedLibrary` is also the root of the section's library in `lakefile.toml`.
 
 ## Building
 
 Lean 4.35.0 and the dependency revisions in `lakefile.toml`.
 
 ```sh
-lake build FourierACVFBounded   # the formalization of Sections 2–5
+lake build FourierACVFBounded   # the formalization of Sections 2–6
 lake build FourierACVF          # the proof that the first version's ring is zero
 lake build                      # both
 ```
@@ -96,7 +102,7 @@ so `lake build` builds the whole project.
 
 The workflow `.github/workflows/lean.yml` builds the whole project on every push to `main`
 and checks with `verification/AxiomAudit.lean` and `verification/AxiomAuditBounded.lean` that every
-theorem and definition of the libraries `FourierSection2`–`FourierSection5` imported by each of the
+theorem and definition of the libraries `FourierSection2`–`FourierSection6` imported by each of the
 two roots depends only on `propext`, `Classical.choice` and `Quot.sound` (so
 in particular uses no `sorry`).
 

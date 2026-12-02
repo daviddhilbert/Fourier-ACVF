@@ -40,7 +40,7 @@ name = "fubini_theorems"
 git = "https://github.com/daviddhilbert/Fubini-theorems.git"
 rev = "5b547c1ab198c59ca380993afb3a779579696a80"
 
-# Used for Lemma 7.5: Lemma 2.53 of Forey and Yin, Bounded integral and motivic Milnor fiber, is proved there as
+# Used for Lemma 6.5: Lemma 2.53 of Forey and Yin, Bounded integral and motivic Milnor fiber, is proved there as
 # `DiamondIntegral.Section2.lemma_2_53_vf`. Revision 3924de2 is the head of its main branch on
 # 29 November 2026; its pins of the six packages above are the same as ours.
 [[require]]
@@ -53,7 +53,7 @@ rev = "3924de213bae694a226810b5ee5aa0db8d208dec"
 name = "FourierACVF"
 roots = ["FourierACVF"]
 
-# The rebuild of Sections 2-5 over bounded objects.
+# The formalization of Sections 2-6 over bounded objects.
 [[lean_lib]]
 name = "FourierACVFBounded"
 roots = ["FourierACVFBounded"]
@@ -86,8 +86,12 @@ srcDir = "section 5"
 roots = ["FourierSection5.BoundedLibrary"]
 globs = ["FourierSection5.+"]
 
-# Section 6 of the paper (the Weil representation) is formalized in the separate project
-# Weil-rep, which depends on this one.
-
-# The technical section of the paper has no folder: each of its statements is proved upstream or in
-# the section that uses it.
+# Section 6 of the paper: Some technicalities. Its statements are proved in pinned dependencies or in
+# the sections that use them, and collected here under the numbering of the paper. (The Weil
+# representation, Section 6 of the original manuscript, is formalized in a separate project, which
+# depends on this one.)
+[[lean_lib]]
+name = "FourierSection6"
+srcDir = "section 6"
+roots = ["FourierSection6.Library"]
+globs = ["FourierSection6.+"]
