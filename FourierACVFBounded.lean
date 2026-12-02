@@ -1,9 +1,11 @@
 import FourierSection2.BoundedLibrary
 import FourierSection2.BoundedGlobalLibrary
 import FourierSection2.BoundedSupplementLibrary
+import FourierSection2.BoundedLooseEndsLibrary
 import FourierSection3.BoundedLibrary
 import FourierSection3.BoundedGlobalIFn
 import FourierSection3.BoundedPaper
+import FourierSection3.BoundedLooseEndsLibrary
 import FourierSection4.BoundedLibrary
 import FourierSection4.BoundedClauseLibrary
 import FourierSection4.BoundedPaper
@@ -23,6 +25,9 @@ homogeneous model of `ACVF(0,0)` containing the Puiseux field, so the theorems a
 
 This file imports the entry points `FourierSectionN.BoundedLibrary`, the modules `BoundedPaper` that
 state the main results in the wording of the paper, the technical Section 6, the supplementary Section 2 modules (among them the
-existence of a setting), and the separate entry points of the preparatory modules for a global
-representative of a distribution.
+existence of a setting), the separate entry points of the preparatory modules for a global
+representative of a distribution, and the entry points `BoundedLooseEndsLibrary` of Sections 2 and 3
+(the change of variables along maps that move one coordinate at a time, the Iwahori–Hecke algebra of
+Example 2.18, Theorem 3.5 with the paper's anti-diagonal ideal, Lemma 3.2 along such changes of
+variables).
 -/

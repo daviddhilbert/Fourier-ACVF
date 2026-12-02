@@ -26,6 +26,10 @@ import FourierSection5.BoundedClosure
 import FourierSection5.BoundedConvFormula
 import FourierSection5.BoundedLemma53Iota
 import FourierSection5.BoundedVarPartitionNm
+import FourierSection5.BoundedNested
+import FourierSection5.BoundedEscape
+import FourierSection5.BoundedPaperUniq
+import FourierSection5.BoundedVanishRadius
 
 /-!
 # Section 5 over the bounded coefficient ring `KRC^⋄`: entry point
@@ -92,4 +96,19 @@ the bounded chain cannot be imported together).
 * `BoundedVarPartitionNm`: **Lemma 5.3 and Corollary 5.4 with named radii** (`VPartN`, `VPartN.ofPartition`,
   `VPartN.valAt_G`, `VPartN.lemma_5_3`, `VPartN.cor_5_4`, `Dist.lemma_5_3_named`): `p(x)` any radius definable over the
   field part of `T⟨x⟩`, densities with `Dist.ball` and named volumes.
+* `BoundedNested`: **Lemma 5.2 in the paper's form by a nested sequence of balls** (radius `γ_a` definable over `S⟨a⟩`,
+  no `𝔬`-partition): `Dist.lemma_5_2_countable` (when `Γ(S)` has a countable cofinal sequence), and the general case
+  from the escape property `KCCEscape` (`Dist.val_eq_of_ball_of_escape`, `Dist.lemma_5_2_of_escape`).
+* `BoundedEscape`: **the escape property of `KCC^⋄`** (`Escape.kccEscape`: a nonzero element of `KCC^⋄(T)` stays nonzero
+  after adjoining some point of value above `Γ(T)`; `Escape.krc_escape` for `KRC^⋄`, `Escape.fibrewise_type`);
+  **`Dist.lemma_5_2_paper`**, `Dist.val_eq_of_ball_paper`, **`Dist.lemma_5_13_essential_paper`**,
+  `Dist.supportIn_of_vanish_paper`.
+* `BoundedPaperUniq`: Lemmas 5.2 and 5.13 in the paper's wording (`Dist.AgreeNear`, `Dist.VanishesNear`,
+  `Dist.lemma_5_2'`, `Dist.lemma_5_2_ball'`, `Dist.lemma_5_13_ii`, `Dist.supportIn_of_not_essential`,
+  `Dist.lemma_5_2_countable'`).
+* `BoundedVanishRadius`: **the function `ι_𝔡` of Remark 5.12 on an open definable set without essential points**
+  (`Dist.exists_iota`: a definable `𝔬`-partition `p` with `𝔡` vanishing near `a` with the radius `p(a)`), **its bound on a
+  closed and bounded definable subset** (`Dist.exists_iota_bounded`, `Dist.exists_uniform_radius`, by Lemma 6.5);
+  `Dist.vanishesNear_of_ball`; support and essential points (`Dist.exists_vanishesNear_of_supportIn`,
+  `Dist.supportIn_iff_not_essential`, `Dist.hasBoundedSupport_of_supportIn`).
 -/
