@@ -319,7 +319,7 @@ theorem sce_le_ext0 {T : Setting M} (hST : (S.C.base : Set M) ⊆ T.C.base) {c e
     (sce_le hST hcT heT).trans (base_subset_ext0 T x) =
       sce_le (hST.trans (base_subset_ext0 T x)) (base_subset_ext0 T x hcT) (base_subset_ext0 T x heT) := rfl
 
-/-- **Lemma A: the box does not matter**, if it contains the support of `f`. -/
+/-- **The box does not matter**, if it contains the support of `f`. -/
 theorem phi_box (T : Setting M) (hST : (S.C.base : Set M) ⊆ T.C.base) (f : IFn T n) (r e e' : VF M) (hr0 : r ≠ 0)
     (he0 : e ≠ 0) (he'0 : e' ≠ 0) (hrT : r.val ∈ (T.C.base : Set M)) (heT : e.val ∈ (T.C.base : Set M))
     (he'T : e'.val ∈ (T.C.base : Set M)) (hsupp : ∀ x, ¬ InBox e x → valueKCC f x = 0)
@@ -339,7 +339,7 @@ theorem phi_box (T : Setting M) (hST : (S.C.base : Set M) ⊆ T.C.base) (f : IFn
       rw [← valueKCC_eq_valAt]; exact hsupp x hx
     rw [h0, zero_mul, zero_mul]
 
-/-- **Lemma B: the radius does not matter**: for `f` constant at radius `|r|`, supported in the box `|x| ≤ |e|`,
+/-- **The radius does not matter**: for `f` constant at radius `|r|`, supported in the box `|x| ≤ |e|`,
 and `|r'| ≤ |r| ≤ |e|`, the radii `v(r')` and `v(r)` give the same value (coherence and averaging). -/
 theorem phi_radius (T : Setting M) (hST : (S.C.base : Set M) ⊆ T.C.base) (f : IFn T n) (r r' e : VF M)
     (hr0 : r ≠ 0) (hr'0 : r' ≠ 0) (he0 : e ≠ 0) (hrT : r.val ∈ (T.C.base : Set M))

@@ -4,8 +4,9 @@ import FourierSection2.BoundedFieldGenerated
 /-!
 # Section 4 over `KRC^⋄`: the statements in the paper's wording
 
-Standing hypothesis: the base `S` is field-generated (`[S.FieldGenerated]`),
-and `Γ(S) = S.Gam` is the group of the radii definable over its field part. Radii are elements of `Γ`, written
+`Γ(S) = S.Gam` is the group of the radii definable over the field part of the base. The main theorems hold for every
+setting; only Definition 4.5 with Lemma 4.8 (`iota_f`) and Lemma 4.9 (`lemma_4_9_gamma`, `lemma_4_9_form`) assume a
+field-generated base (`[S.FieldGenerated]`), which the paper takes as its standing hypothesis. Radii are elements of `Γ`, written
 additively in the docstrings: `𝔬(a, γ) = vfBall a γ = {x : v(xᵢ - aᵢ) > γ}`, `𝔠(0, γ) = {x : v(xᵢ) ≥ γ}`.
 The encodings (points standing for radii, the `d`-coordinate of representatives) are inside the definitions.
 
@@ -133,12 +134,12 @@ variable {S : Setting M} {n : ℕ}
 
 /-- **Theorem 4.6 (Fourier inversion formula)**: for `f ∈ 𝒮_n`, `𝓕𝓕f(-a) = f(a)` for every `a ∈ VFⁿ`,
 that is, `𝓕𝓕f = f̌` with `f̌(a) = f(-a)`. -/
-theorem fourier_inversion_formula (f : IFn S n) (_hf : f ∈ schwartzSpace S n) :
+theorem fourier_inversion_formula (f : IFn S n) :
     fourierIFn S n (fourierIFn S n f) = reflIFn S n f :=
   fourier_inversion f
 
 /-- **Proposition 4.10**: `𝒮_n` is closed under the Fourier transform. -/
-theorem fourier_mem_schwartz (f : IFn S n) (_hf : f ∈ schwartzSpace S n) :
+theorem fourier_mem_schwartz (f : IFn S n) :
     fourierIFn S n f ∈ schwartzSpace S n :=
   mem_schwartzSpace _
 
@@ -191,7 +192,7 @@ theorem convolution_formula (f g : IFn S n) :
   fourierIFn_convIFn f g
 
 /-- **Corollary 4.12**: for `f, g ∈ 𝒮_n`, `𝓕(f g) = 𝓕(f) * 𝓕(g)`. -/
-theorem fourier_mul (f g : IFn S n) (_hf : f ∈ schwartzSpace S n) (_hg : g ∈ schwartzSpace S n) :
+theorem fourier_mul (f g : IFn S n) :
     fourierIFn S n (mulIFn S n f g) = convIFn S n (fourierIFn S n f) (fourierIFn S n g) :=
   fourierIFn_mulIFn f g
 
@@ -211,6 +212,33 @@ end Main
 
 /-! ### Definition 4.5 and Lemma 4.8 -/
 
+/-- The inner value of `ι`: `max{v(e₁), v(r), 0}` (additively), i.e. the value of the point of least absolute value
+among `e₁, r, 1`. -/
+theorem gIn_eq_max {S : Setting M} {n : ℕ} {F : S.Fun (1 + n)} (D : RadiusData F) :
+    D.gIn = max (finiteValue D.e₁ D.he₁0) (max (finiteValue D.r D.hr0) 1) := by
+  have h1 : finiteValue D.e₁ D.he₁0 ≤ D.gIn :=
+    (finiteValue_le_iff _ _ _ _).mpr (by rw [v_pIn]; exact iotaIn_le_e D)
+  have h2 : finiteValue D.r D.hr0 ≤ D.gIn :=
+    (finiteValue_le_iff _ _ _ _).mpr (by rw [v_pIn]; exact iotaIn_le_r D)
+  have h3 : (1 : Gamma M) ≤ D.gIn := by
+    rw [← finiteValue_one' one_ne_zero]
+    exact (finiteValue_le_iff _ _ _ _).mpr (by rw [v_pIn, map_one]; exact iotaIn_le_one D)
+  refine le_antisymm ?_ (max_le h1 (max_le h2 h3))
+  have hv : Valued.v D.pIn = D.iotaIn := v_pIn D
+  unfold RadiusData.iotaIn at hv
+  rcases min_choice (Valued.v D.r) (min (Valued.v D.e₁) 1) with hr | hr
+  · rw [hr] at hv
+    have : D.gIn = finiteValue D.r D.hr0 := (finiteValue_eq_iff _ _ _ _).mpr hv
+    rw [this]; exact le_max_of_le_right (le_max_left _ _)
+  · rw [hr] at hv
+    rcases min_choice (Valued.v D.e₁) 1 with he | he
+    · rw [he] at hv
+      have : D.gIn = finiteValue D.e₁ D.he₁0 := (finiteValue_eq_iff _ _ _ _).mpr hv
+      rw [this]; exact le_max_left _ _
+    · rw [he] at hv
+      have : D.gIn = finiteValue (1 : VF M) one_ne_zero := (finiteValue_eq_iff _ _ _ _).mpr (by rw [hv, map_one])
+      rw [this, finiteValue_one']; exact le_max_of_le_right (le_max_right _ _)
+
 section Iota
 
 variable {S : Setting M} [S.FieldGenerated] {n : ℕ}
@@ -218,7 +246,7 @@ variable {S : Setting M} [S.FieldGenerated] {n : ℕ}
 /-- **Definition 4.5 and Lemma 4.8.** Let `F` vanish outside `𝔬(0, α)` and be constant on the polydiscs of radius
 `β`, `α, β ∈ Γ(S)`. There is a function `ι_f : VFⁿ → Γ`, **definable over `S`**, which is an `𝔬`-partition of
 `VFⁿ`, such that `F` is constant on `𝔬(a, ι_f(a))`, `ι_f(a) ≥ μ(a) = min {v(a₁), …, v(aₙ), 0}`, and
-`ι_f(a) = v(a) = minᵢ v(aᵢ)` for `a ∉ 𝔬(0, α)`; and (**Lemma 4.8**) `ι_f(VFⁿ)` is bounded above by an element
+`ι_f(a) = max {α, β, 0}` for `a ∈ 𝔬(0, α)` and `ι_f(a) = v(a) = minᵢ v(aᵢ)` for `a ∉ 𝔬(0, α)`; and (**Lemma 4.8**) `ι_f(VFⁿ)` is bounded above by an element
 of `Γ(S)`. -/
 theorem iota_f (F : S.Fun (1 + n)) (α β : S.Gam) (hs : VanishOutside (α : Gamma M) F)
     (hc : ConstOnBalls (β : Gamma M) F) :
@@ -228,6 +256,7 @@ theorem iota_f (F : S.Fun (1 + n)) (α β : S.Gam) (hs : VanishOutside (α : Gam
       (∀ (a : Fin n → VF M) (d : Fin 1 → VF M) (x x' : Fin n → VF M), x ∈ vfBall a (ι a) → x' ∈ vfBall a (ι a) →
         Agr S.hc (Setting.Fun.value S F (Fin.append d x)) (Setting.Fun.value S F (Fin.append d x'))) ∧
       (∀ a : Fin n → VF M, 1 ≤ ι a ∨ ∃ i, ∃ h : a i ≠ 0, finiteValue (a i) h ≤ ι a) ∧
+      (∀ a ∈ vfBall (0 : Fin n → VF M) (α : Gamma M), ι a = max (α : Gamma M) (max (β : Gamma M) 1)) ∧
       (∀ a : Fin n → VF M, a ∉ vfBall 0 (α : Gamma M) →
         ∃ j, ∃ h : a j ≠ 0, ι a = finiteValue (a j) h ∧ ∀ i, (ι a).val ≤ vfValue (a i)) ∧
       ∃ γ : S.Gam, ∀ a, ι a ≤ (γ : Gamma M) := by
@@ -236,7 +265,7 @@ theorem iota_f (F : S.Fun (1 + n)) (α β : S.Gam) (hs : VanishOutside (α : Gam
   have hβ : Bounded.GammaNamed (S.C.base : Set M) (finiteValue D.r D.hr0) := by rw [hDβ]; exact S.named β
   have h1 : Bounded.GammaNamed (S.C.base : Set M) 1 := Bounded.gammaNamed_one S.hc _
   refine ⟨D.iotaG, iotaGraph_definable D hα hβ h1, iotaG_partition D, fun a d x x' hx hx' => iotaG_const D a x x' hx hx' d,
-    fun a => ?_, fun a ha => ?_, ⟨⟨D.gIn, S.gam_of_named (gIn_named D hα hβ h1)⟩, fun a => lemma_4_8_gamma D a⟩⟩
+    fun a => ?_, fun a ha => ?_, fun a ha => ?_, ⟨⟨D.gIn, S.gam_of_named (gIn_named D hα hβ h1)⟩, fun a => lemma_4_8_gamma D a⟩⟩
   · have hle := iota_le_mu D a
     by_cases h : vmax a ≤ 1
     · left
@@ -258,6 +287,11 @@ theorem iota_f (F : S.Fun (1 + n)) (α β : S.Gam) (hs : VanishOutside (α : Gam
         intro h0; rw [hj', h0, map_zero] at h; exact absurd h (not_lt.mpr zero_le')
       refine ⟨j, hj0, ?_⟩
       rw [RadiusData.iotaG, finiteValue_le_iff, v_iotaPt, ← hj']; exact hle
+  · have hin : ∀ i, Valued.v (a i) < Valued.v D.e₁ := by
+      rw [← hDα] at ha; exact (mem_vfBall_zero_iff D.he₁0 a).mp ha
+    have hιg : D.iotaG a = D.gIn :=
+      (finiteValue_eq_iff _ _ _ _).mpr (by rw [v_iotaPt, v_pIn, RadiusData.iota, if_pos hin])
+    rw [hιg, gIn_eq_max, hDα, hDβ]
   · have hout : ¬ ∀ i, Valued.v (a i) < Valued.v D.e₁ := fun h =>
       ha (by rw [← hDα]; exact (mem_vfBall_zero_iff D.he₁0 a).mpr h)
     obtain ⟨j, hj, hej⟩ := exists_vmax_attained hout
@@ -284,6 +318,19 @@ the base, `𝐣_{v(a)} = 𝐦_{v(a)}` is the Jacobian factor of the scaling by `
 theorem lemma_4_9_gamma (γ : S.Gam) (f : IFn S n) :
     integralIFn S n ((S.jj γ : KR S) ^ n • f) = (S.jj γ : KR S) ^ n • integralIFn S n f :=
   map_smul _ _ _
+
+variable (S n) in
+/-- **The integral with respect to the constant `Γ`-valued form `γ`** on `VFⁿ`: by the convention on volume forms,
+the form multiplies the integrand by `𝐦_γⁿ` (`𝐦_γ = S.jj γ`), and the integral is then taken. -/
+def integralForm (γ : S.Gam) : IFn S n →ₗ[KR S] KCC S :=
+  (integralIFn S n).comp (((S.jj γ : KR S) ^ n) • LinearMap.id)
+
+/-- **Lemma 4.9**: `∫_{(VFⁿ, γ)} f = 𝐦_γⁿ ∫ f`. It holds by the definition of `integralForm` and the
+`KRC^⋄`-linearity of the integral. -/
+theorem lemma_4_9_form (γ : S.Gam) (f : IFn S n) :
+    integralForm S n γ f = (S.jj γ : KR S) ^ n • integralIFn S n f := by
+  show integralIFn S n ((S.jj γ : KR S) ^ n • f) = _
+  exact map_smul _ _ _
 
 theorem lemma_4_9_point (a : VF M) (ha : a ≠ 0) (haS : a.val ∈ (S.C.base : Set M)) :
     S.jac a ha haS = S.jj (S.valueOf a ha haS) :=

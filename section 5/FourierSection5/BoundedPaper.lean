@@ -4,7 +4,8 @@ import FourierSection3.BoundedCharacterNGNm
 /-!
 # Section 5 over `KRC^⋄`: the statements in the paper's wording
 
-Standing hypothesis: the base `S` is field-generated (`[S.FieldGenerated]`), and
+Where it is used, the hypothesis is that the base `S` is field-generated (`[S.FieldGenerated]`; the statements below that
+carry it say so), and
 `Γ(S) = S.Gam` is the group of the radii definable over its field part. Radii are elements of `Γ`, written additively in
 the docstrings: `𝔬(a, γ) = vfBall a γ = {x : v(xᵢ - aᵢ) > γ}`, `𝔠(0, γ) = cBall0 γ = {x : v(xᵢ) ≥ γ}`. The encodings
 (points standing for radii, boxes) are inside the definitions.
@@ -13,11 +14,12 @@ the docstrings: `𝔬(a, γ) = vfBall a γ = {x : v(xᵢ - aᵢ) > γ}`, `𝔠(0
   radii); `gball_eq_indBall` at radii that are values of points.
 * **`Dist.ball`**: the value `𝔡(a, γ) = 𝔡'(𝟙_{𝔬(a, γ)})` (Definitions 5.1, 5.5) for `a` a point of `T ⊇ S` and `γ` a
   radius definable over `T`; `ball_eq_val`: at a radius `v(c)`, the value of the family `𝔡_{c,e}`.
-* **Definition 5.11, Remark 5.12**: `Dist.SupportIn D γ` (`supp 𝔡 ⊆ 𝔠(0, γ)`), `Dist.HasBoundedSupport`
+* **Definition 5.11** (bounded support): `Dist.SupportIn D γ` (`supp 𝔡 ⊆ 𝔠(0, γ)`), `Dist.HasBoundedSupport`
   (`supp 𝔡 ⊆ 𝔠(0, γ)` for some `γ ∈ Γ(S)`), `hasBoundedSupport_iff` (support in a box `|x| ≤ |e|`, `e` a base point).
-* Lemma 5.2 with a uniform radius `γ ∈ Γ(S)` (`Dist.lemma_5_2_uniform`); **Lemma 5.13**, first part,
-  `Dist.lemma_5_13` (`supp 𝔡 ⊆ 𝔠(0, γ)` iff `𝔡(a, δ) = 0` on the balls missing `𝔠(0, γ)`). Lemma 5.2 and the second
-  part of Lemma 5.13, with the radius a definable `𝔬`-partition, are in `BoundedPartition`. With the variable-partition
+* Lemma 5.2 with a uniform radius `γ ∈ Γ(S)` (`Dist.lemma_5_2_uniform`); **Lemma 5.13**, third assertion ("Moreover"),
+  `Dist.lemma_5_13` (`supp 𝔡 ⊆ 𝔠(0, γ)` iff `𝔡(a, δ) = 0` on the balls missing `𝔠(0, γ)`). Lemma 5.2 and the first and
+  second assertions of Lemma 5.13, with the radius a definable `𝔬`-partition, are in `BoundedPartition`
+  (`Dist.val_eq_zero_of_ball_partition`, `Dist.lemma_5_13_essential`). With the variable-partition
   density of Corollary 5.4 (radii values of points): `VPart.val_eq_of_partition`, `VPart.val_eq_zero_of_partition`.
 * Ball values: `ball_regDist`, `AlmostInt.ball_dist`, `ball_fourierDist` (Definition 5.9), `ball_prodDist`
   (Definition 5.15), `ball_tensorDist` (Definition 5.16), `ball_dirac`; supports: `dirac_supportIn`,
@@ -139,7 +141,7 @@ def Dist.SupportIn (D : Dist S n) (γ : Gamma M) : Prop :=
   ∀ (T : Setting M) (hST : (S.C.base : Set M) ⊆ T.C.base) (f : IFn T n),
     (∀ x ∈ cBall0 γ, valueKCC f x = 0) → D.funct T hST f = 0
 
-/-- **`supp 𝔡` is bounded** (Remark 5.12): `supp 𝔡 ⊆ 𝔠(0, γ)` for some `γ ∈ Γ(S)`. -/
+/-- **Bounded support** (Definition 5.11 in the bounded setting): `supp 𝔡 ⊆ 𝔠(0, γ)` for some `γ ∈ Γ(S)`. -/
 def Dist.HasBoundedSupport (D : Dist S n) : Prop := ∃ γ : S.Gam, D.SupportIn (γ : Gamma M)
 
 theorem mem_cBall0_finiteValue_iff (e : VF M) (he : e ≠ 0) (x : Fin n → VF M) :

@@ -267,7 +267,7 @@ theorem exists_exc_of_rvCode (hS : RVCodeHyp S) (L : List (Bounded.HomRep (M := 
 /-- **Lemma 3.4** (bounded form), assuming Section 2's `RV`-code statement `RVCodeHyp S`: every
 `f ∈ fn^b(Ω)` is `f' + f''` with `f'` vanishing off a finite union of cosets of `𝒪` (and `𝔐`-invariant) and
 `f''` `𝒪`-invariant. -/
-theorem lemma_3_4 (hS : RVCodeHyp S) (f : S.Fun 1) (hf : Inv S mmSet f) :
+theorem lemma_3_4_of_rvCodeHyp (hS : RVCodeHyp S) (f : S.Fun 1) (hf : Inv S mmSet f) :
     ∃ (f' f'' : S.Fun 1) (Fs : Finset (VF M)), f = f' + f'' ∧ Inv S mmSet f' ∧ Inv S ooSet f'' ∧
       ∀ a : Fin 1 → VF M, (∀ c₀ ∈ Fs, a 0 - c₀ ∉ ooSet) → Setting.Fun.value S f' a = 0 := by
   induction f using Quotient.inductionOn with | _ R => ?_

@@ -9,8 +9,8 @@ with radii `r_h`, `e_h` of constancy and support of `h`); `(h 𝔡)'(f) = 𝔡'(
 **The Dirac distribution** `δ_{a₀}` (`dirac`, pieces `𝐜_{-v(c)}ⁿ 𝟙_{𝔬(a₀, v(c))}`): `δ_{a₀}'(f) = f(a₀)` (`funct_dirac`),
 and `δ̂₀(a, v(c)) = 𝐨_{v(c)}ⁿ` (`val_fourier_dirac_zero`).
 
-**Lemma 5.14 fails over `KRC^⋄`** (`fourier_dirac_not_regular`, `n ≥ 1`): `δ₀` has support `{0}` but `δ̂₀` is not
-`𝔡_h` for any `h ∈ ifn(VFⁿ)`: every such `h` has bounded support, while `δ̂₀(a, v(c)) = 𝐨_{v(c)}ⁿ` is a unit of the
+**Lemma 5.14 with `h ∈ ifn(VFⁿ)` fails** (`fourier_dirac_not_regular`, `n ≥ 1`; with `h ∈ ifn^a_n`, as in the paper, it
+is `Dist.lemma_5_14`): `δ₀` has support `{0}` but `δ̂₀` is not `𝔡_h` for any `h ∈ ifn(VFⁿ)`: every such `h` has bounded support, while `δ̂₀(a, v(c)) = 𝐨_{v(c)}ⁿ` is a unit of the
 nonzero ring `KCC^⋄` (`kcc_nontrivial`, from Section 3's `kccExp_eq_iff`) for every `a`.
 -/
 
@@ -240,7 +240,7 @@ theorem val_fourier_dirac_zero (T : Setting M) (hST : (S.C.base : Set M) ⊆ T.C
   have h0 : (0 : VF M) + ∑ i, a i * (0 : Fin n → VF M) i = 0 := by simp
   rw [kccExp_congr _ h0, kccExp_zero, mul_one]
 
-/-- **Lemma 5.14 fails over `KRC^⋄`** (for `n ≥ 1`): `δ₀` has support `{0}`, but `δ̂₀` is not the regular distribution of
+/-- **Lemma 5.14 fails for integrable `h`** (for `n ≥ 1`; with `h ∈ ifn^a_n` it is `Dist.lemma_5_14`): `δ₀` has support `{0}`, but `δ̂₀` is not the regular distribution of
 any `h ∈ ifn(VFⁿ)`, since every such `h` has bounded support while `δ̂₀(a, v(c)) = 𝐨_{v(c)}ⁿ ≠ 0` for all `a`. -/
 theorem fourier_dirac_not_regular (hn : 0 < n) (h : IFn S n) :
     fourierDist (dirac (0 : Fin n → VF M) (fun _ => S.zero_mem_base)) ≠ regDist h := by

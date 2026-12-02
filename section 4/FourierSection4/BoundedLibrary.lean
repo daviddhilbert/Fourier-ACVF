@@ -20,6 +20,8 @@ import FourierSection4.BoundedLemmaB
 import FourierSection4.BoundedIotaDef
 import FourierSection4.BoundedKCCLinear
 import FourierSection4.BoundedPaper
+import FourierSection4.BoundedClosures
+import FourierSection4.BoundedIotaGeneral
 
 /-!
 # Section 4 over the bounded coefficient ring `KRC^⋄`: entry point
@@ -71,4 +73,10 @@ imported together).
   `fourier_constant_on_balls`), Corollary 4.11 (`fourierAutomorphism`), Proposition 4.4 (`convolution_formula`),
   Corollary 4.12 (`fourier_mul`), Theorem 4.13 (`plancherel_formula`), Definition 4.5 and Lemma 4.8 (`iota_f`),
   Lemma B (`GammaFamily`, `lemmaB`).
+* `BoundedClosures`: the coding of `Γ`-parameters is narrow (`GammaFamily.value_const_large`, `value_zero_small`);
+  base change of the transform (`kccBc_fourierAt`) and Proposition 4.10, constancy, at every pair of points
+  (`fourier_constant_on_balls_all`); the radius `h(a)` (`exists_radius_on`); inversion at every point
+  (`fourier_inversion_pointwise`); Proposition 4.10, first step, with the bound of Lemma 4.8 (`prop_4_10_first_step`).
+* `BoundedIotaGeneral`: `ι_f` by the general construction (`DefRadius`, `iota_general`), Lemma 4.8 for a general
+  radius function (`lemma_4_8_general`), existence of a radius function (`exists_defRadius`).
 -/

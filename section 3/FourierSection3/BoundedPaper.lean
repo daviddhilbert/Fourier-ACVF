@@ -15,7 +15,12 @@ encodings (field elements of value `γ`, naming proofs) are inside the definitio
   `𝔠(aᵢ, γᵢ)`, `γᵢ ∈ Γ(S)`, centres and frequencies in `VF(S)`: the integral of `exp(χ_b(x) + θ(c))` over the
   polydisc is `vol(∏ 𝔟ᵢ) exp(χ_b(a) + θ(c))` if `b` satisfies the dual condition (`DualCond`) and `0` otherwise.
 * **Lemma 3.15** (`lemma_3_15`, `lemma_3_15_vol`) for open polydiscs `∏ 𝔬(xᵢ, γᵢ)`, `γᵢ ∈ Γ(S)`.
-* **Lemma 3.4** (`lemma_3_4`): `fn^b(Ω) = fn^b(Ω)_fin + fn^b(VF/𝒪)` (`fnOmegaFin`, `fnVO`).
+* **Lemma 3.4** (`lemma_3_4`): `fn^b(Ω) = fn^b(Ω)_fin + fn^b(VF/𝒪)` (`fnOmegaFin`: supports in definable finite
+  unions of cosets of `𝒪`; `fnVO`).
+* **Scaling and `𝐦_η`** (Corollary on dual volumes (2) and its notation): `oo_mul_valueOf`, `cc_mul_valueOf`
+  (`𝐨_{γ+η} = 𝐦_η 𝐨_γ`, `𝐜_{γ+η} = 𝐦_η 𝐜_γ` for `η = v(a)`, `a ∈ VF(S)^×`, `𝐦_η = S.jj η`), `mm_eq_oo_cc`, `mm_eq_cc_oo`
+  (`𝐦_η = 𝐨_{γ+η}𝐜_{−γ} = 𝐜_{γ+η}𝐨_{−γ}`), and for polydiscs `volPoly_mul_dual` (`vol(𝔟) vol(𝔟^ι) = 1`) and
+  `volPoly_mul_dual_eta` (`vol(𝔟) vol(𝔟^{ι(η)}) = ∏ 𝐦_{ηᵢ}`).
 * Radii of constancy in `Γ(S)` (`exists_radius_gam`).
 -/
 
@@ -223,20 +228,20 @@ section Decomposition
 
 variable (S : Setting M)
 
-/-- **`fn^b(Ω)_fin`**: the elements of `fn^b(Ω)` vanishing off finitely many cosets of `𝒪`. -/
+/-- **`fn^b(Ω)_fin`**: the elements of `fn^b(Ω)` whose support is contained in a definable finite union of cosets
+of `𝒪`. -/
 def fnOmegaFin : Submodule (KR S) (FnOmega S) where
-  carrier := {f | ∃ Fs : Finset (VF M), ∀ a : Fin 1 → VF M, (∀ c₀ ∈ Fs, a 0 - c₀ ∉ ooSet) →
-    Setting.Fun.value S f.1 a = 0}
-  zero_mem' := ⟨∅, fun a _ => Setting.Fun.value_zero _⟩
+  carrier := {f | ∃ E : Set (VF M), (rawMixedSpace (M := M) 1 0).Definable (S.C.base : Set M) (excCarrier E) ∧
+    FinCosets E ∧ ∀ a : Fin 1 → VF M, a 0 ∉ E → Setting.Fun.value S f.1 a = 0}
+  zero_mem' := ⟨∅, definable_excCarrier_empty, ⟨∅, fun x => by simp⟩, fun a _ => Setting.Fun.value_zero _⟩
   add_mem' := by
-    rintro f g ⟨Fs, hF⟩ ⟨Gs, hG⟩
-    refine ⟨Fs ∪ Gs, fun a ha => ?_⟩
+    rintro f g ⟨E, hEd, hEf, hF⟩ ⟨E', hE'd, hE'f, hG⟩
+    refine ⟨E ∪ E', Space.Definable.union _ hEd hE'd, finCosets_union hEf hE'f, fun a ha => ?_⟩
     show Setting.Fun.value S (f.1 + g.1) a = 0
-    rw [Setting.Fun.value_add, hF a (fun c hc => ha c (Finset.mem_union_left _ hc)),
-      hG a (fun c hc => ha c (Finset.mem_union_right _ hc)), add_zero]
+    rw [Setting.Fun.value_add, hF a (fun h => ha (Or.inl h)), hG a (fun h => ha (Or.inr h)), add_zero]
   smul_mem' := by
-    rintro r f ⟨Fs, hF⟩
-    refine ⟨Fs, fun a ha => ?_⟩
+    rintro r f ⟨E, hEd, hEf, hF⟩
+    refine ⟨E, hEd, hEf, fun a ha => ?_⟩
     show Setting.Fun.value S (r • f.1) a = 0
     rw [smul_value, hF a ha, mul_zero]
 
@@ -247,14 +252,15 @@ def fnVO : Submodule (KR S) (FnOmega S) where
   add_mem' := fun hf hg => Inv.add hf hg
   smul_mem' := fun c _ hf => Inv.smul c hf
 
-/-- **Lemma 3.4**: `fn^b(Ω) = fn^b(Ω)_fin + fn^b(VF/𝒪)`. -/
+/-- **Lemma 3.4**: `fn^b(Ω) = fn^b(Ω)_fin + fn^b(VF/𝒪)`, with `fn^b(Ω)_fin` defined by definable finite unions of
+cosets of `𝒪`. -/
 theorem lemma_3_4 : fnOmegaFin S ⊔ fnVO S = ⊤ := by
   refine eq_top_iff.mpr (fun f _ => ?_)
-  obtain ⟨f', f'', Fs, hsum, h1, h2, h3⟩ := lemma_3_4_bounded f.1 f.2
+  obtain ⟨f', f'', E, hEd, hEf, hsum, h1, h2, h3⟩ := lemma_3_4_def f.1 f.2
   have h2' : Inv S mmSet f'' := fun a a' h => h2 a a' (mmSet_subset_ooSet h)
   have e : f = ⟨f', h1⟩ + ⟨f'', h2'⟩ := Subtype.ext hsum
   rw [e]
-  exact Submodule.add_mem_sup ⟨Fs, h3⟩ h2
+  exact Submodule.add_mem_sup ⟨E, hEd, hEf, h3⟩ h2
 
 end Decomposition
 
@@ -268,6 +274,115 @@ theorem exists_radius_gam {S : Setting M} {n : ℕ} (f : S.Fun n) :
   obtain ⟨δ, hδ, h1, h⟩ := exists_definable_radius f
   exact ⟨⟨δ, S.gam_of_named hδ⟩, h1, h⟩
 
+/-! ### Scaling and `𝐦_η` -/
+
+section Scaling
+
+/-- **Scaling a disc by a point of the base**: `𝐨_{γ+v(e)} = 𝐣_{v(e)} 𝐨_γ` (`closed = false`) and `𝐜_{γ+v(e)} = 𝐣_{v(e)} 𝐜_γ`
+(`closed = true`), for every named `γ`. -/
+theorem disc_scale (S : Setting M) (closed : Bool) {γ : Gamma M} (hγ : Bounded.GammaNamed (S.C.base : Set M) γ)
+    (e : VF M) (he : e ≠ 0) (heS : e.val ∈ (S.C.base : Set M))
+    (hγe : Bounded.GammaNamed (S.C.base : Set M) (γ * finiteValue e he)) :
+    Bounded.toKRC S.hc G _ (if closed then Bounded.cD S.hc G hγe else Bounded.oD S.hc G hγe) =
+      S.jac e he heS * Bounded.toKRC S.hc G _ (if closed then Bounded.cD S.hc G hγ else Bounded.oD S.hc G hγ) := by
+  set g0 := radiusPt γ with hg0
+  have hg0v : vfValue g0 = γ.val := radiusPt_spec γ
+  have hge : vfValue (g0 * e) = (γ * finiteValue e he).val := by
+    rw [vfValue_mul_eq, hg0v]; rfl
+  have key : ∀ u : VF M, Valued.v (e⁻¹ * u) < Valued.v g0 ↔ Valued.v u < Valued.v (g0 * e) := fun u => by
+    rw [map_mul, map_inv₀, inv_mul_lt_iff₀ (v_pos he), map_mul, mul_comm (Valued.v e)]
+  have keyle : ∀ u : VF M, Valued.v (e⁻¹ * u) ≤ Valued.v g0 ↔ Valued.v u ≤ Valued.v (g0 * e) := fun u => by
+    rw [map_mul, map_inv₀, inv_mul_le_iff₀ (v_pos he), map_mul, mul_comm (Valued.v e)]
+  cases closed
+  · have h := scale_prod_eq e he heS (indFun S (Bounded.openDiscObject S.hc hγ))
+      (indFun S (Bounded.openDiscObject S.hc hγe)) (fun u => γ.val < vfValue u)
+      (fun u => (γ * finiteValue e he).val < vfValue u)
+      (fun a ha => by rw [openDisc_value, if_pos ha]) (fun a ha => by rw [openDisc_value, if_neg ha])
+      (fun a ha => by rw [openDisc_value, if_pos ha]) (fun a ha => by rw [openDisc_value, if_neg ha])
+      (fun u => by rw [← hg0v, ← hge, vlt_iff, vlt_iff]; exact key u)
+    have hi := congrArg (Setting.Fun.integral S) h
+    rw [scaleFun_integral, prodFun_integral, prodFun_integral, mmFun_integral, indFun_integral,
+      indFun_integral] at hi
+    have hq := qInv_unit S
+    show Bounded.toKRC S.hc G _ (Bounded.oD S.hc G hγe) = S.jac e he heS * Bounded.toKRC S.hc G _ (Bounded.oD S.hc G hγ)
+    calc Bounded.toKRC S.hc G _ (Bounded.oD S.hc G hγe)
+        = Bounded.toKRC S.hc G _ (Bounded.oD S.hc G hγe) * qInvS S * qS S := by rw [mul_assoc, hq, mul_one]
+      _ = S.jac e he heS * Bounded.toKRC S.hc G _ (Bounded.oD S.hc G hγ) * qInvS S * qS S := by
+          rw [mul_assoc (S.jac e he heS)]; exact congrArg (· * qS S) hi.symm
+      _ = _ := by rw [mul_assoc, hq, mul_one]
+  · have h := scale_prod_eq e he heS (indFun S (Bounded.closedDiscObject S.hc hγ))
+      (indFun S (Bounded.closedDiscObject S.hc hγe)) (fun u => γ.val ≤ vfValue u)
+      (fun u => (γ * finiteValue e he).val ≤ vfValue u)
+      (fun a ha => by rw [closedDisc_value, if_pos ha]) (fun a ha => by rw [closedDisc_value, if_neg ha])
+      (fun a ha => by rw [closedDisc_value, if_pos ha]) (fun a ha => by rw [closedDisc_value, if_neg ha])
+      (fun u => by rw [← hg0v, ← hge, vle_iff, vle_iff]; exact keyle u)
+    have hi := congrArg (Setting.Fun.integral S) h
+    rw [scaleFun_integral, prodFun_integral, prodFun_integral, mmFun_integral, indFun_integral,
+      indFun_integral] at hi
+    have hq := qInv_unit S
+    show Bounded.toKRC S.hc G _ (Bounded.cD S.hc G hγe) = S.jac e he heS * Bounded.toKRC S.hc G _ (Bounded.cD S.hc G hγ)
+    calc Bounded.toKRC S.hc G _ (Bounded.cD S.hc G hγe)
+        = Bounded.toKRC S.hc G _ (Bounded.cD S.hc G hγe) * qInvS S * qS S := by rw [mul_assoc, hq, mul_one]
+      _ = S.jac e he heS * Bounded.toKRC S.hc G _ (Bounded.cD S.hc G hγ) * qInvS S * qS S := by
+          rw [mul_assoc (S.jac e he heS)]; exact congrArg (· * qS S) hi.symm
+      _ = _ := by rw [mul_assoc, hq, mul_one]
+
+variable (S : Setting M) [S.FieldGenerated]
+
+/-- **`𝐨_{γ+η} = 𝐦_η 𝐨_γ`** for `γ ∈ Γ(S)` and `η = v(a)`, `a ∈ VF(S)^×` (`η ∈ Λ`), with `𝐦_η = S.jj η`. -/
+theorem oo_mul_valueOf (γ : S.Gam) (a : VF M) (ha0 : a ≠ 0) (haS : a.val ∈ (S.C.base : Set M)) :
+    S.oo (γ * S.valueOf a ha0 haS) = S.jj (S.valueOf a ha0 haS) * S.oo γ := by
+  rw [← S.jac_eq]
+  exact disc_scale S false (S.named γ) a ha0 haS (S.named (γ * S.valueOf a ha0 haS))
+
+/-- **`𝐜_{γ+η} = 𝐦_η 𝐜_γ`** for `γ ∈ Γ(S)` and `η = v(a)`, `a ∈ VF(S)^×`. -/
+theorem cc_mul_valueOf (γ : S.Gam) (a : VF M) (ha0 : a ≠ 0) (haS : a.val ∈ (S.C.base : Set M)) :
+    S.cc (γ * S.valueOf a ha0 haS) = S.jj (S.valueOf a ha0 haS) * S.cc γ := by
+  rw [← S.jac_eq]
+  exact disc_scale S true (S.named γ) a ha0 haS (S.named (γ * S.valueOf a ha0 haS))
+
+theorem cc_mul_oo_inv (γ : S.Gam) : S.cc γ * S.oo γ⁻¹ = 1 := by
+  have h := oo_mul_cc_inv S γ⁻¹
+  rw [inv_inv, mul_comm] at h
+  exact h
+
+/-- **`𝐦_η = 𝐨_{γ+η} 𝐜_{−γ}`** for every `γ ∈ Γ(S)` and `η ∈ Λ`. -/
+theorem mm_eq_oo_cc (γ : S.Gam) (a : VF M) (ha0 : a ≠ 0) (haS : a.val ∈ (S.C.base : Set M)) :
+    S.jj (S.valueOf a ha0 haS) = S.oo (γ * S.valueOf a ha0 haS) * S.cc γ⁻¹ := by
+  rw [oo_mul_valueOf, mul_assoc, oo_mul_cc_inv, mul_one]
+
+/-- **`𝐦_η = 𝐜_{γ+η} 𝐨_{−γ}`** for every `γ ∈ Γ(S)` and `η ∈ Λ`. -/
+theorem mm_eq_cc_oo (γ : S.Gam) (a : VF M) (ha0 : a ≠ 0) (haS : a.val ∈ (S.C.base : Set M)) :
+    S.jj (S.valueOf a ha0 haS) = S.cc (γ * S.valueOf a ha0 haS) * S.oo γ⁻¹ := by
+  rw [cc_mul_valueOf, mul_assoc, cc_mul_oo_inv, mul_one]
+
+/-- **`vol(𝔟) vol(𝔟^ι) = 1`** for every polydisc with radii `γᵢ ∈ Γ(S)`: the dual polydisc has radii `−γᵢ` and the
+other kind in each coordinate. -/
+theorem volPoly_mul_dual {n : ℕ} (γ : Fin n → S.Gam) (oc : Fin n → Bool) :
+    volPoly S γ oc * volPoly S (fun i => (γ i)⁻¹) (fun i => !oc i) = 1 := by
+  rw [volPoly, volPoly, ← Finset.prod_mul_distrib]
+  refine Finset.prod_eq_one (fun i _ => ?_)
+  cases oc i
+  · simp only [Bool.not_false, if_true, Bool.false_eq_true, if_false]; exact oo_mul_cc_inv S (γ i)
+  · simp only [Bool.not_true, if_true, Bool.false_eq_true, if_false]; exact cc_mul_oo_inv S (γ i)
+
+/-- **`vol(𝔟) vol(𝔟^{ι(η)}) = ∏ 𝐦_{ηᵢ}`** for `η ∈ Λⁿ` (`ηᵢ = v(aᵢ)`, `aᵢ ∈ VF(S)^×`): the `η`-dual polydisc has
+radii `−γᵢ + ηᵢ` and the other kind in each coordinate. -/
+theorem volPoly_mul_dual_eta {n : ℕ} (γ : Fin n → S.Gam) (oc : Fin n → Bool) (a : Fin n → VF M)
+    (ha0 : ∀ i, a i ≠ 0) (haS : ∀ i, (a i).val ∈ (S.C.base : Set M)) :
+    volPoly S γ oc * volPoly S (fun i => (γ i)⁻¹ * S.valueOf (a i) (ha0 i) (haS i)) (fun i => !oc i) =
+      ∏ i, S.jj (S.valueOf (a i) (ha0 i) (haS i)) := by
+  rw [volPoly, volPoly, ← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl (fun i _ => ?_)
+  cases oc i
+  · simp only [Bool.not_false, if_true, Bool.false_eq_true, if_false]
+    rw [cc_mul_valueOf, mul_left_comm, oo_mul_cc_inv, mul_one]
+  · simp only [Bool.not_true, if_true, Bool.false_eq_true, if_false]
+    rw [oo_mul_valueOf, mul_left_comm, cc_mul_oo_inv, mul_one]
+
+end Scaling
+
 end Paper
+
 
 end FourierSection3.Bdd

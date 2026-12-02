@@ -45,6 +45,7 @@ import FourierSection3.BoundedDualVol
 import FourierSection3.BoundedCharacterGNm
 import FourierSection3.BoundedCharacterNGNm
 import FourierSection3.BoundedPaper
+import FourierSection3.BoundedT35Laws
 
 /-!
 # Section 3 over the bounded coefficient ring `KRC^⋄`: entry point
@@ -127,7 +128,7 @@ and cannot be imported together with these.
 * `BoundedLemma32`: **Lemma 3.2** for the fibres of a coordinate projection (`fibreRep`, `fibreIFn`,
   `lastSlice_innerFun`, `lemma_3_2`).
 * `BoundedLemma34`: **Lemma 3.4** from Section 2's `RV`-code statement, taken as the explicit hypothesis
-  `RVCodeHyp S` (`lemma_3_4`: `f = f' + f''`, `f'` vanishing off finitely many cosets of `𝒪`, `f''`
+  `RVCodeHyp S` (`lemma_3_4_of_rvCodeHyp`: `f = f' + f''`, `f'` vanishing off finitely many cosets of `𝒪`, `f''`
   `𝒪`-invariant); the exceptional set as a plain bounded object (`excObj`, `FinCosets`); `lemma_3_4_of_exc`,
   `lemma_3_4_of_code`.
 * `BoundedLemma34Final`: **Lemma 3.4, unconditional** (`rvCodeHyp`: Section 2's `Setting.exists_rv_code_exc`
@@ -157,5 +158,13 @@ and cannot be imported together with these.
 * **`BoundedPaper`** (namespace `FourierSection3.Bdd.Paper`): **the headline statements for a field-generated base**
   `[S.FieldGenerated]`, radii `γ : S.Gam` (`Γ(S)`), classes `S.oo γ`, `S.cc γ`: `oo_mul_cc_inv` (`𝐨_γ 𝐜_{-γ} = 1`),
   Lemma 3.14 (`lemma_3_14_inside`, `lemma_3_14_outside`, `charIFn`, `volPoly`, `DualCond`), Lemma 3.15 (`lemma_3_15`,
-  `lemma_3_15_vol`, `polyDiscIFn`), Lemma 3.4 (`lemma_3_4 : fnOmegaFin S ⊔ fnVO S = ⊤`), `exists_radius_gam`.
+  `lemma_3_15_vol`, `polyDiscIFn`), Lemma 3.4 (`lemma_3_4 : fnOmegaFin S ⊔ fnVO S = ⊤`, with definable finite unions of
+  cosets of `𝒪`), `exists_radius_gam`; scaling and `𝐦_η` (`disc_scale`, `oo_mul_valueOf`, `cc_mul_valueOf`,
+  `mm_eq_oo_cc`, `mm_eq_cc_oo`), dual polydiscs (`volPoly_mul_dual`, `volPoly_mul_dual_eta`).
+* `BoundedT35Laws`: `KCC^⋄ ≠ 0` (`kcc_nontrivial`); `e_ω` for every `ω ∈ Ω(S)` (`exists_base_point_of_coset`,
+  `kccExpBall`, `kccExpBall_eq_iff`, `isUnit_kccExpBall`); the unit `𝟙_{𝔐×𝔐}` and associativity of `⋆` (`oneK`,
+  `starKb_one_left/right`, `starKb_assoc`); `fn¹(K)[Ω]` an ideal (`fn1_starKb`); `fn(K)` and `fn^b(Ω)_fin` subrings
+  (`fnK`, `fnOmegaFinRing`); the embedding `fn(VFⁿ) ↪ ifn(VFⁿ)` (`embIFn`, `embIFn_injective`); the paper's
+  generators `p − A_{(t,−t)} p ∈ 𝒜` (`antiDiag`, `rhoFun_antiDiag`, `gen_mem_ker`); hypothesis-free
+  `rhoKCC_surjective_bounded`, `ker_rhoKCC_bounded`, `starKb_comm`.
 -/

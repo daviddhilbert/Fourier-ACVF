@@ -18,10 +18,10 @@ term of degree `m + k`.
   then for every `a` the values at `a` of their partial integrals have the same image over the
   base of `S⟨a⟩`. (By Lemma A over `S⟨a⟩`.)
 
-Not done here: the base of the setting `S⟨a⟩` is a definable closure of `S ∪ {a}`, and the values
-of a function at `a` are taken over `S ∪ {a}` itself. To define the partial integral on classes of
-functions one still needs that the base change from `S ∪ {a}` to that closure is injective on
-`KRC^⋄`.
+The partial integral on classes of functions is defined in `BoundedFubini` (`Setting.Fun.pint`),
+through the injectivity of the base change of `KRC^⋄` from `S ∪ {a}` to the base of the reduced
+setting `S.reduce⟨a⟩` (`Setting.baseChangeKRC_extendVF_injective`). For a field-generated base the
+base of `S⟨a⟩` is the same (`Setting.extendVF_base_eq_reduce`, module `BoundedSliceBase`).
 -/
 
 set_option autoImplicit false

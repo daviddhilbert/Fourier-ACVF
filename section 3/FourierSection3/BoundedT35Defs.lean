@@ -11,7 +11,8 @@ locally constant at a radius named over the base, so the superscript `b` of the 
 * `fn1 S` = **`fn¹(K)[Ω]`**: the `K`-constant ones (`p(t, s) = p(t, s')` for `s, s' ∈ 𝒪`).
 * **`ρ(p)(d) = 𝐪 ∫_y p(y, d - y)`** (`rhoFun`): `rhoFun_inv` (`ρ(p) ∈ fn^b(Ω)`), `rhoFun_fn1`
   (`ρ(fn¹(K)[Ω]) ⊆ fn^b(VF/𝒪)`), `rhoLin : fn(K)[Ω] →ₗ fn^b(Ω)`, `rhoKCC = σ ∘ ρ : fn(K)[Ω] →ₗ KCC^⋄`.
-  `𝒜 = ker ρ` (`LinearMap.ker (rhoLin S)`); the paper's generators `p - A_{(t,-t)} p` lie in it.
+  `𝒜 = ker ρ` (`LinearMap.ker (rhoLin S)`); the paper's generators `p - A_{(t,-t)} p`, `t ∈ 𝒪 ∩ VF(S)`, lie in it
+  (`BoundedT35Laws.gen_mem_ker`).
 -/
 
 set_option autoImplicit false

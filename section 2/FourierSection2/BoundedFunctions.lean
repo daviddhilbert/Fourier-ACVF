@@ -9,7 +9,8 @@ functions with bounded support, locally constant at a radius that is definable u
 A **homogeneous representative of degree `k` on `VFⁿ`** is an object `X` of `μ_Γ VF^⋄[n + k]`
 over `S` (`HomRep`); it is a representative on `A ⊆ VFⁿ` when the first `n` coordinates of its
 points lie in `A`. For a point `a ∈ VFⁿ`, the fibre `X_a = {(y, t) | ((a, y), t) ∈ X}`, with the
-restricted form, is an object of `μ_Γ VF^⋄[k]` over `S⟨a⟩ = S ∪ {a₁, …, aₙ}` (`fibreObject`). The
+restricted form, is an object of `μ_Γ VF^⋄[k]` over the set of parameters `S ∪ {a₁, …, aₙ}`
+(`adjoinPt`; the base of the setting `S⟨a⟩` is its definable closure) (`fibreObject`). The
 **value** of `X` at `a` is the class of `X_a` in `KRC^⋄_a` (`valueAt`); the **integral** of `X` is
 the class of `X` in `KRC^⋄` (`integral`), the form of `VFⁿ` being `0`. A **representative** is a
 finite formal sum with signs (`Rep`), and `Fn` is the set of representatives up to equality of
@@ -43,7 +44,7 @@ namespace FourierSection2.Bounded
 
 variable {M : Type} [LRV.Structure M] [M ⊨ Axioms.ACVF]
 
-/-- The base `S⟨a⟩`: `S` and the coordinates of `a`. -/
+/-- The set of parameters `S ∪ {a₁, …, aₙ}`; the base of the setting `S⟨a⟩` is its definable closure. -/
 def adjoinPt (S : Set M) {n : ℕ} (a : Fin n → VF M) : Set M := S ∪ Set.range (vfValues a)
 
 theorem subset_adjoinPt (S : Set M) {n : ℕ} (a : Fin n → VF M) : S ⊆ adjoinPt S a :=

@@ -3,7 +3,7 @@ import FourierSection5.BoundedPaper
 /-!
 # Section 5 over `KRC^⋄`: Lemmas 5.2 and 5.13 with the radius given by a definable `𝔬`-partition
 
-In Lemma 5.2 and in the second part of Lemma 5.13, the radius `γ_a` attached to a
+In Lemma 5.2 and in the first two assertions of Lemma 5.13, the radius `γ_a` attached to a
 point `a` is given as a definable `𝔬`-partition `p` (in the paper it is obtained from the definability of the set where
 two distributions agree, which is not available for values in `KCC^⋄`).
 
@@ -17,7 +17,7 @@ two distributions agree, which is not available for values in `KCC^⋄`).
 * `VPart.ofPartition`: the data of Lemma 5.3 and Corollary 5.4 (`BoundedVarPartition`) from a definable `𝔬`-partition,
   with the bound of Lemma 7.5 instead of a bound given as a datum; `Dist.cor_5_4_partition`: Corollary 5.4 in that form.
 * `Dist.val_eq_of_ball_partition`: **Lemma 5.2 on a polydisc** (the proof of the paper: coherence at a radius above
-  the bound). `Dist.val_eq_zero_of_ball_partition`: **Lemma 5.13, second part, on a polydisc**.
+  the bound). `Dist.val_eq_zero_of_ball_partition`: **Lemma 5.13, first assertion** (on a polydisc).
 * **`Dist.lemma_5_2`**: for an `𝔬`-partition `p` of `VFⁿ` definable over `S`, if `𝔡₁(x, δ) = 𝔡₂(x, δ)` for all `x` and
   all `δ ≥ p(x)`, then `𝔡₁ = 𝔡₂`. **`Dist.lemma_5_13_essential`**: if `𝔡(x, δ) = 0` for all `x` and all `δ ≥ p(x)`,
   then `𝔡 = 0` (the regular distribution of `0`).
@@ -437,7 +437,7 @@ theorem lemma_5_2 {D₁ D₂ : Dist S n} (p : (Fin n → VF M) → Gamma M)
   exact graph_restrict_definable (hdef.mono hST)
     (by rw [ballV_eq a hc]; exact vfBall_definable a ha (T.finiteValue_named_of_mem c hc hcT))
 
-/-- **Lemma 5.13, second part**: if no point is an essential point of `𝔡`, the vanishing radius being a definable
+/-- **Lemma 5.13, second assertion**: if no point is an essential point of `𝔡`, the vanishing radius being a definable
 `𝔬`-partition `p` of `VFⁿ` (`𝔡(x, δ) = 0` for every point `x` and every radius `δ ≥ p(x)`), then `𝔡 = 0`. -/
 theorem lemma_5_13_essential {D : Dist S n} (p : (Fin n → VF M) → Gamma M)
     (hdef : (S.C.base : Set M).Definable LRV (vfGammaGraph Set.univ p)) (hpart : IsOpenDiscPartition Set.univ p)

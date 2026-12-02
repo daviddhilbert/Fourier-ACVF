@@ -18,7 +18,8 @@ Over the base of a setting `S`:
   **`Setting.Fun.integral_pint : ∫_{VFⁿ} (∫_{VFᵐ} f) = ∫_{VFⁿ⁺ᵐ} f`** (Fubini).
 * `Setting.Fun.slice a f`, the function `b ↦ f(a, b)` on `VFᵐ` over the base of `S⟨a⟩`, and
   `Setting.Fun.pint_value`: the value at `a` of the partial integral is the integral of the slice
-  (after the base change, which is injective).
+  (after the base change to the base of `S⟨a⟩`, which is injective for a field-generated base:
+  `Setting.baseChangeKRC_extendVF_injective_of_fieldGenerated`, module `BoundedSliceBase`).
 -/
 
 set_option autoImplicit false

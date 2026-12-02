@@ -22,6 +22,10 @@ import FourierSection5.BoundedPaper
 import FourierSection5.BoundedPartition
 import FourierSection5.BoundedLemma56
 import FourierSection5.BoundedLemma56Cases
+import FourierSection5.BoundedClosure
+import FourierSection5.BoundedConvFormula
+import FourierSection5.BoundedLemma53Iota
+import FourierSection5.BoundedVarPartitionNm
 
 /-!
 # Section 5 over the bounded coefficient ring `KRC^⋄`: entry point
@@ -62,9 +66,9 @@ the bounded chain cannot be imported together).
   `𝔡̂ = 𝔡_h` for `𝔡` of bounded support, `h` determined by `𝔡_h`, the convolution independent of the box.
 * `BoundedPaper`: **the statements in the paper's wording**, with `[S.FieldGenerated]` and radii in `Γ(S)`: `𝔡(a, γ)`
   (`Dist.ball`), `supp 𝔡 ⊆ 𝔠(0, γ)` (`Dist.SupportIn`), bounded support, Lemma 5.2 with a uniform radius, **Lemma
-  5.13** (first part), **Lemma 5.14** (`(fourierDist D).IsFn`), **Definition 5.17** (`Dist.conv`), **Theorem 5.19**
+  5.13** (third assertion), **Lemma 5.14** (`(fourierDist D).IsFn`), **Definition 5.17** (`Dist.conv`), **Theorem 5.19**
   (`𝓕(𝔡₁ * 𝔡₂) = 𝔡̂₁ 𝔡̂₂`).
-* `BoundedPartition`: **Lemma 5.2** and **Lemma 5.13, second part**, with the radius given by a definable
+* `BoundedPartition`: **Lemma 5.2** and **Lemma 5.13, first and second assertions**, with the radius given by a definable
   `𝔬`-partition (`Dist.lemma_5_2`, `Dist.lemma_5_13_essential`); Lemma 7.5 with a bound in the base
   (`exists_point_bound_ball`), definable completeness of `Γ` (`exists_named_bound`).
 * `BoundedLemma56`: **Lemma 5.6 from the stabilization data** (`Dist.Stab`: an open `V` and an `𝔬`-partition `p` with
@@ -73,4 +77,19 @@ the bounded chain cannot be imported together).
 * `BoundedLemma56Cases`: the stabilization data, hence Lemma 5.6 without hypothesis, for regular distributions
   (`regDist_stab`), Fourier transforms of distributions with bounded support (`fourierDist_stab`) and `δ₀`
   (`dirac_stab`, `V = VFⁿ ∖ {0}`, `p(a) = minᵢ v(aᵢ)`).
+* `BoundedClosure`: `𝔡'` is `KCC`-linear (`Dist.funct_smul`, `Dist.functL`); `regDist g = (AlmostInt.ofIFn g).dist`
+  (`regDist_eq_ofIFn`); Lemma 5.13, second assertion, both directions (`Dist.lemma_5_13_essential_iff`); **Lemma 5.6 on
+  a closed bounded definable `A ⊆ V`**, e.g. a bounded clopen `U` (`Dist.Stab.lemma_5_6_closed`, bound from Lemma 7.5 on
+  `A`: `Dist.Stab.exists_bound`); essential points and the consequence in Definition 5.11 (`Dist.VanishesAt`,
+  `Dist.IsEssential`, `Dist.funct_eq_zero_of_vanish`); `supp(𝔡₁ ⊗ 𝔡₂) ⊆ supp 𝔡₁ × supp 𝔡₂` (`Dist.isEssential_tensor`);
+  `ι_h` in Lemma 5.14 (`fourierA_const`); the second display of Definition 5.15 (`AlmostInt.funct_prod_averaged`);
+  Corollary 5.4, second sentence (`densA`, `valAt_densA`).
+* `BoundedConvFormula`: the function `f†` (`dagIFn`, `valAt_dagIFn`) and Fubini for it (`integral_dag_tensor`);
+  **Definition 5.17, the functional** (`convDist_funct`, `Dist.conv_funct`: `(𝔡₁ * 𝔡₂)(f) = (𝔡₁ ⊗ 𝔡₂)(f†)`); the
+  Fourier transform is injective (`fourierDist_injective`); `Dist.conv_comm`; **the symmetric case** (`Dist.convR`,
+  `Dist.convR_funct`, `Dist.theorem_5_19_right`, `Dist.convR_eq_conv`).
+* `BoundedLemma53Iota`: **Lemma 5.3 with `ι_f`** (`Dist.lemma_5_3_iota`, Section 4's `RadiusData.iotaG`).
+* `BoundedVarPartitionNm`: **Lemma 5.3 and Corollary 5.4 with named radii** (`VPartN`, `VPartN.ofPartition`,
+  `VPartN.valAt_G`, `VPartN.lemma_5_3`, `VPartN.cor_5_4`, `Dist.lemma_5_3_named`): `p(x)` any radius definable over the
+  field part of `T⟨x⟩`, densities with `Dist.ball` and named volumes.
 -/

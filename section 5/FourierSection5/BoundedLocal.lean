@@ -3,7 +3,8 @@ import FourierSection5.BoundedConvDist
 /-!
 # Section 5 over `KRC^⋄`: Lemma 5.14 and Theorem 5.19 in local form
 
-The paper's Lemma 5.14 is false over `KRC^⋄` (`fourier_dirac_not_regular`). Proposed replacement, proved here:
+With `h` required to be integrable (`h ∈ ifn`), Lemma 5.14 fails over `KRC^⋄` (`fourier_dirac_not_regular`); with
+`h ∈ ifn^a_n`, as in the paper, it is `Dist.lemma_5_14`. Local form, proved here:
 for `𝔡` supported in `|x| ≤ |γ|` and every box `U = {|b| ≤ |ε|}` (`ε` a point of the base), **`𝟙_U 𝔡̂ = 𝔡_{h_U}`**
 with `h_U = 𝟙_U ĝ ∈ ifn`, `g = 𝐜_{-v(r)}ⁿ 𝟙_{|x| ≤ |γ|} 𝔡_{r,γ}`, `|r| = min(|ε|⁻¹, |γ|)`, so `h_U(b) = 𝔡'(exp_b 𝟙_{|x| ≤ |γ|})`
 (`fourierDist_local_regular`, `valAt_fourier_lrFun`). **Theorem 5.19, local form** (`fourier_convDist_local`):
@@ -113,8 +114,8 @@ def lrFun : IFn S n :=
 /-- **The function of the local form of Lemma 5.14**: `h_U = 𝟙_{|b| ≤ |ε|} ĝ`, `h_U(b) = 𝔡'(exp_b 𝟙_{|x| ≤ |γ|})`. -/
 def lrH : IFn S n := mulIFn S n (cBox S ε hε hεS) (fourierIFn S n (lrFun D hγ hγS ε hε hεS))
 
-/-- **Lemma 5.14, local form** (with bounded functions the paper's form is false, see
-`fourier_dirac_not_regular`): if `supp 𝔡 ⊆ 𝔠(0, v(γ))`, then for every box `U = {|b| ≤ |ε|}` with `ε` a point of the base,
+/-- **Lemma 5.14, local form** (with `h` required to be integrable the global form fails, see
+`fourier_dirac_not_regular`; with `h ∈ ifn^a_n` it is `Dist.lemma_5_14`): if `supp 𝔡 ⊆ 𝔠(0, v(γ))`, then for every box `U = {|b| ≤ |ε|}` with `ε` a point of the base,
 `𝟙_U 𝔡̂ = 𝔡_{h_U}` with `h_U ∈ ifn(VFⁿ)`. -/
 theorem fourierDist_local_regular (hD : D.VanishOff γ) :
     prodDist (fourierDist D) (cBox S ε hε hεS) = regDist (lrH D hγ hγS ε hε hεS) := by

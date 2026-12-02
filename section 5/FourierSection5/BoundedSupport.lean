@@ -3,8 +3,8 @@ import FourierSection5.BoundedTensorDist
 /-!
 # Section 5 over `KRC^⋄`: support in a box (Definition 5.11, Lemma 5.13)
 
-The paper's support (essential points) is not definable in general; by Remark 5.12 a bounded support lies in a
-definable box. Here **`D.VanishOff γ`** says `supp 𝔡 ⊆ 𝔠(0, v(γ))`: `𝔡'(f) = 0` for every `f` vanishing on the box
+The paper's support (essential points) is not definable in general; bounded support is taken in the sense of
+Definition 5.11 of the bounded setting (support in a box). Here **`D.VanishOff γ`** says `supp 𝔡 ⊆ 𝔠(0, v(γ))`: `𝔡'(f) = 0` for every `f` vanishing on the box
 `|x| ≤ |γ|`. **Lemma 5.13** (bounded form, `Dist.val_eq_zero_of_vanishOff`): a ball missing the box has value `0`;
 conversely the vanishing of those ball values at radii `≤ |γ|` gives the support (`Dist.vanishOff_of_val`).
 Examples: `δ₀` (`dirac_vanishOff`), regular distributions (`regDist_vanishOff`), products (`prodDist_vanishOff`),
