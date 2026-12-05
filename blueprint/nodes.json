@@ -2652,9 +2652,88 @@
       "nota-int"
     ],
     "proof_uses": [],
-    "lean_status": "not formalized",
-    "scope_note": "Open question, not formalized. In the bounded setting $\\abs{G}$ is not locally constant near the zeros of $G$, so its restrictions to boxes are not functions of the bounded setting, $\\abs{G} \\notin \\ifn^a_n$ in general, and the regular distribution $\\gD_{\\abs{G}}$ of the earlier version is not available; the question replaces the corollary of that version. The conditional argument that follows the question in the paper (if $\\gD$ is as in its first part and the hypothesis of Lemma 5.6 holds for $\\wh{\\gD}$ with $\\dim_{\\VF}(\\VF^n \\mi V) < n$, then $Z$ and $\\bm f$ exist, by Lemma 5.8, Lemma 5.6 and [Yin, Special transformations in algebraically closed valued fields, Lemma~4.8]) is argued by hand only and is not formalized.",
-    "declarations": []
+    "lean_status": "partial",
+    "scope_note": "Partly formalized, after the release \\texttt{v1.0.0}, whose paper states the question as open. Proved without hypotheses, in the shape of the question (a distribution that agrees with $\\abs{G}$ on the admissible $U$, a proper Zariski closed $Z$, and a locally constant $\\bm f$ on $\\VF^n \\mi Z$ that represents $\\wh{\\gD}$): polynomials in one variable, with $Z = \\{0\\}$ (\\texttt{questionC\\_oneVar\\_main}), and products of polynomials in separate variables, with $Z$ the union of the coordinate hyperplanes (\\texttt{questionC\\_separated\\_main}). Proved assuming named hypotheses, which are propositions taken as arguments and not axioms: every nonzero polynomial, with $Z$ the zero set of a nonzero polynomial (\\texttt{questionC\\_poly}), assuming \\texttt{LemmaU1} (the classes in a definable family of bounded objects depend on the parameter only through finitely many values $\\rv(R_i)$) and \\texttt{SpecHK.Lemma810} (Lemma 8.10 of Yin, \\emph{Specialization of the Hrushovski--Kazhdan integral to local fields}); and every definable $G$ (\\texttt{questionC\\_definable\\_of\\_weight\\_separation}), assuming also \\texttt{NamedJacobianSeparatesValues} (distinct values $\\gamma$ have distinct classes $[\\gamma]_0$). Under the first two hypotheses every distribution given by one definable family satisfies the hypothesis of Lemma 5.6 off a hypersurface, and so does its Fourier transform (\\texttt{theoremU}, \\texttt{theoremU\\_fourier}); the argument that follows the question in the paper is \\texttt{questionC\\_of\\_fourier\\_stab}. The definable dependence on the coefficients asked in the last sentence of the question is formalized as well, with the distribution, the exceptional set and the density chosen once and definable jointly in the coefficients of a polynomial template: unconditionally in one variable (\\texttt{questionC\\_oneVar\\_coeff}) and for products in separate variables (\\texttt{questionC\\_separated\\_coeff\\_literal}), and for every nonzero polynomial assuming the first two hypotheses (\\texttt{questionC\\_poly\\_coeff}).",
+    "declarations": [
+      {
+        "name": "FourierSection5.Bdd.questionC_oneVar_main",
+        "provider": null,
+        "file": "section 5/FourierSection5/QuestionCMain.lean",
+        "line": 241
+      },
+      {
+        "name": "FourierSection5.Bdd.questionC_separated_main",
+        "provider": null,
+        "file": "section 5/FourierSection5/QuestionCMain.lean",
+        "line": 258
+      },
+      {
+        "name": "FourierSection5.Bdd.questionC_poly",
+        "provider": null,
+        "file": "section 5/FourierSection5/QuestionCPolyTube.lean",
+        "line": 1002
+      },
+      {
+        "name": "FourierSection5.Bdd.questionC_definable_of_weight_separation",
+        "provider": null,
+        "file": "section 5/FourierSection5/QuestionCClosedTube.lean",
+        "line": 4446
+      },
+      {
+        "name": "FourierSection5.Bdd.questionC_of_fourier_stab",
+        "provider": null,
+        "file": "section 5/FourierSection5/QuestionCMain.lean",
+        "line": 292
+      },
+      {
+        "name": "FourierSection5.Bdd.theoremU",
+        "provider": null,
+        "file": "section 5/FourierSection5/QuestionCTheoremUMain.lean",
+        "line": 69
+      },
+      {
+        "name": "FourierSection5.Bdd.theoremU_fourier",
+        "provider": null,
+        "file": "section 5/FourierSection5/QuestionCTheoremUMain.lean",
+        "line": 101
+      },
+      {
+        "name": "FourierSection5.Bdd.LemmaU1",
+        "provider": null,
+        "file": "section 5/FourierSection5/QuestionCUniform.lean",
+        "line": 133
+      },
+      {
+        "name": "FourierSection5.SpecHK.Lemma810",
+        "provider": null,
+        "file": "section 5/FourierSection5/QuestionCHypotheses.lean",
+        "line": 24
+      },
+      {
+        "name": "FourierSection5.Bdd.NamedJacobianSeparatesValues",
+        "provider": null,
+        "file": "section 5/FourierSection5/QuestionCClosedTube.lean",
+        "line": 4407
+      },
+      {
+        "name": "FourierSection5.Bdd.questionC_oneVar_coeff",
+        "provider": null,
+        "file": "section 5/FourierSection5/QuestionCCoeffFull.lean",
+        "line": 113
+      },
+      {
+        "name": "FourierSection5.Bdd.questionC_separated_coeff_literal",
+        "provider": null,
+        "file": "section 5/FourierSection5/QuestionCCoeffSepLiteral.lean",
+        "line": 974
+      },
+      {
+        "name": "FourierSection5.Bdd.questionC_poly_coeff",
+        "provider": null,
+        "file": "section 5/FourierSection5/QuestionCCoeffFull.lean",
+        "line": 83
+      }
+    ]
   },
   {
     "id": "pre-dis-fourier",
