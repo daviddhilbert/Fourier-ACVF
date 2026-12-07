@@ -14,6 +14,10 @@ import FourierSection5.BoundedPaper
 import FourierSection5.QuestionCPolyTube
 import FourierSection5.QuestionCClosedTube
 import FourierSection5.QuestionCCoeffSepLiteral
+import FourierSection5.QuestionCSeparationFinal
+import FourierSection5.QuestionCSeparationMeasured
+import FourierSection5.QuestionCU1OneParam
+import FourierSection5.QuestionCU1Zero
 import FourierSection6.Library
 
 /-!
@@ -33,12 +37,11 @@ representative of a distribution, and the entry points `BoundedLooseEndsLibrary`
 (the change of variables along maps that move one coordinate at a time, the Iwahori–Hecke algebra of
 Example 2.18, Theorem 3.5 with the paper's anti-diagonal ideal, Lemma 3.2 along such changes of
 variables).
-It also imports the answer to Question C of Section 5 (`FourierSection5.QuestionC*`): unconditionally for
-polynomials in one variable and in separate variables (`questionC_oneVar_main`, `questionC_separated_main`), and,
-assuming the named hypotheses `LemmaU1`, `SpecHK.Lemma810` and (for definable `G`) `NamedJacobianSeparatesValues`, for
-every nonzero polynomial (`questionC_poly`) and every definable `G` (`questionC_definable_of_weight_separation`). The
-hypotheses are propositions taken as arguments, not axioms.
-The dependence on the coefficients asked in the second part of Question C, with the distribution, the
-exceptional set and the density chosen once and definable jointly in the coefficients, is `questionC_oneVar_coeff` and
-`questionC_separated_coeff_literal` (unconditional) and `questionC_poly_coeff` (assuming `LemmaU1` and `SpecHK.Lemma810`).
+It also imports the answer to Question C of Section 5 (`FourierSection5.QuestionC*`), with no hypotheses: for
+every nonzero polynomial (`questionC_poly_unconditional`), with the definable dependence on the coefficients
+(`questionC_poly_coeff_unconditional`; in one variable and in separate variables also `questionC_oneVar_coeff` and
+`questionC_separated_coeff_literal`), and for every definable `G` (`questionC_definable_unconditional`). The three
+statements first taken as named hypotheses are proved: Lemma U1 (`lemmaU1_holds`), Lemma 8.10 of *Specialization of
+the Hrushovski–Kazhdan integral to local fields* (`SpecHK.specHK_lemma810`) and the separation of the classes
+`[γ]₀` (`namedJacobianSeparatesValues_holds`). The versions of the theorems that take them as arguments are kept.
 -/

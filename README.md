@@ -66,30 +66,30 @@ over every setting (`FourierSection2.Setting.krcDiamond_nontrivial`).
   essential points (`Dist.exists_iota`). Lemma 5.6 is proved for a given open set and `𝔬`-partition of constancy, and without
   that datum for regular distributions, the Dirac distribution and Fourier transforms of distributions
   with bounded support.
-  Question C, the analogue of Bernstein's theorem, is answered in the modules `FourierSection5.QuestionC*`,
-  added after release `v1.0.0`, whose paper still states it as open. Since `|G|` is not locally constant
-  near the zeros of `G`, its regular distribution does not exist in the bounded setting; the answer is a
-  renormalization of `|G|` along its zero set. It is proved unconditionally for polynomials in one variable
-  (`questionC_oneVar_main`, with `Z = {0}`) and for products of polynomials in separate variables
-  (`questionC_separated_main`), together with the definable dependence on the coefficients
-  (`questionC_oneVar_coeff`, `questionC_separated_coeff_literal`). For every nonzero polynomial
-  (`questionC_poly`, `questionC_poly_coeff`) and every definable `G` (`questionC_definable_of_weight_separation`)
-  it is proved assuming named hypotheses, which are propositions taken as arguments, not axioms: `LemmaU1`
-  (the classes in a definable family of bounded objects depend on the parameter only through finitely many
-  values `rv(Rᵢ)`), `SpecHK.Lemma810` (Lemma 8.10 of *Specialization of the Hrushovski–Kazhdan integral to
-  local fields*, [daviddhilbert/specializing-HK](https://github.com/daviddhilbert/specializing-HK), commit
-  `b5bcd1b`) and, for definable `G`, `NamedJacobianSeparatesValues` (distinct values `γ` have distinct classes
-  `[γ]₀`). Under the first two, every distribution given by one definable family satisfies the hypothesis of
-  Lemma 5.6 off a hypersurface, and so does its Fourier transform (`theoremU`, `theoremU_fourier`).
+  Question C, the analogue of Bernstein's theorem, is answered positively, with no hypotheses, in the modules
+  `FourierSection5.QuestionC*`, added after release `v1.0.0`, whose paper still states it as open. Since `|G|` is
+  not locally constant near the zeros of `G`, its regular distribution does not exist in the bounded setting; the
+  answer is a renormalization of `|G|` along its zero set. Proved: polynomials in one variable
+  (`questionC_oneVar_main`, with `Z = {0}`), products of polynomials in separate variables
+  (`questionC_separated_main`), every nonzero polynomial (`questionC_poly_unconditional`) and every definable `G`
+  (`questionC_definable_unconditional`), and the definable dependence on the coefficients
+  (`questionC_oneVar_coeff`, `questionC_separated_coeff_literal`, `questionC_poly_coeff_unconditional`). Along the
+  way, every distribution given by one definable family satisfies the hypothesis of Lemma 5.6 off a hypersurface,
+  and so does its Fourier transform (`theoremU_unconditional`, `theoremU_fourier_unconditional`). Three statements
+  used there were first taken as hypotheses and are now proved: the classes in a definable family of bounded
+  objects depend on the parameter only through finitely many values `rv(Rᵢ)` (`lemmaU1_holds`); Lemma 8.10 of
+  *Specialization of the Hrushovski–Kazhdan integral to local fields*
+  ([daviddhilbert/specializing-HK](https://github.com/daviddhilbert/specializing-HK), commit `b5bcd1b`;
+  `SpecHK.specHK_lemma810`); and distinct values `γ` have distinct classes `[γ]₀`
+  (`namedJacobianSeparatesValues_holds`).
 * **Section 6.** The technical section: definable centres of definable discs (Lemma 6.3),
   `𝔬`-partitions (Definition 6.4, Lemma 6.5), local constancy off a set of smaller dimension
   (Lemma 6.6), Lemma B, dual polydiscs and dual volumes (Definition 6.7, Corollary 6.8, Notation 6.9).
   The module `FourierSection6.Technicalities` collects these statements under the numbering of the
   paper; each is proved in a pinned dependency or in the section that uses it.
 
-Open: the three named hypotheses above, on which the answer to Question C depends for polynomials that
-are not products of polynomials in separate variables and for definable `G`; Lemma 5.6 for a distribution
-that is not given by one definable family; Remark 5.12 for a bound below every element of `Γ(S)`,
+Open: Lemma 5.6 for a distribution that is not given by one definable family; Remark 5.12 for a bound
+below every element of `Γ(S)`,
 and `ι_𝔡` on definable sets that are not open; whether `𝐥` is a zero divisor of `KCC^⋄` (if it is not, the factor `𝐥`
 can be dropped from the integrals through fibres with parameters in `Γ`); that a definable bijection with
 continuous partial derivatives has the Jacobian property (this would give the change of variables for an
