@@ -4399,11 +4399,11 @@ theorem ClosedTube.signedPieces_uniform (hG : GraphOver S G)
     (closedTubeBox_definable _ e (e_mem_sce S c e)) (closedTubeBox_clopen e he)
     (box_bounded_renorm e he) c hc (c_mem_sce S c e)) z x).trans (hJ z x).symm
 
-/-- **Separation hypothesis** (named hypothesis, not proved here): distinct finite valuations give
-distinct named Jacobian classes, i.e. `[v(a)]₀ = [v(b)]₀ ⇒ v(a) = v(b)` over every setting. Assumed as a
-named hypothesis, a proposition taken as an argument (needed only for definable `G` that are not
-polynomials); on paper it follows from the specialization of specializing-HK §9, resting on Forey–Yin
-Theorem 3.22. -/
+/-- **Separation hypothesis**, proved in `QuestionCSeparationFinal` (`namedJacobianSeparatesValues_holds`): distinct finite valuations give
+distinct named Jacobian classes, i.e. `[v(a)]₀ = [v(b)]₀ ⇒ v(a) = v(b)` over every setting. First taken as a
+named hypothesis, a proposition passed as an argument (needed only for definable `G` that are not
+polynomials). The proof transfers a coincidence of classes to a base given by a field of Puiseux series,
+where a coefficient of the motivic zeta function of Forey–Yin, Section 8, separates them. -/
 abbrev NamedJacobianSeparatesValues (M : Type) [LRV.Structure M] [M ⊨ Axioms.ACVF] : Prop :=
   ∀ (T : Setting M) (a b : VF M) (ha : a.val ∈ qcBase T) (hb : b.val ∈ qcBase T)
     (ha₀ : a ≠ 0) (hb₀ : b ≠ 0),

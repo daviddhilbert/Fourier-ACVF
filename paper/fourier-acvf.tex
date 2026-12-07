@@ -437,6 +437,7 @@ and $\rv : K^{\times} \fun \RV(K)$ be the quotient map. Note that, for each $a \
 \efig
 \end{equation*}
 where the bottom sequence is exact. This structure may be expressed by a two-sorted first-order language $\lan{RV}$ (see Definition~\ref{defn:lrv}), where $K$ is referred to as the $\VF$-sort and $\RV$ is taken as a new sort, the $\RV$-sort.
+
 Now let $\mVF[*]$ and $\mRV[*]$ be two categories of definable sets with volume forms with values in $\RV$ that are respectively associated with the $\VF$-sort and the $\RV$-sort, where the notation ``$[*]$'' means gradation by ambient dimension. The main construction of the Hrushovski-Kazhdan theory is a canonical homomorphism from the Grothendieck semiring $\gsk \mVF[*]$ to the Grothendieck semiring $\gsk \mRV[*]$ modulo a semiring congruence relation $\isp$ on the latter. In fact, it turns out to be an isomorphism. This construction has three main steps.
 \begin{enumerate}[{Step} 1.]
  \item First we define a lifting map $\bb L$ from the set of objects in $\mRV[*]$ into the set of objects in $\mVF[*]$. Next we single out a subclass of isomorphisms in $\mVF[*]$, which are called special bijections. Then we show that for any object $A$ in $\mVF[*]$ there is a special bijection
@@ -463,7 +464,8 @@ There are certain fundamental properties of additive characters that must hold i
 
 
 Let us now describe in more detail how the sections of this paper are organized. In Section~\ref{section:1st:prop} we introduce and recall notation and terminology. There are also a few technical results that will be needed in later sections. They may be skipped (at least the proofs) without impairing the essential understanding of the rest of the paper and hence are deferred to the last section. Some simple modifications of the target ring of integration are also carried out, and the ring is built from bounded objects and shown to be nonzero. This ring, in this paper, is our analogue of the real field. It is no longer graded and has more invertible elements. It is further enlarged in Section~\ref{section:integrable} via a tautological additive character and thereby becomes an analogue of the complex field. We then single out a subclass of definable functions that will be the focus of the discussions in the subsequent sections, namely integrable functions. With bounded objects these are the functions that are locally constant at a definable radius and have bounded support; for them desirable features such as the Fubini property and closure under convolution can be proved easily. In Section~\ref{section:with:add:char} the Fourier transform is defined, which perhaps should be called the Fourier-Laplace transform. Thereafter various fundamental integral identities involving the Fourier transform are established, for example, the convolution formula, the Fourier inversion formula, which holds at every point, the Plancherel formula, etc. Although distributions may seem manifestly non-first-order, a basic theory of definable distributions can be developed within our framework, which we shall do in Section~\ref{section:dist}.
-The results of this paper are formalized in the proof assistant Lean~4, in the bounded setting described above: \url{https://github.com/daviddhilbert/Fourier-ACVF}, release \texttt{v1.0.0}, which also contains this paper. Its blueprint, \url{https://daviddhilbert.github.io/Fourier-ACVF/}, gives for each numbered statement the Lean declarations that prove it, or says that it is open; the open points are also stated in the text, where they occur.
+
+The results of this paper are formalized in the proof assistant Lean~4, in the bounded setting described above: \url{https://github.com/daviddhilbert/Fourier-ACVF}, release \texttt{v1.1.0}, which also contains this paper. Its blueprint, \url{https://daviddhilbert.github.io/Fourier-ACVF/}, gives for each numbered statement the Lean declarations that prove it, or says that it is open; the open points are also stated in the text, where they occur.
 
 On the level of local fields there is also a very general approach to motivic integration, namely the Cluckers-Loeser theory~\cite{cluckers:loeser:constructible:motivic:functions}; see~\cite{gordon:yaffe:2008} for an excellent exposition. Their construction of exponential integrals is contained in~\cite{cluckers:loeser:motivic:fourier:transform}. There is also a comparable theory of motivic integration for real closed fields (see \cite{Yin:int:tcvf}). For a general introduction to the development before these general approaches we refer to the articles~\cite{hales:2005, loo:mot}.
 
@@ -476,6 +478,7 @@ I would like to thank Thomas Hales for many hours of stimulating discussions dur
 The construction of exponential integrals in this paper is of a formal nature and works for any version of the Hrushovski-Kazhdan style motivic integration that satisfies the Fubini property and the change of variables formula. For concreteness we work in the setting of \cite{Yin:int:acvf}: an algebraically closed valued field of pure characteristic $0$, considered as a model of the $\lan{RV}$-theory $\ACVF$, with the bounded objects of \cite{forey:yin:bounded} and volume forms that take values in $\Gamma$. No section of the valuation is used.
 
 The reader is referred to~\cite{Yin:special:trans, Yin:int:acvf} for notation and terminology. The nomenclature and the notation in \cite[Definitions~2.1, 2.2, 2.6, Notation~2.9, 2.10]{Yin:special:trans} shall be used frequently.
+
 \begin{defn}\label{defn:lrv}
 The language $\lan{RV}$ has the following sorts and symbols:
 \begin{itemize}
@@ -530,8 +533,11 @@ is a valuation with the valuation ring $\OO = \rv^{-1}(\RV^{\circ})$ and its max
 moreover, the valuation $\vv$ is nontrivial, the kernel of $\rv \rest \VF^{\times}$ is $1 + \MM$, and the map $\OO \fun \K$ that sends $a$ to $\rv(a)$ if $a \notin \MM$ and to $0$ if $a \in \MM$ is a ring homomorphism.
 \end{itemize}
 \end{defn}
+
+
 \refstepcounter{thm}\label{defn:cross}
 From this moment forth we fix a sufficiently saturated model $\gC$ of $\ACVF(0, 0)$ in the language $\lan{RV}$, and a small substructure $S$ of $\gC$ which is $\VF$-generated and whose value group $\Gamma(S)$ is nontrivial, as in \cite[Section~7]{Yin:int:acvf}. The theory $\ACVF$ admits quantifier elimination in $\lan{RV}$ \cite[Theorem~2.3]{Yin:special:trans}. We write $\Lam = \vv(\VF(S)^{\times})$; it is a subgroup of $\Gamma(S)$ and may be a proper one.
+
 \begin{nota}\label{indexing}
 Unless otherwise specified, by writing $a \in A$ we shall mean that $a$ is a finite tuple $(a_1, a_2, \ldots)$ of elements (or ``points'') of $A$, whose length, denoted by $\lh(a)$, is not always indicated.
 
@@ -545,6 +551,7 @@ Given a function $f : A \fun B$, we shall often write $A_b$ for the pullback fib
 \begin{conv}\label{conv:imag}
 Let $\textup{res} : \RV \fun \K$ be the function given by $\textup{res} \rest \K^{\times} = \id$ and $\textup{res}(t) = 0$ for all $t \notin \K^{\times}$. Technically speaking, $+ : \K^2 \fun \K$ is a function symbol only in the imaginary sort $\K$, which, as in \cite{hrushovski:kazhdan:integration:vf, Yin:special:trans, Yin:int:acvf}, is subsumed into the $\RV$-sort.
 \end{conv}
+
 \begin{defn}\label{defn:disc}
 A subset $\gb$ of $\VF$ is an \emph{open disc} if there is a $\gamma \in \Gamma$ and a $b \in \gb$ such that $a \in \gb$ if and
 only if $\vv(a - b) > \gamma$; it is a \emph{closed disc} if $a \in \gb$ if and only if $\vv(a - b) \geq \gamma$; it is an
@@ -564,7 +571,9 @@ By a substructure we mean one that is equal to its definable closure. Parameters
 
 At times it is convenient to work in the expansion $\gC^{\bullet}$ of \cite[Section~3]{Yin:int:acvf}, which has one additional sort $\DC$ for the open and closed discs. Discs serve as names of definable sets only. By \cite[Lemma~3.13]{Yin:special:trans} every disc that is definable over $S$ contains a point that is definable over $S$. For a disc $\ga \sub \VF$ the corresponding element of $\DC$ is denoted by $\dot \ga$.
 \end{conv}
+
 Certain structural facts about definable sets are collected in the last section. Recall from \cite[Section~4]{Yin:special:trans} the $\VF$-dimension $\dim_{\VF}$ of a definable set and the $\RV$-dimension $\dim_{\RV}$ of a definable set in the $\RV$-sort, and from \cite[Definitions~9.10, 9.14]{Yin:special:trans} the Jacobians $\jcb_{\VF}$, $\jcb_{\RV}$ and $\jcb_{\Gamma}$. A property holds \emph{almost everywhere} on a set, or for \emph{almost all} of its points, if it holds outside a definable subset of smaller dimension.
+
 \begin{defn}[$\mVF$-categories]\label{defn:f:VF:cat}
 An object of the category $\mVF[k]$ is a definable pair $(A, \omega)$, where
 \begin{itemize}
@@ -605,10 +614,14 @@ which is understood as the correspondence between $f(U)$ and $g(V)$ induced by $
 \end{defn}
 
 These are the categories of \cite[Section~10]{Yin:special:trans} and \cite[Sections~2 and 7]{Yin:int:acvf}. In degree $0$ they are taken with the convention of \cite[Definitions~10.1, 10.3]{Yin:special:trans}, which follows \cite[Definitions~8.10, 8.13]{hrushovski:kazhdan:integration:vf}: an object of $\mRV[0]$ or $\mVF[0]$ is a finite set with an arbitrary nonzero definable volume form, a morphism is a definable bijection that preserves the form exactly, and products multiply the forms, also when one factor has degree $0$. For $r \in \RV(S)^{\times}$ we write $[r]_0 \in \gsk \mRV[0]$ for the class of a single point with the form $r$. Then $[(U, f, r \omega)] = [r]_0 [(U, f, \omega)]$ and $[r]_0 [r']_0 = [r r']_0$.
+
 \refstepcounter{thm}\label{defn:RES:cat}
 \refstepcounter{thm}\label{def:Ga:cat}
 
 Set $\mVF[*] = \coprod_k \mVF[k]$, similarly for $\mRV[*]$.
+
+
+
 \begin{nota}\label{nota:RV:ele}
 Let $(\RV^{\circ \circ})^{\times} = \rv(\MM \mi \{0\})$. We introduce the following shorthand for some elements of the Grothendieck semigroups and their groupifications:
 \[
@@ -639,6 +652,7 @@ where the ideal $\mu \mathbf{I}$ is generated by the element $\mathbf{j}$.
 \end{thm}
 
 The theorem holds over every base $S \la a \ra$ of Convention~\ref{conv:s}, which satisfies the same hypotheses as $S$.
+
 \begin{nota}
 Henceforth let us abbreviate $\gsk \KRCV[k] / \misp$, $\gsk  \KRCV[*] /  \misp$ as $\gsk \RV_k$, $\gsk \RV$, respectively. Their groupifications are abbreviated accordingly.
 \end{nota}
@@ -660,6 +674,7 @@ All elements of the forms $\bm o_{\gamma}$, $\bm c_{\gamma}$ in $\KRC$ are units
 
 Let $\tau$ be the volume form on $\VF^{\times}$ given by $a \efun \rv(a)^{-1}$. Note that $\tau$ is nothing but a motivic version of the classical volume form $dx/x$. The form on $\RV^{\times}$ induced by $\tau$ is also denoted by $\tau$. We shall simply write $\bm a_0^{\tau}$ as $\bm l$ in $\KRC$.
 \end{nota}
+
 \par\medskip\noindent\textbf{Bounded objects.} If $\ggk \RV$ is formed from all objects of $\mRV[*]$, as above, then $\KRC = 0$. Indeed, let $\MM^{\times} = \MM \mi \{0\}$ and $T = [(\MM^{\times}, \tau)]$. The bijections $(a, b) \efun (a, ab)$ and $(a, d) \efun (a/d, d)$, with Jacobians $a$ and $1/d$, give isomorphisms
 \[
 (\MM^{\times} \times \MM^{\times}, 1) \cong (\{0 < \vv(a) < \vv(d)\}, \tau(a)),
@@ -678,6 +693,7 @@ We therefore work, from now on, with the bounded objects of \cite{forey:yin:boun
 Let $\mu_{\Gamma} \VF^{\diamond}[k]$ be the category of \cite[Section~6]{forey:yin:bounded}. Its objects are the proper invariant sets with $k$ $\VF$-coordinates, together with a $\Gamma$-valued volume form that is constant on the polydiscs of one radius. Its morphisms are the compositions of relatively unary proper covariant homeomorphisms $F$ with $\omega = \sigma \circ F + \vv(\jcb_{\VF} F)$ almost everywhere. In particular they are bijections. Accordingly, the integral of a function is invariant under a definable bijection of a clopen definable subset of $\VF^n$ that changes one coordinate at a time and whose partial derivative in that coordinate has a locally constant valuation, when the volume form is shifted by the valuation of the Jacobian; and under compositions of such maps. This covers the maps $x_i \efun a(\hat x) x_i + b(\hat x)$ with $a$, $b$ definable functions of the other coordinates, which are not affine in general.
 
 \par\medskip\noindent\textbf{Change of variables.} \emph{Let $A \sub \VF^n$ be clopen and definable, and let $\phi : A \fun B$ be a continuous definable bijection with bounded image and inverse $\psi$. Suppose that there are $\rho_0 \in \Gamma(S)$ and a definable $J : B \fun \mgl_n(\VF)$ whose entries have valuations bounded below such that $y + \go(0, \delta)^n \sub B$ and $\psi(y + \go(0, \delta)^n) = \psi(y) + J(y)\, \go(0, \delta)^n$ for all $y \in B$ and $\delta \geq \rho_0$. Then for every function $\bm f$ on $A$ the function $\phi^{\jcb}(\bm f) : y \efun [\vv(\det J(y))]_0\, \bm f(\psi(y))$ on $B$ is a function of the bounded setting, and $\int_B \phi^{\jcb}(\bm f) = \int_A \bm f$.} The proof applies the Fubini property to $(x, y) \efun \bm f(x) \bm 1[\phi(x) \in y + \go(0, \delta)^n]$: integrating first in $y$ gives $\bm o_{\delta}^n \int_A \bm f$, by translation invariance, and integrating first in $x$ gives $\bm o_{\delta}^n \int_B \phi^{\jcb}(\bm f)$, by the affine change of variables over $S \la y \ra$; then one divides by the unit $\bm o_{\delta}^n$. No decomposition of $\phi$ into maps that change one coordinate at a time is used. For example, inversion on $\UU$ satisfies the hypothesis, with $J(y) = -y^{-2}$.
+
 From now on $\ggk \RV$ denotes $\ggk \mu_{\Gamma} \VF^{\diamond}[*]$. When $S$ is $\VF$-generated, this ring is isomorphic to $\ggk \mu_{\Gamma} \RV^{\mathrm{db}}[*] / J_{\mathrm{var}}$ \cite[Theorem~7.26]{forey:yin:bounded}. For $\gamma \in \Gamma(S)$:
 \begin{itemize}
  \item $\bm o_{\gamma}$, $\bm c_{\gamma}$ and $\bm a_{\gamma}$ are the classes of $\go(0, \gamma)$, $\gc(0, \gamma)$ and $\vv^{-1}(\gamma)$ with the form $0$; these sets are proper invariant;
@@ -692,6 +708,7 @@ From now on $\ggk \RV$ denotes $\ggk \mu_{\Gamma} \VF^{\diamond}[*]$. When $S$ i
 
 Since the morphisms are bijections, forgetting the forms is a ring homomorphism $\ggk \mu_{\Gamma} \VF^{\diamond}[*] \fun \ggk \VF_*$ \cite[Corollary~7.27]{forey:yin:bounded}. Composed with the retraction $\bb E_b$ to $\sggk \RES$, it sends $[\MM]$ to $[1]$ and $[\OO]$ to $[\A]$, so it sends $\bm c_0 \bm o_0$ to $[\A]$. The element $[\A]$ is not nilpotent in $\sggk \RES$: counting points over finite fields gives a homomorphism to an ultraproduct of $\mathbb{Z}$, an integral domain, under which $[\A]$ has nonzero image. Hence $\ggk \RV[(\bm c_0 \bm o_0)^{-1}] \neq 0$. Its zeroth graded piece contains $1$ and is contained in $\KRC$, so $\KRC \neq 0$. The same argument applies over $S \la a \ra$. \qed
 
+
 Let $A \sub \VF^n$ be a definable subset. A \emph{homogeneous representative of degree $k$ on $A$} is an object $\bm X = (X, \omega)$ of $\mu_{\Gamma} \VF^{\diamond}[n + k]$ with $\pr_{\leq n}(X) \sub A$; for every $a \in A$, the fiber $\bm X_a = (X_a, \omega \rest X_a)$ is an object of $\mu_{\Gamma} \VF^{\diamond}[k]$ over $S \la a \ra$. Its \emph{value} at $a$ is $[\bm X_a] \sqrt{\bm c_0 \bm o_{0}}^{-k} \in \KRC_{a}$. A \emph{representative} is a finite formal sum of homogeneous representatives with signs, and its value at $a$ is the corresponding sum. Two representatives are \emph{equivalent} if they have the same value at every $a \in A$. The set of equivalence classes is denoted by $\fn(A, \KRC)$. It is a commutative ring under the pointwise operations, possibly without a unit, and a $\KRC$-module. For $\bm f \in \fn(A, \KRC)$ and $a \in A$ we write $\bm f(a) \in \KRC_{a}$ for the value; an equality $\bm f(a) = \bm g(b)$ is an equality in $\KRC_{a, b}$. The \emph{support} of $\bm f$ is $\supp(\bm f) = \{a \in A : \bm f(a) \neq 0\}$.
 
 For a homogeneous representative $\bm X$ of degree $k$ set
@@ -704,11 +721,14 @@ and extend additively.
 
 \emph{Proof.} Write $u = \bm c_0 \bm o_0$. By the decomposition $\KRC_{a} = T_0 \oplus T_{-1} \sqrt{u}$ of Notation~\ref{nota:vol} it is enough to treat two sums $F^+$, $F^-$ of homogeneous representatives of one degree $k$ such that $[F^+(a)] = [F^-(a)]$ in $T$ over $S \la a \ra$, for every $a \in A$. A sum of objects of one degree is an object, so $F^+$ and $F^-$ are objects of $\mu_{\Gamma} \VF^{\diamond}[n + k]$. This means that there are $N$ and an object $Z_a$ of $\mu_{\Gamma} \VF^{\diamond}[k + 2N]$ over $S \la a \ra$ with $u^N [F^+(a)] + [Z_a] = u^N [F^-(a)] + [Z_a]$ in $\gsk \mu_{\Gamma} \VF^{\diamond}[k + 2N]$. By compactness $N$ can be chosen independent of $a$, and the objects $Z_a$ form a definable family $Z$ over $A$.
 
-Suppose first that $n = 1$. The union over $a$ of isomorphisms between the two sides need not be a morphism of $\mu_{\Gamma} \VF^{\diamond}$, and $Z$ need not be proper invariant, so we pass to the $\RV$-sort. By \cite[Theorem~7.26]{forey:yin:bounded} over $S \la a \ra$, the equality above is an equality between classes of doubly bounded objects of the $\RV$-sort modulo $\misp$. The contraction of \cite[Lemma~7.14]{forey:yin:bounded} can be carried out relative to the first coordinate: there is a proper invariant family over $S$ whose fiber at every $a$ is, modulo $\misp$, the class of a contraction of $u^N F^+(a)$, and similarly for $F^-$. The fibers of $Z$ are clopen outside a finite definable set $C \sub \VF$; near $C$ we replace $Z$ by its translate by a point of $\VF(S)$ of large value, which does not change the classes of its fibers and makes $Z$ proper invariant. Then \cite[Lemma~7.14]{forey:yin:bounded} gives $u^N [F^+] + [Z] = u^N [F^-] + [Z]$ over $S$. Therefore $u^N (\int_A F^+ - \int_A F^-) = 0$, and $u$ is invertible in $\KRC$.
+Suppose first that $n = 1$. The union over $a$ of isomorphisms between the two sides need not be a morphism of $\mu_{\Gamma} \VF^{\diamond}$, and $Z$ need not be proper invariant, so we pass to the $\RV$-sort. By \cite[Theorem~7.26]{forey:yin:bounded} over $S \la a \ra$, the equality above is an equality between classes of doubly bounded objects of the $\RV$-sort modulo $\misp$. The contraction of \cite[Lemma~7.14]{forey:yin:bounded} can be carried out relative to the first coordinate: there is a proper invariant family over $S$ whose fiber at every $a$ is, modulo $\misp$, the class of a contraction of $u^N F^+(a)$, and similarly for $F^-$; both families can be chosen with fibers that are constant in $a$ on the discs of one radius $\delta \in \Gamma(S)$.
+
+The cancelling objects are treated in the same way, on the $\RV$-sort: by compactness there is one $S$-definable family of doubly bounded objects whose fiber at every $a$ cancels the two contractions at $a$. This family need not be proper invariant. Its fibers are clopen, and its labels are uniformly bounded, only over the bounded clopen definable sets that avoid some finite definable set $C \sub \VF$, by \cite[Lemma~2.54]{forey:yin:bounded} and compactness. Clopen fibers alone would not suffice: the discs $a \MM$ with $0 \neq a \in \OO$, for instance, need radii that grow without bound as $a$ tends to $0$. Choose $e \in \VF(S)$ with $\vv(e) > \delta$ and $\vv(e) > \vv(c - c')$ for all distinct $c, c' \in C$, let $D$ be the union of the discs $\go(c, \vv(e))$ with $c \in C$, and for $a \in D$ replace the fibers at $a$ of the cancelling family and of the two contraction families by their fibers at $a + e$. The point $a + e$ lies outside $D$, at distance $\abs{e}$ from $C$. After the cancelling family is restricted to a box that contains the projections of the two contraction families, the new families only have fibers taken over a bounded clopen set that avoids $C$, and they are proper invariant by \cite[Lemma~6.5]{forey:yin:bounded}. The contraction families do not change, since their fibers are constant on the discs of radius $\delta < \vv(e)$; and the new cancelling family still cancels them at every $a$, because the old one does so at $a + e$. Adding both contraction families to the cancelling family, so that the two sides have the same projection, \cite[Lemma~7.14]{forey:yin:bounded} gives $u^N [F^+] + [Z] = u^N [F^-] + [Z]$ over $S$, with $Z$ now this cancelling family. Therefore $u^N (\int_A F^+ - \int_A F^-) = 0$, and $u$ is invertible in $\KRC$.
 
 Let $n > 1$ and $a_1 \in \VF$. The fibers of $F^+$ and $F^-$ at $a_1$ are representatives on a subset of $\VF^{n - 1}$ over $S \la a_1 \ra$ with the same values, so by induction they have the same integral in $\KRC_{a_1}$. Hence $F^+$ and $F^-$, read as representatives of degree $n - 1 + k$ on a subset of $\VF$, have the same value at every $a_1$, and the case $n = 1$ applies. \qed
 
 The lemma holds over every $S \la c \ra$. The support of $\bm f$ is in general not definable; its complement is a union of definable sets. The support of $\bm f$ is bounded, and $\bm f$ vanishes outside $\go(0, \gamma)$ for some $\gamma \in \Gamma(S)$.
+
 The following two crucial properties justify conceptually our calling the map $\int_A$ an integration. Let $\bm f \in \fn(A, \KRC)$ with $A \sub \VF^n$.
 \begin{itemize}
  \item Fubini property. For a nonempty $E \sub [n]$ the function $\pr_E(\bm f) : a \efun \int_{A_a} \bm f \in \KRC_{a}$ belongs to $\fn(\pr_E(A), \KRC)$, and for any nonempty subsets $E_1, E_2 \sub [n]$,
@@ -722,6 +742,7 @@ Here $\pr_E(\bm f)$ is represented by the representatives of $\bm f$, read with 
 \]
 transports a representative along $\phi$ and adds $\vv(\jcb_{\VF} \phi^{-1}) = - \vv(\det L)$ to its form. So $\int_B \bm f \circ \phi^{-1} = [\vv(\det L)]_0 \int_A \bm f$. More generally the formula holds whenever the transport along $\phi$ is a morphism of $\mu_{\Gamma} \VF^{\diamond}$; whether this is so for every proper covariant homeomorphism is left open in \cite[Section~6]{forey:yin:bounded}.
 \end{itemize}
+
 \begin{defn}\label{defn:bd:032014}
 A subset $B \sub \VF^n  \times \RV^m$ is \emph{bounded} if both $\vv(\pr_{\VF}(B))$ and $\vrv(\pr_{\RV}(B))$ are bounded from below.
 
@@ -743,6 +764,7 @@ With pointwise multiplication, $\fn(A, \KRC)$ becomes a commutative ring. For $\
 \]
 Here $A \sub \VF^n$, and $f *_{\omega} g$ belongs to $\fn(A, \KRC)$ by the Fubini property, applied to the function $(a, x) \efun f(x) g(a x^{-1})$ on $A \times A$. Clearly if the group operation of $A$ is a bounded function then $\fn^b(A, \KRC)$ is a subring of $\fn(A, \KRC)$. In the bounded setting the convolution requires that $(a, x) \efun f(x) g(a x^{-1})$ be a function in $\fn(A \times A, \KRC)$. This holds when the group law is affine, in particular for the additive group $\VF^n$, and for $\msl_2$ in the coordinates of Example~\ref{exam:sl2}. \emph{Open in the bounded setting:} the convolution on other definable groups; it needs a change of variables for their group laws, which is available here only for maps that change one coordinate at a time.
 \end{conv}
+
 \begin{exam}\label{exam:sl2}
 Let $G = \msl_2$, which also stands for $\msl_2(\VF)$ if no further qualification is indicated (similarly for subsets of $G$). Let $G = KAN$ be the Iwasawa decomposition, where $K = G(\OO)$, $A$ is the subgroup of diagonal matrices, and $N$ is the subgroup of unipotent upper triangular matrices. The opposite of $N$, that is, the subgroup of unipotent lower triangular matrices, is denoted by $\overline N$. The Borel subgroup $B = AN$ of $G$ contains exactly upper triangular matrices and its opposite $\overline B = A \overline N$ contains exactly lower triangular matrices. The Iwahori subgroup $I$ of $K$ is the pre-image of $B(\K)$ under the residue map $\res : G(\OO) \fun G(\K)$.
 
@@ -780,6 +802,7 @@ This makes $C_c(I \setminus G /I)$ a unital associative algebra with the multipl
 
 In the bounded setting the convolution is computed in the following coordinates. Identify $G$ with $\VF^3 \mi \{x = y = 0\}$ by $g \efun (x, y, s)$, where $(x, y)$ is the first row of $g$ and its second row is $P(x, y) + s(x, y)$, with $P(x, y) = (0, x^{-1})$ if $\vv(x) \leq \vv(y)$ and $P(x, y) = (- y^{-1}, 0)$ otherwise. In these coordinates the Haar form is $0$, and $I$ corresponds to $\UU \times \OO \times \MM$. A bounded function on $G$ is then a function on $\VF^3$ that vanishes outside $G_N = \{\vv(x) \leq N\} \cup \{\vv(y) \leq N\}$ for some $N \in \Gamma(S)$. Right translation by $\beta \in G(S)$ is the composition of a fibrewise translation $s \efun s + c_{\beta}(x, y)$ and a linear map of determinant $1$, so by the change of variables it preserves integrals. Consequently $\bm f * \bm g$ is again bounded, the convolution is associative, it preserves $I$-bi-invariance, and $\int_{x \in G} \bm 1_I(x) \bm f(a x^{-1}) = \bm l \bm f(a) = \int_{x \in G} \bm f(x) \bm 1_I(a x^{-1})$ for every $I$-bi-invariant bounded $\bm f$, so that $\bm 1_I$ is the identity of the normalized convolution.
 \end{exam}
+
 \section{Integrable functions}\label{section:integrable}
 Recall that $\Omega \coloneqq \VF / \MM$, a subset of imaginary elements, is viewed as a motivic analogue of the subgroup of roots of unity of the unit circle and the quotient map $\theta : \VF \fun \Omega$ a motivic analogue of a generic additive character.
 
@@ -794,6 +817,7 @@ Let $O$ be a definable subset of $\Omega$ or of $\VF / \OO$, the set of $\K$-cos
 We treat $\Omega$; the case of $\VF / \OO$ is the same, with closed balls in place of open ones. Let $\omega \in O$. The finite family $\pi^{-1}(\pi(\omega))$ of cosets of $\MM$ is definable over $S \la \pi(\omega) \ra$, which is $(\VF, \Gamma)$-generated. By \cite[Lemma~3.13]{Yin:special:trans}, $\omega$ contains a point of $\VF$ that is definable over $S \la \pi(\omega) \ra$. By \cite[Lemma~3.3]{Yin:special:trans} this point is algebraic over $S$, since elements of $\Gamma$ do not enlarge the $\VF$-part of the algebraic closure. So $O$ is contained in the image under $\theta$ of the small set $\VF \cap \acl(S)$, and since $O$ is definable and the model is saturated, $O$ is finite.
 \end{proof}
 Consequently the sets of cosets over which the formal sums $\sum_{\omega \in O}$ below are taken are finite, and these sums are finite sums.
+
 \begin{defn}
 Let $V$ be a definable abelian group and $W$ a definable subgroup of $V$. A definable function $\bm f \in \fn(V)$ is \emph{$W$-invariant} if, for any $a \in V$ and any $b \in W$, $\bm f(a) = \bm f(a b)$. The subgroup of $\fn(V)$ of $W$-invariant functions is denoted by $\fn(V)^W$.
 \end{defn}
@@ -806,6 +830,7 @@ Every $\bm f \in \fn(\VF)^{\MM}$ (resp.\ $\fn(\VF)^{\OO}$) has a representative 
 \begin{proof}
 Since $\bm f$ is constant on the cosets of $\MM$, $\bm f * \bm 1_{\MM} = \bm o_{0} \bm f$ for the convolution without normalization. A representative of $\bm f * \bm 1_{\MM}$ is given over $a$ by the pairs $(x, t)$ with $x \in a + \MM$ and $t$ in the fiber of a representative of $\bm f$ over $x$; its fibers over two points of one coset of $\MM$ coincide. Multiplying it by $[\OO] = \bm c_0$ gives a representative of $\bm c_0 \bm o_{0} \bm f = \bm f$ with the same property. For $\fn(\VF)^{\OO}$ exchange $\MM$ and $\OO$.
 \end{proof}
+
 Convolution in $\fn(\Omega)$ is normalized as in Example~\ref{exam:sl2}, that is, $(\bm f * \bm g)(a) = \bm q \int_{x \in \VF} \bm f(x) \bm g(a - x)$, since $\vol(\MM) = \bm q^{-1}$, and consequently $\fn(\Omega)$ becomes a unital commutative ring with identity $\bm 1_{\MM}$. By Lemma~\ref{quot:id} we may and shall identify $\fn(\VF)^{\MM}$ with $\fn(\Omega)$. Similarly $\fn(\OO)^{\MM}$, whose elements are the functions in $\fn(\VF)^{\MM}$ that vanish outside $\OO$, and $\fn(\VF)^{\OO}$ may be identified with $\fn(\K)$, $\fn(\VF/\OO)$, respectively. We are interested in the subrings $\fn^b(\Omega)$, $\fn(\K)$ and the subgroup $\fn^b(\VF/\OO)$ of bounded functions (see Definition~\ref{defn:bd:032014}). Of course $\fn(\K)$ is also a subring of $\fn^b(\Omega)$. On the other hand, $\fn^b(\VF / \OO)$ may be naturally identified with a subgroup of $\fn^b(\Omega)$. Since $\fn^b(\VF / \OO)$ does not contain units and, for $\bm f \in \fn^b(\Omega)$ and $\bm g \in \fn^b(\VF / \OO)$,
 \[
 \bm f * \bm g \in \fn^b(\VF / \OO),
@@ -820,6 +845,7 @@ For every $\bm f \in \fn^b(\Omega)$ there are an $\bm f' \in \fn^b(\Omega)_{\fin
 \begin{proof}
 Let $g$ be an $\RV$-valued code of a representative of $\bm f$, obtained by relative contraction, so that points with the same code have the same value of $\bm f$. By \cite[Lemma~3.18]{Yin:special:trans}, applied to the subgroup $\OO$, there are finitely many cosets of $\OO$ away from which $g$ is constant on each coset of $\OO$. Let $D$ be their union. Then $\bm f' = \bm f \bm 1_D$ and $\bm f'' = \bm f \bm 1_{\VF \mi D}$ are as required.
 \end{proof}
+
 Next we consider the ring $\fn(\K \times \Omega) = \fn(\OO \times \VF)^{\MM \times \MM}$, where convolution is again normalized as in Example~\ref{exam:sl2}, with the factor $\bm q^2$ since $\vol(\MM \times \MM) = \bm q^{-2}$, which is compatible with convolution in $\fn(\Omega)$ via the Fubini property for $\KRC$-valued integrals. The functions in $\fn(\K \times \Omega)$ whose support projects into a finite definable subset of $\Omega$ form a subring. Although it is not the group ring $\fn(\K)[\Omega]$ in the usual sense, we abuse the notation slightly to denote it as such. Also note that if we write a typical element $\bm p$ in $\fn(\K)[\Omega]$ as a formal sum $\sum_{\omega \in O} \omega \bm f_{\omega}$, where $O$ is a finite definable subset of $\Omega$, then $\bm f_{\omega}$ is an element of $\fn(\K)$ over $S \la c \ra$ for any $c \in \omega$, and by \cite[Lemma~3.13]{Yin:special:trans} $c$ can be chosen definably in $\omega$. We call $\bm f_{\omega}$ the coefficient of $\omega$. If each $\bm f_{\omega}$ is a constant function then $\bm p$ is a \emph{$\K$-constant} function. Let $\fn^1(\K)[\Omega]$ be the subgroup of $\fn(\K)[\Omega]$ of $\K$-constant functions. Since multiplication is given by convolution in $\fn(\K \times \Omega)$, it is easy to see that $\fn^1(\K)[\Omega]$ is an ideal of $\fn(\K)[\Omega]$.
 
 Since $\K$ is a subgroup of $\Omega$, there are two natural actions of $\K$ on $\fn(\K \times \Omega)$: one on the $\K$-coordinate and the other on the $\Omega$-coordinate. We identify them as follows. For any $\bm f, \bm g \in \fn(\K \times \Omega)$, if there are $t, t' \in \K$ such that, for every $(s, \omega) \in \K \times \Omega$,
@@ -854,6 +880,7 @@ The statement is modelled on \cite[Theorem~11.3]{hrushovski:kazhdan:integration:
 
 By Lemma~\ref{fun:omega:decom}, the quotient map restricts to a surjective homomorphism $\sigma: \fn^b(\Omega)_{\fin} \fun \fn^b(\Omega) / \fn^b(\VF / \OO)$. So $\sigma \circ \rho$ is surjective, and by (3) its kernel is $\fn^1(\K)[\Omega] + \mdl A$.
 \end{proof}
+
 The quotient ring
 \[
 \fn(\K)[\Omega] / (\fn^1(\K)[\Omega] + \mdl A)
@@ -873,6 +900,7 @@ Similarly, if for each $\omega \in \Omega$ we let $e_{\omega} \in \fn^b(\Omega)$
 \omega \efun e_{\omega} + \fn^b(\VF / \OO)
 \]
 is a group homomorphism from the group $\Omega(S)$ of definable elements of $\Omega$ into the group of units of $\KCC$, and it is injective. For an arbitrary $\omega \in \Omega$ and $c \in \omega$, $e_{\omega}$ gives a unit of $\KCC_{c}$. So $\Omega(S)$ may be considered as a multiplicative subgroup of $\KCC$.
+
 \begin{nota}
 In writing we shall not distinguish $\KRC$ and $\Omega$ from their canonical images in $\fn^b(\Omega)$ or $\KCC$. Also, to emphasize the transition from an additively written group to a multiplicatively written group, we shall think of the embedding of $\Omega$ into $\fn^b(\Omega)$ or $\KCC$ as an exponential map and denote it by $\exp$.
 \end{nota}
@@ -884,6 +912,7 @@ A function $\bm f \in \fn(A, \KCC)$ is \emph{integrable} if there is a represent
 
 Almost integrable and locally integrable functions are not elements of $\fn(A, \KCC)$ in the bounded setting; they are defined in Section~\ref{section:dist}.
 \end{defn}
+
 \begin{nota}\label{nota:int}
 The subsets of $\fn(A, \KCC)$ of integrable functions, almost integrable functions, and locally integrable functions are denoted by $\ifn(A)$, $\ifn^{a}(A)$, and $\ifn^{l}(A)$, respectively. If $A = \VF^n$ then we simply write $\ifn_n$, etc. Obviously these are subgroups of $\fn(A, \KCC)$ and are closed under pointwise multiplication. In the bounded setting $\ifn(A) = \fn(A, \KCC)$.
 \end{nota}
@@ -936,8 +965,11 @@ Let $A \sub \VF^n$. For all nonempty $E_1, E_2 \sub [n]$ and every $\bm f \in \i
 \emph{Proof.} For $i = 1, 2$ let $\tilde{\bm f}_i$ and $\gamma_i$ be a representative and a bound as in the definition of $\ifn_{E_i}(A)$, and take $\gamma \in \Gamma(S)$ with $\gamma \leq \gamma_1, \gamma_2$ and $\gamma < 0$, so that $\go(0, \gamma)$ is a union of $\OO$-cosets. Write $L_i = \leb(\tilde{\bm f}_i)$. For $a \in \pr_{E_i}(A)$ the value $\pr_{E_i}(\bm f)(a)$ is the class of $\leb(\tilde{\bm f}_i \rest A_a)$, which is $\OO$-invariant outside $\go(0, \gamma)$; so $a \efun \bm 1_{\go(0, \gamma)} \leb(\tilde{\bm f}_i \rest A_a)$ is an integrable representative of $\pr_{E_i}(\bm f)$, by the Fubini property in $\KRC$. By the Fubini property over each $S \la d \ra$ and Lemma~A, the iterated integral on $E_i$ is the class of $\bm 1_{\go(0, \gamma)} L_i$. As in the proof of Proposition~\ref{integration:C}, $L_1 - L_2 = \leb(\tilde{\bm f}_1 - \tilde{\bm f}_2)$ is $\OO$-invariant, hence so is $\bm 1_{\go(0, \gamma)} (L_1 - L_2)$, and the two iterated integrals are equal. \qed
 
 Therefore, the Fubini property also holds for integrable functions. The change of variables formula holds as well. For a bijection $\phi : A \fun B$ with $A, B \sub \VF^n$ that is the restriction of a translation by a point of $\VF(S)^n$, of a permutation of the coordinates, or of a map $x \efun (x_1, \ldots, c x_i + e x_j, \ldots, x_n)$ with $c, e \in \VF(S)$, $c \neq 0$ and $j \neq i$, or a definable bijection of a clopen definable set that changes one coordinate at a time with a locally constant valuation of its partial derivative in that coordinate (Section~2), or a composition of such maps, each applied to a function that vanishes outside its domain, and $\bm f \in \ifn(A)$, let $\phi^{\jcb}(\bm f)$ be represented by $(b, d) \efun \phi^{\jcb}(\tilde{\bm f}(-)(d))(b)$, where $\phi^{\jcb}$ is taken over $S \la d \ra$ with the Jacobian of $\phi$ in the variables of $A$. The values are transported pointwise, so this is a representative, uniformly bounded if $\tilde{\bm f}$ is, and its class depends only on $\bm f$. Then $\phi^{\jcb}(\bm f) \in \ifn(B)$ and $\int_A \bm f = \int_B \phi^{\jcb}(\bm f)$, by the change of variables over each $S \la d \ra$ and Lemma~A. Consequently, integrals may be compared through fibres: if $T$ is such a composition, $\phi = \pr_{\leq n_1} \circ T$, and $\int_{\phi^{-1}(a)} \bm f = \int_{\phi^{-1}(a)} \bm g$ for every $a \in \VF^{n_1}$, the fibres being integrated through $y \efun T^{-1}(a, y)$, then $\int \bm f = \int \bm g$, by the Fubini property.
+
 \par\medskip\noindent\textbf{Remark.} Let $\phi$ be a definable map on $A \sub \VF^n$, and $\bm f, \bm g \in \ifn(A)$. (1) If $\phi$ has values in $\RV$ and $\int_{\phi^{-1}(\rv(c))} \bm f = \int_{\phi^{-1}(\rv(c))} \bm g$ over $S \la c \ra$ for every $c \in \VF^{\times}$, then $\int \bm f = \int \bm g$, by the Fubini property over the points $c$: the set $\{c : \rv(c) = \phi(x)\}$ is a ball, whose volume is a unit. (2) If $\phi$ has values in $\Gamma$, with $\phi(x) \in \vv(\VF(S \la x \ra)^{\times})$ for every $x \in A$, and $\int_{\phi^{-1}(\vv(c))} \bm f = \int_{\phi^{-1}(\vv(c))} \bm g$ over $S \la c \ra$ for every $c \in \VF^{\times}$, the same argument gives $\bm l (\int \bm f - \int \bm g) = 0$, since the sphere $\{c : \vv(c) = \phi(x)\}$ has volume $[\phi(x)]_0 \bm l$. So $\int \bm f = \int \bm g$ in $\KCC[\bm l^{-1}]$, which is not the zero ring since $\bm l$ is not nilpotent. Whether $\bm l$ is a zero divisor in $\KCC$ is not known. (3) The condition on $\phi(x)$ in (2) cannot be dropped. For $\eta \in \Gamma(S) \mi \Lam$ and $\phi \equiv \eta$, the hypothesis of (2) holds for $\bm f = \bm 1_{\go(0, \gamma + \eta)}$ and $\bm g = [\eta]_0 \bm 1_{\go(0, \gamma)}$, by scaling with $c$, while $\int \bm f - \int \bm g = \bm o_{\gamma + \eta} - [\eta]_0 \bm o_{\gamma}$, which is annihilated by $\bm a_{\eta}$ and is nonzero when $\VF(S) = \C((t))$ and $\eta = \vv(t)/2$ (see the remark after Notation~\ref{nota:vol:m}).
+
 \refstepcounter{thm}\label{inv:para}
+
 \begin{defn}
 Suppose that $A$ is a subgroup of $\VF^n$. A function $f \in \fn(A, \KCC)$ is a \emph{definable additive character} of $A$ if it is a group homomorphism $A \fun \Omega$.
 
@@ -979,6 +1011,7 @@ By the Fubini property,
 \]
 as desired.
 \end{proof}
+
 Recall the various special volumes from Notation~\ref{nota:vol}.
 
 \begin{lem}[Averaging formula]\label{averaging}
@@ -1003,6 +1036,7 @@ So the right-hand side of the formula is the iterated integral of $\bm F$ on the
 \]
 So the iterated integral of $\bm F$ on the coordinates $y$ is $\int_A \bm f$, and the two iterated integrals are equal by Proposition~\ref{fubini}.
 \end{proof}
+
 \begin{prop}\label{convol:C}
 Suppose that $A$ is a definable subgroup of $\VF^n$. The convolution product of two integrable functions on $A$ always exists and is also an integrable function. Moreover, the convolution map
 \[
@@ -1028,6 +1062,7 @@ Set $\ifn^b(A) = \ifn(A) \cap \fn^b(A, \KCC)$. Suppose that $A$ is a definable s
 \begin{cor}\label{convol:closed:bounded}
 The group $\ifn^b(A)$ is closed under convolution and hence is a commutative ring.
 \end{cor}
+
 
 \section{Integration with an additive character}\label{section:with:add:char}
 
@@ -1074,6 +1109,7 @@ as desired.
 \end{proof}
 
 Let $A \sub \VF^n$ be a definable subset. A function $\bm f \in \fn(A, \KCC)$ is \emph{constant} on a set $X \sub A$ if $\bm f(x) = \bm f(x')$ in $\KCC_{x, x'}$ for all $x, x' \in X$. A function $\bm f \in \fn(A, \KCC)$ is \emph{locally constant at $ a \in A$} if there is a $\gamma \in \Gamma$ such that $\bm f \rest (\go( a, \gamma) \cap A)$ is constant. It is \emph{locally constant} if it is locally constant at every $ a \in A$. Obviously if $A$ is discrete then every function in $\fn(A, \KCC)$ is locally constant. If $\bm f$ is locally constant at $ a \in A$ then there is an $a$-definable $h(a) \in \Gamma$ such that $\bm f \rest (\go(a, h(a)) \cap A)$ is constant. Indeed, let $\tilde{\bm f}$ be a representative of $\bm f$ and suppose that $\bm f$ is constant on $\go(a, \gamma_0) \cap A$. For $x, x' \in \go(a, \gamma_0) \cap A$, $d \in \VF$ and $e \in \OO$, the equality of the values of $\tilde{\bm f}(x) - \tilde{\bm f}(x')$ at $d$ and at $d + e$ in $\KRC_{x, x', d, e}$ has a witness defined by a formula over $S$ with the parameters $x, x', d, e$. By compactness finitely many formulas suffice for all these tuples. For these formulas, the set of $\gamma \in \Gamma$ for which they provide witnesses for all $x, x' \in \go(a, \gamma) \cap A$ is $a$-definable, closed upwards and nonempty. By \omin-minimality, and since $\Gamma(S)$ is nontrivial, it contains a point of $\Gamma(S \la a \ra)$. In the bounded setting every $\bm f \in \fn(\VF^n, \KCC)$ is locally constant, with one radius at every point: each representative $\tilde{\bm f}$ of $\bm f$ has a radius $\beta \in \Gamma(S)$, which depends on $\tilde{\bm f}$, such that $\tilde{\bm f}(x) = \tilde{\bm f}(x')$ whenever $x' \in \go(x, \beta)$ (Section~\ref{section:integrable}).
+
 \begin{defn}
 If $\bm f$ is locally constant then we associate with it a definable function $\iota_{\bm f} : A \fun \Gamma$ as follows. By compactness, there is a definable function $h : A \fun \Gamma$ such that $\bm f \rest (\go( a, h( a)) \cap A)$ is constant for every $ a \in A$. Let $\mu(a) = \min \{\vv(a_1), \ldots, \vv(a_n), 0\}$; it is an $\go$-partition of $\VF^n$. Replacing $h$ by $\max \{h, \mu\}$, we may assume $h \geq \mu$. Let
 \[
@@ -1085,6 +1121,7 @@ If $\bm f$ has bounded support then there is a definable open polydisc $\go(0, \
 
 Note that, although the construction of $\iota_{\bm f}$ depends on the choice of $h$, the discussion below does not depend on this choice.
 \end{defn}
+
 \begin{thm}[Fourier inversion formula]\label{fourier:inverse}
 For any $\bm f \in \ifn^b_n$, if $\wh{\bm f} \in \ifn^b_n$ then, for almost all $a \in \VF^n$, that is, for all $a \in \VF^n$ away from a definable subset of $\VF^n$ of $\VF$-dimension $< n$,
 \[
@@ -1108,6 +1145,7 @@ and hence
 where the last equality is by Corollary~\ref{dual:vol:cons}.
 \end{proof}
 If moreover $\bm f$ is locally constant, for instance if $\bm f \in \mathscr S_n$ (in the bounded setting, every $\bm f \in \ifn^b_n$), then the same proof with $A = \VF^n$ and $\alpha = \iota_{\bm f}(a)$ gives the formula at every $a \in \VF^n$.
+
 Now, as in the classical integration theory, there is a submodule of $\ifn^b_n$ whose image under $\mdl F$ is contained in $\ifn^b_n$ and hence the double Fourier transform of any function in the submodule exists.
 
 \begin{defn}
@@ -1135,6 +1173,7 @@ Let $a \in \VF^{\times}$ be definable. For any $\bm f \in \ifn^b_n$,
 \begin{proof}
 By Convention~2.17, $\underline{a}$ is the constant form $\vv(a)$ on each coordinate, so $\underline{a} \bm f = \bm m_{\vv(a)}^n \bm f$, where $\bm m_{\vv(a)}^n \in \KRC \sub \KCC$. By Proposition~\ref{integration:C}, $\int_{\VF^n}$ is $\KCC$-linear. For a parameter $a \in \VF^{\times}$ the same holds in $\KCC_{a}$.
 \end{proof}
+
 \begin{prop}\label{sb:tran:sb}
 The $\KCC$-module $\mathscr S_n$ is closed under Fourier transform.
 \end{prop}
@@ -1195,6 +1234,7 @@ We note that, for any $\bm f, \bm g \in \ifn^b_n$, a straightforward computation
 \int_{\VF^n} \mdl F(\bm f) \bm g = \int_{\VF^n} \bm f \mdl F ( \bm g).
 \]
 
+
 \section{Definable distributions}\label{section:dist}
 
 Our main references for the classical theory of distributions are \cite{gelfand:shilov:1964, hormander:83}.
@@ -1202,6 +1242,7 @@ Our main references for the classical theory of distributions are \cite{gelfand:
 In the bounded setting the functions of Sections~\ref{section:integrable} and \ref{section:with:add:char} have bounded support, and the notions that go beyond them are taken as follows. A \emph{box} is a set $\gc(0, \vv(e))$ with $e \in \VF^{\times}$. A radius $\gamma \in \Gamma$ is used as a parameter through a point $c \in \VF^{\times}$ with $\vv(c) = \gamma$; in particular, where a function is integrated at a definable radius, this radius is the value of a definable point. An \emph{almost integrable function} $\bm h$ on $\VF^n$ is given by its restrictions $\bm h_e \in \ifn^b_n$ to the boxes, where $\bm h_e$ is defined over $S \la e \ra$ and vanishes outside $\gc(0, \vv(e))$, and $\bm h_e(x) = \bm h_{e'}(x)$ for all $x \in \gc(0, \vv(e)) \cap \gc(0, \vv(e'))$; we write $\bm h(x)$ for this value. The set of these functions is denoted by $\ifn^a_n$. Every function in $\ifn^a_n$ is locally constant, and every function in $\ifn^b_n = \mathscr S_n$ is almost integrable. For a definable open subset $V \sub \VF^n$, a \emph{locally integrable function} on $V$ is given in the same way by its restrictions, in $\ifn^b_n$, to the bounded clopen definable subsets of $V$; the set of these functions is denoted by $\ifn^l(V)$.
 
 By a definable function $\gD : \VF^n \times \Gamma \fun \KCC$ we mean a family of functions $\gD_{c, e} \in \ifn^b_n$, for $c, e \in \VF^{\times}$, where $\gD_{c, e}$ is defined over $S \la c, e \ra$ and vanishes outside $\gc(0, \vv(e))$, and $\gD_{c, e}(a) = \gD_{c', e'}(a)$ whenever $\vv(c) = \vv(c')$ and $a \in \gc(0, \vv(e)) \cap \gc(0, \vv(e'))$, such that for all $e, c_1, c_2 \in \VF(S)^{\times}$ there is an $\bm F \in \ifn^b_{1 + n}$ with $\bm F(c, a) = \gD_{c, e}(a)$ for all $a \in \gc(0, \vv(e))$ and all $c$ with $\vv(c_1) \leq \vv(c) \leq \vv(c_2)$. We write $\gD(a, \gamma)$ for the value $\gD_{c, e}(a)$, where $\gamma = \vv(c)$. The function $\gD_{\gamma}$ on $\VF^n$, defined over $S \la c \ra$, is given by $a \efun \gD(a, \gamma)$; it is almost integrable. And $\gD_{a}$ is the family $\gamma \efun \gD(a, \gamma)$. Equalities between values are meant over every substructure that contains $S$ and the points that occur.
+
 \begin{defn}[{\cite[Definition~11.5]{hrushovski:kazhdan:integration:vf}}]
 A \emph{distribution} on $\VF^n$ is a definable function $\gD : \VF^n \times \Gamma \fun \KCC$ such that
 \begin{itemize}
@@ -1230,6 +1271,7 @@ Suppose for contradiction that $\gD_1(d, \alpha) \neq \gD_2(d, \alpha)$ over som
 \par\medskip\noindent\textbf{Lemma E.} \emph{Let $T \supseteq S$. For every nonzero $x \in \KCC_T$ there is a point $\epsilon \in \VF$ with $\vv(\epsilon) > \Gamma(T)$ such that the image of $x$ in $\KCC_{T \la \epsilon \ra}$ is nonzero.}
 
 \emph{Proof.} First let $P$, $Q$ be objects of one degree over $T$, and suppose that $[P] = [Q]$ over $T \la \epsilon \ra$ for every nonzero $\epsilon$ with $\vv(\epsilon) > \Gamma(T)$. Then the fibres of $\MM \times P$ and $\MM \times Q$ over every such point have the same class, and the proof of Lemma~A turns this equality at a point into a witness that is valid at that point; the set of points at which a given witness is valid is definable over $T$. By compactness, applied to the type over $T$ of a point of value above $\Gamma(T)$, finitely many conditions $\abs{\epsilon} < \abs{t}$ with $t \in \VF(T)$ force the validity of one witness. A nonzero point $e$ of $\VF(T)$ that satisfies them gives $[P] = [Q]$ over $T \la e \ra$, whose definable closure is that of $T$; so $[P] = [Q]$ over $T$. This proves the lemma for $\KRC_T$. A nonzero class in $\KCC_T$ is represented by a function $\bm f$ with $\bm f(d) \neq \bm f(d')$ for some $d$, $d'$ with $d - d' \in \OO$. Split the representative into its even and odd parts; since $\KRC$ is graded by parity, one of the two parts does not vanish over $T \la d, d' \ra$, and the case of $\KRC$ gives $\epsilon$. \qed
+
 \begin{lem}\label{pre:dis:vol:par}
 Let $\gD$ be a distribution and $\bm f \in \mathscr S_n$. Suppose that $p: \go( a, \gamma) \fun \Gamma$ is a definable $\go$-partition such that $p( b) \geq \iota_{\bm f}( b) \geq \gamma$ for every $ b \in \go( a, \gamma)$, and such that $p(b)$ and $\iota_{\bm f}(b)$ are values of points that are definable over $b$ and the parameters. Then
 \[
@@ -1302,18 +1344,44 @@ The statement is modelled on \cite[Proposition~11.8]{hrushovski:kazhdan:integrat
 
 The hypothesis of the lemma holds in the following cases. If $\gD = \gD_{\bm g}$ with $\bm g \in \mathscr S_n$, take $V = \VF^n$ and $p$ constant, equal to a definable upper bound of $\iota_{\bm g}(\VF^n)$. If $\gD = \wh{\gD}_0$ for a distribution $\gD_0$ with bounded support (Lemma~\ref{pre:dis:fourier}, Definition~5.11), take $V = \VF^n$ and $p$ constant, equal to $- \gamma$ for a definable $\gamma$ such that $\gc(0, \gamma)$ contains the support of $\gD_0$. If $\gD$ is the Dirac distribution at $0$, that is, $\gD(a, \gamma) = \bm 1_{\go(a, \gamma)}(0)$ and $\gD(\bm f) = \bm f(0)$, take $V = \VF^n \mi \{0\}$ and $p(a) = \vv(a)$.
 
-\emph{Open in the bounded setting:} the existence, for an arbitrary distribution $\gD$, of $V$ and $p$ as in the lemma with $\dim_{\VF}(\VF^n \mi V) < n$. The earlier proof obtained them from Lemma~B of Section~\ref{section:tech}, that is, from Lemma~\ref{fun:loc:cons} applied to a representative of $\gD$ on $\VF^n \times \Gamma$. In the bounded setting the functions $\gD_{c, e}$ are represented by sets that have $\VF$-coordinates in their fibres, to which Lemma~\ref{fun:loc:cons} does not apply, and a code with values in $\RV$ that is uniform in the radius as $\vv(c) \to + \infty$ is not available.
+\emph{Open in the bounded setting:} the existence, for an arbitrary distribution $\gD$, of $V$ and $p$ as in the lemma with $\dim_{\VF}(\VF^n \mi V) < n$. The earlier proof obtained them from Lemma~B of Section~\ref{section:tech}, that is, from Lemma~\ref{fun:loc:cons} applied to a representative of $\gD$ on $\VF^n \times \Gamma$. In the bounded setting the functions $\gD_{c, e}$ are represented by sets that have $\VF$-coordinates in their fibres, to which Lemma~\ref{fun:loc:cons} does not apply, and a code with values in $\RV$ that is uniform in the radius as $\vv(c) \to + \infty$ is not available. For the uniform distributions defined after Question~C, $V$ and $p$ exist, with $\VF^n \mi V$ a hypersurface; for distributions that are not uniform the question remains open.
+
 \begin{rem}
 An analogue of Bernstein's theorem in~\cite{bernstein:joseph:1972} for nonarchimedean local fields is stated in~\cite[Corollary~11.10]{hrushovski:kazhdan:integration:vf}: for any integers $n$, $d$, any nonarchimedean local field $L$ of sufficiently large residue characteristic, and any polynomial $G \in L[X_1, \ldots, X_n]$ of degree $\leq d$, there is a proper variety $V_G \sub L^n$ such that, away from $V_G$, the Fourier transform $\mdl F(\abs{G})$ agrees with a locally constant function. Question~C below asks for the form of this statement in the present setting. Deriving the statement for local fields from it would need a specialization of the integrals to local fields, as in \cite[Section~12]{hrushovski:kazhdan:integration:vf}, which is not developed here; the statement for local fields is therefore not claimed.
 \end{rem}
 
-Let $G : \VF^n \fun \VF$ be a definable function, and let $\abs{G} \in \fn(\VF^n, \KRC)$ be the function $x \efun [\rv(G(x))]_0$, with value $\bm 0$ where $G(x) = 0$.
+Let $G : \VF^n \fun \VF$ be a definable function, and let $\abs{G}$ be the function on $\VF^n$ with values in the rings $\KRC_x$ given by $x \efun [\vv(G(x))]_0$ where $G(x) \neq 0$ and by $\bm 0$ where $G(x) = 0$. It is not a function of the bounded setting in general: its support need not be bounded, and it is not locally constant near the zeros of $G$ near which $G$ does not vanish identically.
 
-\emph{Open in the bounded setting:} the function $\abs{G}$ as an element of $\ifn^a_n$ and the regular distribution $\gD_{\abs{G}}$; hence Question~C below, which replaces the corollary of the earlier version. The function $\abs{G}$ is not locally constant near the zeros of $G$, so its restrictions to boxes are not functions of the bounded setting. Moreover the earlier proof of the corollary uses Lemma~\ref{distribution:appox:fun} without the hypothesis on $V$ and $p$, which is open as well.
+So the regular distribution $\gD_{\abs{G}}$ of the earlier version is not available in the bounded setting. Question~C below, which replaces the corollary of the earlier version, asks instead for a distribution that agrees with $\abs{G}$ on the test sets on which $\abs{G}$ is a function of the bounded setting; it is answered below.
 
 \par\medskip\noindent\textbf{Question C.} \emph{Is there a distribution $\gD$ on $\VF^n$ such that $\gD(\bm 1_U) = \int \abs{G} \bm 1_U$ for every bounded clopen definable subset $U \sub \VF^n$ with $\abs{G} \bm 1_U \in \ifn^b_n$, and for which there are a proper Zariski closed subset $Z \subsetneq \VF^n$ and a locally constant $\bm f \in \ifn^l(\VF^n \mi Z)$ such that $\wh{\gD}(\bm 1_U) = \int_U \bm f$ for every bounded clopen definable subset $U \sub \VF^n \mi Z$? If $G$ is a polynomial whose coefficients form a tuple $c$, can $\gD$, $Z$ and $\bm f$ be chosen definable over $S \la c \ra$ and depending definably on $c$?}
 
-If $\gD$ is a distribution as in the first part of Question~C and the hypothesis of Lemma~\ref{distribution:appox:fun} holds for $\wh{\gD}$, then $Z$ and $\bm f$ exist. Indeed, by Lemma~\ref{pre:dis:fourier}, $\wh{\gD}$ is a distribution. Lemma~\ref{distribution:appox:fun} gives a definable open $V \sub \VF^n$ with $\dim_{\VF}(\VF^n \mi V) < n$ and a locally constant $\bm f \in \ifn^l(V)$ with $\wh{\gD}(\bm 1_U) = \int_U \bm f$ for every bounded clopen definable $U \sub V$. By \cite[Lemma~4.8]{Yin:special:trans} the Zariski closure $Z$ of $\VF^n \mi V$ has dimension $< n$. It is closed in the valuation topology, so $\VF^n \mi Z$ is an open subset of $V$, and $\bm f \rest (\VF^n \mi Z)$ is as required. If $G$ is a polynomial and $\gD$ is definable over $S \la c \ra$, the construction is carried out over $S \la c \ra$, and by compactness it is uniform in $c$ when $\gD$ depends definably on $c$. This is the argument of the earlier version, which took $\gD = \gD_{\abs{G}}$.
+If $\gD$ is a distribution as in the first part of Question~C and the hypothesis of Lemma~\ref{distribution:appox:fun} holds for $\wh{\gD}$ on a definable open $V \sub \VF^n$ with $\dim_{\VF}(\VF^n \mi V) < n$, then $Z$ and $\bm f$ exist. Indeed, by Lemma~\ref{pre:dis:fourier}, $\wh{\gD}$ is a distribution. Lemma~\ref{distribution:appox:fun} gives a locally constant $\bm f \in \ifn^l(V)$ with $\wh{\gD}(\bm 1_U) = \int_U \bm f$ for every bounded clopen definable $U \sub V$. By \cite[Lemma~4.8]{Yin:special:trans} the Zariski closure $Z$ of $\VF^n \mi V$ has dimension $< n$. It is closed in the valuation topology, so $\VF^n \mi Z$ is an open subset of $V$, and $\bm f \rest (\VF^n \mi Z)$ is as required. If $G$ is a polynomial and $\gD$ is definable over $S \la c \ra$, the construction is carried out over $S \la c \ra$, and by compactness it is uniform in $c$ when $\gD$ depends definably on $c$. This is the argument of the earlier version, which took $\gD = \gD_{\abs{G}}$.
+
+\par\medskip\noindent\textbf{Polynomials in one variable.} Question~C has a positive answer when $n = 1$ and $G \in \VF(S)[y]$ is a nonzero polynomial. The distribution is not $\gD_{\abs{G}}$ but a renormalization of $\abs{G}$ at the roots of $G$. Let $d$ be the degree of $G$ and $A$ its leading coefficient. Choose $\gamma_0 \in \Lam$ larger than $\vv(\xi - \xi')$ for all distinct roots $\xi$, $\xi'$ of $G$; let $T_h$ be the union of the discs $\go(\xi, h)$ around the roots, put $T = T_{\gamma_0}$, and for $y \in T$ let $\xi(y)$ be the root with $y \in \go(\xi(y), \gamma_0)$. For a disc $B = \go(a, \gamma)$ and any $h \geq \max \{\gamma, \gamma_0\}$ put
+\[
+\gD(B) = \int_{y \in \VF \mi T_h} \abs{G(y)} \bigl( \bm 1_B(y) - \bm 1_T(y)\, \bm 1_B(\xi(y)) \bigr).
+\]
+The integrand is a function of the bounded setting, since $\vv(G(y)) \leq \vv(A) + d h$ outside $T_h$, and the integral does not depend on $h$, since each disc $\go(\xi, h)$ is contained in $B$ or disjoint from it. Thus $\gD(B) = \int_B \abs{G}$ if $B$ contains no root; $\gD(B) = - \int_{\go(a, \gamma_0) \mi B} \abs{G}$ if $B$ contains a root and $\gamma \geq \gamma_0$; and $\gD(B) = \int_{B \mi T} \abs{G}$ if $B$ contains a root and $\gamma < \gamma_0$. Over a local field this is the distribution $\abs{G} - \sum_{\xi} \bigl( \int_{\go(\xi, \gamma_0)} \abs{G} \bigr) \delta_{\xi}$. The definition never names an individual root, so $\gD$ is definable; it is coherent by the Fubini property, it is a distribution with values in $\KRC$, and $\gD(\bm 1_U) = \int_U \abs{G}$ for every bounded clopen definable $U$ that does not meet the zero set of $G$, that is, for which $\abs{G} \bm 1_U \in \ifn^b_1$.
+
+Write $G = \sum_j A_j y^j$ and let $\eta$ be the least element of $\{0\} \cup \{\vv(A_j / A) : j < d, \ A_j \neq 0\}$. Outside $C = \gc(0, \eta)$ the leading monomial dominates, so $C$ contains the roots and $\abs{G(y)} = [\vv(A y^d)]_0$ outside $C$. Let $\bm R$ be the regular distribution of the function $y \efun [\vv(A y^d)]_0 \bm 1_{\VF \mi C}(y)$. The distribution $\gD - \bm R$ vanishes on every disc that does not meet $C$, so $C$ contains its support (Lemma~\ref{dis:supp:bound}), and by Lemma~\ref{dis:bou:four:reg} its Fourier transform is the regular distribution of a function $\bm k$; this function is constant on the discs of radius $- \eta$, because $\exp_a = \exp_b$ on $C$ when $\vv(b - a) > - \eta$. For a unit $u$, the change of variables $y \efun u y$ gives $\wh{\bm R}(u a, \gamma) = \wh{\bm R}(a, \gamma)$; if $b \in \go(a, \vv(a))$ then $b / a$ is a unit, so $\wh{\bm R}(b, \gamma) = \wh{\bm R}(a, \gamma)$ for every $\gamma$. Hence the hypothesis of Lemma~\ref{distribution:appox:fun} holds for $\wh{\gD}$ on $V = \VF \mi \{0\}$ with $p(a) = \max \{\vv(a), - \eta\}$, and Question~C has a positive answer with $Z = \{0\}$. If $G = c \prod_i G_i(x_i)$, with $c \in \VF(S)^{\times}$, is a product of nonzero polynomials in separate variables, the tensor product of the distributions for the $G_i$, multiplied by $[\vv(c)]_0$, is a distribution as in the first part of Question~C; its Fourier transform is the tensor product of their Fourier transforms, and the answer holds with $Z = \{\prod_i x_i = 0\}$. In both cases $\gD$, $Z$ and $\bm f$ depend definably on the coefficients of $G$, piecewise on the definable sets where the degrees are fixed. These results are formalized as well.
+
+
+\par\medskip\noindent\textbf{Polynomials in several variables.} Question~C has a positive answer for every nonzero polynomial $G$: $Z$ can be taken to be the zero set of a nonzero polynomial over $\VF(S)$, and $\gD$, $Z$ and $\bm f$ depend definably on the coefficients of $G$, piecewise on the definable sets where the degrees are fixed. The proof has two steps; it is sketched here and formalized in full. Call a distribution $\gD$ \emph{uniform} if its functions $\gD_{c, e}$ come from one definable family of representatives over $(c, e)$, as in \cite[\S~9.4]{Yin:spec:HK}. The distributions constructed in this section are uniform, and $\wh{\gD}$ is uniform if $\gD$ is.
+
+\emph{A renormalization of $\abs{G}$.} Let $Y$ be the zero set of $G$. There are a clopen definable set $W \supseteq Y$ and a continuous definable retraction $r : W \fun Y$ such that every coordinate of $x - r(x)$ lies in $\MM$ and, on every box and for every $\gamma \in \Gamma$, $\vv(x - r(x)) > \gamma$ once $\vv(G(x))$ is large enough. To construct it, cover $Y$ by finitely many charts: for a prime ideal $\mathfrak p$ of $\VF(S)[x]$ that contains $G$, of height $k$, choose $q_1, \ldots, q_k \in \mathfrak p$ with independent gradients at the generic point of $\mathfrak p$ and $s \notin \mathfrak p$ with $s \mathfrak p \sub (q_1, \ldots, q_k)$, so that $\{q = 0, s \neq 0\} \sub Y$, and recurse on the smaller sets where $s \det(\partial q / \partial x_J)$ vanishes. On a chart, Hensel's lemma in the coordinates $J$ gives a unique zero of $q$ near $x$, which lies in $Y$; among the charts take the zero closest to $x$, with ties broken by a fixed order of the finitely many charts, and shrink the domain to $W$. For a bounded clopen definable $V$ put
+\[
+\gD(V) = \int_{\{\vv \circ G \leq \lambda\}} \abs{G} \bigl( \bm 1_V - \bm 1_W \cdot \bm 1_V \circ r \bigr)
+\]
+with $\lambda \in \Gamma$ large enough for $V$. The integrand is a function of the bounded setting with bounded support, because $x - r(x) \in \MM^n$, and the integral does not depend on $\lambda$. So $\gD$ is a uniform distribution with values in $\KRC$, and $\gD(\bm 1_U) = \int_U \abs{G}$ for every bounded clopen definable $U$ disjoint from $Y$, since $r$ takes its values in $Y$. Over a local field this is the distribution $\abs{G} - r_*(\abs{G} \bm 1_W)$.
+
+\emph{Uniform distributions are locally constant off a hypersurface.} For every uniform distribution $\gD$ there are a nonzero polynomial $P$ over $\VF(S)$ and a definable $\go$-partition $p$ of $V = \{P \neq 0\}$ for which the hypothesis of Lemma~\ref{distribution:appox:fun} holds; and likewise for $\wh{\gD}$. The proof is that of \cite[Theorem~8.6]{Yin:spec:HK}, carried over to $\KCC$. It rests on the following finiteness statement: \emph{if $X(w)$, $w \in W' \sub \VF^l$, is a definable family of objects of $\mu_{\Gamma} \VF^{\diamond}[k]$, each defined over $S \la w \ra$, then there are polynomials $R_1, \ldots, R_N$ over $\VF(S)$ such that $X(w)$ and $X(w')$ are isomorphic over $S \la w, w' \ra$ whenever $\rv(R_i(w)) = \rv(R_i(w'))$ for all $i$.} Indeed, over $S \la w \ra$ the object $X(w)$ is isomorphic to the lift of a doubly bounded object of the $\RV$-sort \cite[Lemma~6.21]{forey:yin:bounded}. For a fixed choice of the formulas that define this object and the isomorphism, the condition that they do so is first-order in $w$; so finitely many choices suffice, by compactness, and by elimination of quantifiers $w$ enters the $\RV$-objects so obtained only through finitely many values $\rv(R_i(w))$; two parameters with the same values have the same $\RV$-object, whose lift is isomorphic to both fibers. Apply this to the representatives of $\gD(x, \vv(s))$, as a family in $x$, in the variable $z \in \VF$ of the functions in $\fn^b(\Omega)$ that represent its values in $\KCC$, and in $s$, and write the $R_i$ as polynomials in $s$. Then \cite[Lemma~8.10]{Yin:spec:HK} gives $P$ and a radius $p(a)$ on $V$ such that, for $s$ of large enough value, the representatives at $(u, z, s)$ have the same class for all $u \in \go(a, p(a))$, at a suitable point $z$ of each coset of $\MM$. Coherence, applied to the differences of the representatives at $c$ and at $c + t$ with $t \in \OO$, together with Lemma~A, gives $\bm o_{\gamma}^{-n} \gD(b, \gamma) = \bm o_{p(a)}^{-n} \gD(a, p(a))$ for $b \in \go(a, p(a))$ and $\gamma \geq p(a)$; and replacing $P$ by its product with the nonzero Taylor coefficients of the polynomials of \cite[Lemma~8.10]{Yin:spec:HK}, which keep their values on the discs $\go(a, p(a))$, makes $p$ an $\go$-partition. Carrying the coefficients of $G$ through these constructions as parameters gives the definable dependence on them.
+
+Applied to the distribution $\gD$ above and to $\wh{\gD}$, this answers Question~C, by the remark that follows it; $Z = \{P = 0\}$ is a hypersurface directly. The motivic form of Bernstein's theorem \cite[Theorem~8.6]{Yin:spec:HK} does not apply as it stands: its exponential data carry the volume form $\vv \circ G$, which is not bounded above near the zeros of $G$, so they are bounded objects in the sense of Hrushovski and Kazhdan but not objects of $\mu_{\Gamma} \VF^{\diamond}$. Only its method carries over.
+
+\emph{Definable $G$.} The answer extends to every definable $G$. Let $B$ be the set of points near which $\vv \circ G$ is not constant, the value $\infty$ at the zeros of $G$ included. It is closed and of dimension $< n$, and a bounded clopen definable $U$ satisfies $\abs{G} \bm 1_U \in \ifn^b_n$ if and only if $U \cap B = \0$, because the classes $[\vv(u)]_0$ are not $\bm 0$ and distinct values $\vv(u) \neq \vv(u')$ of points $u, u'$ give distinct classes $[\vv(u)]_0 \neq [\vv(u')]_0$ over every base that contains $u$ and $u'$. This separation is proved in the formalization: an equality of the two classes would transfer to a base given by a field of Puiseux series, where a coefficient of the motivic zeta function of \cite[Section~8]{forey:yin:bounded} separates them. A retraction as above exists onto every closed definable set of dimension $< n$, by induction on the dimension of its Zariski closure, with a Noether normalization and the branches of its finite fibres in place of the charts. The same formula, with $B$ in place of $Y$ and the integral taken over the set where the integrand does not vanish, which stays away from $B$, gives a uniform distribution that agrees with $\abs{G}$ on every such $U$.
+
+
 A simple computation shows that the Fourier transform $\wh{\bm 1}_{\go( a, \gamma)}$ may be written as $\bm o_{\gamma}^{n} \exp_{ a} \bm 1_{\gc(0, - \gamma)}$. By Proposition~\ref{sb:tran:sb}, $\wh{\bm 1}_{\go( a, \gamma)} \in \mathscr S_n$. If $\vv( a) > \gamma$ then we may assume $\iota_{\wh{\bm 1}_{\go( a, \gamma)}}( b) = - \gamma$ for all $ b \in \gc(0, - \gamma)$; if $\vv( a) \leq \gamma$ then we may assume $\iota_{\wh{\bm 1}_{\go( a, \gamma)}}( b) = - \vv( a)$ for all $ b \in \gc(0, - \gamma)$.
 
 \begin{lem}\label{pre:dis:fourier}
@@ -1333,6 +1401,7 @@ Since $\gD_{\beta}$ is an almost integrable function and the function given by $
 \end{align*}
 where the last equality holds since $\beta \geq \max \{- \gamma', - \vv(x)\}$.
 \end{proof}
+
 \begin{defn}
 The \emph{Fourier transform} of the distribution $\gD$ is the distribution $\wh{\gD}$. Sometimes $\wh{\gD}$ is also written as $\mdl F(\gD)$.
 \end{defn}
@@ -1364,6 +1433,7 @@ Let $A' \sub \VF^n$ be open and parametrically definable, without essential poin
 
 \emph{Open in the bounded setting:} bounded support when $\gamma_0$ lies below every element of $\Gamma(S)$; and $\iota_{\gD}$ on a definable set without essential points that is not contained in an open definable set without essential points. Both would follow if the set of points at which a function in $\ifn(\VF^n)$ vanishes were a union of sets definable over the base of the function; this is not known in the bounded setting.
 \end{rem}
+
 \begin{lem}\label{dis:supp:bound}
 For any $\go( a, \gamma) \sub \VF^n \mi \supp(\gD)$, $\gD( a, \gamma) = 0$. In particular, $\gD$ has no essential point if and only if $\gD = \bm 0$. Moreover, for $\gamma \in \Gamma(S)$, $\gc(0, \gamma)$ contains the support of $\gD$ in the sense of Definition~5.11 if and only if $\gD(a, \delta) = 0$ for every $\go(a, \delta)$ that does not meet $\gc(0, \gamma)$.
 \end{lem}
@@ -1406,6 +1476,7 @@ for a definable upper bound $\beta$ of $\iota_{\bm f \bm h}(\VF^n)$; this is wel
 \]
 A locally constant $\bm h$ is determined by $\gD_{\bm h}$, since $\bm h(a) = \bm o_{\gamma}^{-n} \gD_{\bm h}(a, \gamma)$ for $\gamma \geq \iota_{\bm h}(a)$. So, for a regular distribution $\gD' = \gD_{\bm h}$ with $\bm h$ locally constant, it makes sense to form the product $\gD \gD' = \gD' \gD = \gD \bm h$. By Lemma~\ref{dis:bou:four:reg} this applies to the Fourier transform of a distribution with bounded support. (For a locally constant $\bm h$ with unbounded support, such as a character $\exp_{b}$ with $b \neq 0$, the set $\iota_{\bm h}(\VF^n)$ need not be bounded from above.)
 \end{defn}
+
 \begin{defn}
 Let $\gD_1$, $\gD_2$ be distributions on $\VF^{n_1}$, $\VF^{n_2}$, respectively. Let $\gD_1 \otimes \gD_2$ be the definable function on $\VF^{n_1 + n_2} \times \Gamma$ given by
 \[
@@ -1421,6 +1492,7 @@ Note that
 \]
 The reverse inclusion would need that a product of two nonzero values is nonzero.
 \end{defn}
+
 If $n_1 = n_2 = n$, we wish to define the convolution $\gD_1 * \gD_2$ of $\gD_1$ and $\gD_2$ as the linear functional on $\mathscr{S}_{n}$ given by
 \[
 (\gD_1 * \gD_2)(\bm f) = (\gD_1 \otimes \gD_2)(\bm f^{\dag}),
@@ -1462,10 +1534,12 @@ Since $\bm f \bm h \rest \go(0, \gamma)$ is a Schwartz-Bruhat function, we deduc
 \]
 as desired.
 \end{proof}
+
 \section{Some technicalities}\label{section:tech}
 
 \refstepcounter{thm}
 \refstepcounter{thm}\label{gam:alg}
+
 If $B$ is a subset of discs and there is a definable function $f : B \fun \VF$ such that $f(\dot \gb) \in \gb$ for every $\dot \gb \in B$ then $B$ has \emph{definable centers}.
 
 \begin{lem}\label{di:cen}
@@ -1474,6 +1548,7 @@ If $B$ is a subset of discs and there is a definable function $f : B \fun \VF$ s
 \begin{proof}
 This is the cited lemma, which applies because $S$ is $(\VF, \Gamma)$-generated.
 \end{proof}
+
 \begin{defn}\label{defn:di:cen}
 Let $A \sub \VF^n  \times \RV^m$. A function $p: A \fun \Gamma$ is an \emph{$\go$-partition} of $A$ if for any $( a,  t) \in A$ the function $p$ is constant on $\go( a, p( a,  t)) \cap A_t$.
 \end{defn}
@@ -1486,6 +1561,7 @@ If $A$ is closed and bounded then $p(A)$ is bounded from above.
 \begin{proof}
 The lemma is \cite[Lemma~2.53]{forey:yin:bounded}; we recall the proof. The statement does not depend on the base. So we may add to $S$, for every $\gamma \in \Gamma(S)$, a point of $\VF$ of value $\gamma$, and assume that $S$ is $\VF$-generated. Suppose for contradiction that $p(A)$ is unbounded from above. For each $\gamma \in \Gamma$ let $A_{\gamma} = \set{ a \in A : p( a) > \gamma}$. For each $c \in \MM \mi 0$, by \cite[Corollary~3.14]{Yin:special:trans}, $\acl(c)$ is a model of $\ACVF(S)$ and hence $A_{\vv(c)} \cap \acl(c)$ is nonempty. By compactness, there is a definable subset $B$ of $\MM \times A$ such that $\pr_1(B) = \MM \mi \{0\}$, $\pr_1 \rest B$ is finite-to-one, and, for each $c \in \MM$ and each $ a \in B_c$, $p( a) > \vv(c)$. Since $\vv(A)$ is bounded from below and $A$ is closed, by \cite[Lemma~9.5]{Yin:special:trans}, there is a finite subset $L \sub A$ such that $\lim_{\MM \mi \set{0} \rightarrow 0} B = L$ (for the meaning of this notation see \cite[Definition~9.1]{Yin:special:trans}). So, for any $ a \in L$, there is a $c \in \MM$ with $\vv(c) > p( a)$ such that $B_c \cap \go( a, p( a)) \neq \0$. Since $p(B_c) >  \vv(c)$, this contradicts the assumption that $p$ is an $\go$-partition of $A$.
 \end{proof}
+
 Recall \cite[Notation~3.16, Definition~8.8]{Yin:special:trans}.
 
 \begin{lem}\label{fun:loc:cons}
@@ -1502,6 +1578,7 @@ In the bounded setting a function on $\VF^n \times \Gamma^l$ is given by a funct
 This coding is narrow: $\bm F$ is bounded and constant on the polydiscs of one radius $\delta \in \Gamma(S)$ in all its coordinates, those of $c$ included. Hence $\bm f(a, \gamma) = \bm f(a, \gamma')$ whenever $\gamma_i, \gamma'_i > \delta$ for all $i$, and $\bm f(a, \gamma) = 0$ whenever $\gamma_i \leq \eta$ for some $i$, for some $\eta \in \Gamma(S)$. Families such as $\gamma \efun \bm m_{\gamma}$, or the values of a distribution as $\gamma \fun \infty$, are not functions of this kind, and the lemma says nothing about them.
 
 \emph{Proof.} Fix a representative of $\bm F$. By Section~\ref{section:integrable} there is a $\delta \in \Gamma(S)$ such that it takes the same value at $(c, a')$ and $(c, a)$ whenever $a' \in \go(a, \delta)$, for every $c$. Let $A' = A$, and for $a \in A$ let $P(a)$ be the set of $\gamma \geq \delta$ with $\go(a, \gamma) \sub A$. It is nonempty since $A$ is open, closed upwards and bounded below, and it contains its infimum, since $\go(a, \gamma) = \bigcup_{\gamma' > \gamma} \go(a, \gamma')$. By \omin-minimality the least elements $p(a)$ of $P(a)$ form a function whose graph is definable over $S$. If $a' \in \go(a, p(a))$ then $\go(a', \gamma) = \go(a, \gamma)$ for $\gamma \geq p(a)$, so $p(a') = p(a)$, and $p$ is an $\go$-partition of $A$ with $\go(a, p(a)) \sub A$. Since $p \geq \delta$, $\bm f(\cdot, \gamma)$ is constant on $\go(a, p(a))$ for every $\gamma$. \qed
+
 \begin{defn}\label{defn:dual}
 We say that two polydiscs $\gb, \gd \sub \VF^n$ have the same \emph{signature} if, for all $i \leq n$, $\dim_{\VF}(\pr_i(\gb)) = \dim_{\VF}(\pr_i(\gd))$ and $\pr_i(\gb)$ is an open disc if and only if $\pr_i(\gd)$ is an open disc.
 
@@ -1519,10 +1596,13 @@ H &= \{(x, y) \in \VF^2 : \vv(x) > \gamma, \ \vv(y) > \delta, \ \rv(xy) = 1\}.
 \end{align*}
 If $\vv(x) \geq - \delta$ then the third condition for $T$ follows from the second, and if $\vv(x) < - \delta$ then the second follows from the third. So $T$ is the disjoint union of $\gc(0, - \delta) \times \go(0, \delta)$ and $P = \{(x, y) : \gamma < \vv(x) < - \delta, \ \vv(y) > - \vv(x)\}$. For every $x$ the slice $H_x$ is the translate by $x^{-1}$ of $P_x$, so by translation invariance over $S \la x \ra$ and the Fubini property $\vol(T) = \bm c_{- \delta} \bm o_{\delta} + \vol(H)$; the map $(x, y) \efun (x, y + x^{-1})$ itself is not a morphism of $\mu_{\Gamma} \VF^{\diamond}$. The definitions of $T$ and $H$ are symmetric under exchanging $(x, \gamma)$ and $(y, \delta)$, so also $\vol(T) = \bm o_{\gamma} \bm c_{- \gamma} + \vol(H)$. This gives $\bm o_{\gamma} \bm c_{- \gamma} = \bm o_{\delta} \bm c_{- \delta}$. Given $\gamma$, choose $\delta \in \Gamma(S)$ with $\delta < - \gamma$ and $\delta < 0$, which is possible since $\Gamma(S)$ is nontrivial. The pairs $(\gamma, \delta)$ and $(0, \delta)$ give $\bm o_{\gamma} \bm c_{- \gamma} = \bm o_{\delta} \bm c_{- \delta} = \bm o_0 \bm c_0$. (2) For $a \in \VF(S)^{\times}$ with $\vv(a) = \eta$ we have $\bm o_{\gamma} \bm c_{- \gamma + \eta} = [\eta]_0 \bm o_{\gamma} \bm c_{- \gamma}$ and $\bm c_{\gamma} \bm o_{- \gamma + \eta} = [\eta]_0 \bm c_{\gamma} \bm o_{- \gamma}$ by Notation~\ref{nota:vol}, and (1) applies.
 \end{proof}
+
 \begin{nota}\label{nota:vol:m}
 For $\eta \in \Lam$ let $\bm m_{\eta} = [\eta]_0 \in \KRC$. By Notation~\ref{nota:vol} and Corollary~\ref{dual:vol:cons}, $\bm m_{\eta} = \bm o_{\gamma + \eta} \bm c_{-\gamma} = \bm c_{\gamma + \eta} \bm o_{- \gamma}$ for every $\gamma \in \Gamma(S)$. We have $\bm m_{0} = \bm 1$ and $\bm m_{\eta + \eta'} = \bm m_{\eta}\bm m_{\eta'}$, so $\bm m_{\eta}$ is a unit with inverse $\bm m_{- \eta}$, and $\bm o_{\gamma + \eta} = \bm m_{\eta} \bm o_{\gamma}$, $\bm c_{\gamma + \eta} = \bm m_{\eta} \bm c_{\gamma}$.
 \end{nota}
 \par\medskip\noindent\textbf{Remark.} The restriction $\eta \in \Lam$ is needed: for $\eta \in \Gamma(S) \mi \Lam$ the relation $\bm o_{\gamma + \eta} = [\eta]_0 \bm o_{\gamma}$ fails in general. Let $\VF(S) = \C((t))$, so that $\Lam = \Z \vv(t)$ and $\Gamma(S) = \Q \vv(t)$, and normalize $\vv(t) = 1$. The motivic measure of the $\C((t))$-points, with values in $K_0(\mathrm{Var}_{\C})[\mathbb{L}^{-1}]$ with the roots $\mathbb{L}^{1/N}$ adjoined, multiplied by $\mathbb{L}^{k/2}$ on objects with $k$ $\VF$-coordinates, is compatible with the morphisms of $\mu_{\Gamma} \VF^{\diamond}$ and sends $\bm c_0 \bm o_0$ to $\bm 1$, so it factors through $\KRC$. It sends $\bm o_{1/2}$ to $\mathbb{L}^{-1/2}$ but $[1/2]_0 \bm o_0$ to $\mathbb{L}^{-1}$.
+
+
 \begin{thebibliography}{10}
 
 \bibitem{bernstein:joseph:1972}
@@ -1614,6 +1694,9 @@ Yimu Yin, \emph{Special transformations in algebraically closed valued fields},
 \bibitem{Yin:int:tcvf}
 \bysame, \emph{Additive invariants in \omin-minimal valued fields},  (2013),
   arXiv:1307.0224, submitted.
+
+\bibitem{Yin:spec:HK}
+\bysame, \emph{Specialization of the Hrushovski--Kazhdan integral to local fields}, preprint (2026), \url{https://github.com/daviddhilbert/specializing-HK}, commit \texttt{b5bcd1b}.
 
 \end{thebibliography}
 \end{document} 

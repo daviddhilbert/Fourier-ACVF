@@ -8,8 +8,9 @@ the paper, which is in this repository: [`paper/fourier-acvf.pdf`](paper/fourier
 - [Blueprint](https://daviddhilbert.github.io/Fourier-ACVF/) ([source](blueprint/README.md)): every
   numbered item of the paper, with its Lean declarations or the reason it is not formalized, and the
   dependency graph.
-- Release [`v1.0.0`](https://github.com/daviddhilbert/Fourier-ACVF/releases/tag/v1.0.0) is the revision
-  that the paper cites.
+- Release [`v1.1.0`](https://github.com/daviddhilbert/Fourier-ACVF/releases/tag/v1.1.0) is the revision
+  that the paper cites. The first release,
+  [`v1.0.0`](https://github.com/daviddhilbert/Fourier-ACVF/releases/tag/v1.0.0), states Question C as open.
 
 The paper is written over a theory with a cross-section. This project rederives it without
 one, over the integration theory of *Integration in algebraically closed valued fields*
@@ -67,7 +68,7 @@ over every setting (`FourierSection2.Setting.krcDiamond_nontrivial`).
   that datum for regular distributions, the Dirac distribution and Fourier transforms of distributions
   with bounded support.
   Question C, the analogue of Bernstein's theorem, is answered positively, with no hypotheses, in the modules
-  `FourierSection5.QuestionC*`, added after release `v1.0.0`, whose paper still states it as open. Since `|G|` is
+  `FourierSection5.QuestionC*`, added after release `v1.0.0`; the paper states the answer from release `v1.1.0` on. Since `|G|` is
   not locally constant near the zeros of `G`, its regular distribution does not exist in the bounded setting; the
   answer is a renormalization of `|G|` along its zero set. Proved: polynomials in one variable
   (`questionC_oneVar_main`, with `Z = {0}`), products of polynomials in separate variables

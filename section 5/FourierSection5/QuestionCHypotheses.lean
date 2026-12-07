@@ -13,8 +13,9 @@ open scoped BigOperators
 namespace FourierSection5.SpecHK
 
 /-- Lemma 8.10 of *Specialization of the Hrushovski–Kazhdan integral to local fields*
-(`daviddhilbert/specializing-HK`, commit `b5bcd1b`). It is assumed here as an explicit
-hypothesis, a proposition taken as an argument, and remains unproved here.
+(`daviddhilbert/specializing-HK`, commit `b5bcd1b`). It was first taken as an explicit
+hypothesis, a proposition passed as an argument; it is proved in `QuestionCLemma810Proof`
+(`SpecHK.specHK_lemma810`).
 
 The last variable is `z`. The graph of the nonzero VF radius representative `e` is
 coded by appending its VF coordinate to the VF coordinates of the input. All points
