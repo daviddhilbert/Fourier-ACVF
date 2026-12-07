@@ -1,5 +1,5 @@
 {
-  "proof_revision": "5f2a889dc1626244c5914834527f2f83fc533af9",
+  "proof_revision": "91bd7b2c54594cfb6e04e91b6301aeb8051617a7",
   "evidence": "The Lean build workflow (.github/workflows/lean.yml) builds the default targets and runs verification/AxiomAuditBounded.lean, which checks every theorem and definition of the modules of FourierSection2-6 imported by FourierACVFBounded: only propext, Classical.choice and Quot.sound occur. The blueprint links a declaration of this repository only if its module is imported by FourierACVFBounded; a declaration of a provider is linked at the provider's pinned revision, where that provider's own audit covers it. This documentation build reads the sources; it does not run Lean.",
   "pins": {
     "acvf_qe": "1018f7a36f0c2435e9146915ef7a0f60ba19dbd4",
@@ -10,7 +10,7 @@
     "special_transformations": "37e4dfacb293f38db28b2d8eca46a285eead3127"
   },
   "sha256": {
-    "paper/fourier-acvf.tex": "d313e8eadf49e14befd525f6f12cf3ccb2f2b038b971d10ded4ace747ef5199d",
+    "paper/fourier-acvf.tex": "23cd83e1a08905e5be6eacedfaa7d0dad35a7082dedb50ee77a07fdb3cb67024",
     "lake-manifest.json": "0fd0724389d12b2c6c7de0920724da9be71909731743756bd1b61c0034b5cb0a",
     "lakefile.toml": "1587037de29dc5190ded759ec972e2f00e3493d447f57b0c90a990e73cd8798e",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
