@@ -145,9 +145,10 @@ section Essential
 
 variable {S : Setting M} {n : ℕ}
 
-/-- **`𝔡` vanishes at `a`** (Definition 5.11), for a point `a` of a base `T ⊇ S`: there is a radius `γ` definable over
-`T` such that `𝔡(a', γ') = 0` for every `a' ∈ 𝔬(a, γ)` and every `γ' ≥ γ` (over every base `T' ⊇ T` containing `a'`
-and `γ'`). -/
+/-- **`𝔡` vanishes at `a` relative to a base `T ⊇ S`** (a variant of Definition 5.11; `a` need not be a point of `T`):
+there is a radius `γ` definable over `T` such that `𝔡(a', γ') = 0` for every `a' ∈ 𝔬(a, γ)` and every `γ' ≥ γ` (over
+every base `T' ⊇ T` containing `a'` and `γ'`). The paper's notion is `Dist.VanishesNear`, with `γ` definable over
+`S⟨a⟩` and the equalities over every base containing `S`; no lemma relates the two. -/
 def Dist.VanishesAt (D : Dist S n) (T : Setting M) (hST : (S.C.base : Set M) ⊆ T.C.base) (a : Fin n → VF M) : Prop :=
   ∃ γ : Gamma M, Bounded.GammaNamed (T.C.base : Set M) γ ∧
     ∀ (T' : Setting M) (hTT' : (T.C.base : Set M) ⊆ T'.C.base) (a' : Fin n → VF M)

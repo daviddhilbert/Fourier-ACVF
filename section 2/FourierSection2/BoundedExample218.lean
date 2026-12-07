@@ -23,9 +23,10 @@ Volumes, in `KRC^⋄` over any set of parameters:
 * `vol_k1 : vol(K₁) = 𝐥 𝐪²`; `vol_k2 : vol(K₂) = 𝐥`;
 * `vol_K : vol(K₁) + vol(K₂) = (𝐪² + 1) 𝐥 = (𝐪² + 1) vol(I)`.
 
-The convolution on `G` and the Iwahori–Hecke algebra are not treated here: the group law of `G` in
-these charts is not a linear map, and the change of variables in the bounded setting is proved
-only for the morphisms of `μ_Γ VF^⋄` that are translations, scalings and shears.
+The convolution on `G` and the laws of the Iwahori–Hecke algebra are in the modules `BoundedSL2*` (in the coordinates
+`(x, y, s)`, for the unnormalized convolution of `KRC^⋄`-valued functions). The change of variables in the bounded
+setting is proved for affine maps, for maps that change one coordinate at a time (`BoundedUnaryFun`) and for maps with
+the Jacobian property at a definable radius (`BoundedJacobianCoV`).
 -/
 
 set_option autoImplicit false

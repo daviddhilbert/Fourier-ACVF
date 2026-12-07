@@ -1,7 +1,7 @@
 import FourierSection4.BoundedPaper
 
 /-!
-# Section 4 over `KRC^⋄`: closing the audit's points
+# Section 4 over `KRC^⋄`: Γ-parameters, base change and Proposition 4.10
 
 * **The coding of `Γ`-parameters is narrow** (`GammaFamily.value_const_large`, `GammaFamily.value_zero_small`):
   `f(a, γ)` does not depend on `γ` once every `γᵢ > δ`, and vanishes once some `γᵢ ≤ η`, for `δ, η ∈ Γ(S)`.
@@ -267,9 +267,9 @@ theorem fourier_inversion_pointwise (f : IFn S n) (a : Fin n → VF M) :
     valueKCC (fourierIFn S n (fourierIFn S n f)) a = valueKCC (reflIFn S n f) a := by
   rw [fourier_inversion]
 
-/-- **Proposition 4.10, first step** (with the bound of Lemma 4.8): let `F` vanish outside `𝔬(0, α)` and be constant on
-the polydiscs of radius `β`, `α, β ∈ Γ(S)`. There is a `γ ∈ Γ(S)` bounding `ι_f` such that `f̂(b) = 0` for every
-`b ∉ 𝔠(0, -γ)`. -/
+/-- **Proposition 4.10, first step**: let `F` vanish outside `𝔬(0, α)` and be constant on the polydiscs of radius `β`,
+`α, β ∈ Γ(S)`. There is a `γ ∈ Γ(S)` such that `f̂(b) = 0` for every `b ∉ 𝔠(0, -γ)`. In the proof `γ` bounds `ι_f`
+(Lemma 4.8); the `ι` of the statement is not tied to `f` (any constant bounded by `γ` satisfies it). -/
 theorem prop_4_10_first_step [S.FieldGenerated] (F : IRep S n) (α β : S.Gam)
     (hs : VanishOutside (α : Gamma M) F.1) (hc : ConstOnBalls (β : Gamma M) F.1) :
     ∃ γ : S.Gam, ∃ ι : (Fin n → VF M) → Gamma M, (∀ a, ι a ≤ (γ : Gamma M)) ∧

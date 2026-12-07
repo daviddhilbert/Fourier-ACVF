@@ -12,7 +12,7 @@ import FourierSection3.BoundedConvKCC
   `𝟙_𝔐(d) 𝟙_{∏ 𝔬(0, v(eᵢ))}(x)` (`boxIFn`, the function `𝟙_{∏ 𝔬(0, v(eᵢ))}` with values in `KCC^⋄`),
   `∫ f = (∏ 𝐨_{v(eᵢ)})⁻¹ ∫ (f * box)`, where `(f * box)(x) = ∫_{y ∈ ∏ 𝔬(xᵢ, v(eᵢ))} f(y)`
   (`(∏ 𝐨_{v(eᵢ)})⁻¹ = ∏ 𝐜_{-v(eᵢ)}`, `oProd_mul_cProd`). Radii that are not values of points of the base,
-  and non-constant radii (reduced to constant ones by Lemma 3.2 in the paper), are deferred.
+  and non-constant radii (reduced to constant ones by Lemma 3.2 in the earlier version of the paper), are deferred.
 -/
 
 set_option autoImplicit false

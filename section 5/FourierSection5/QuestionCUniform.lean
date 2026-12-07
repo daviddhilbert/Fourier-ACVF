@@ -5,8 +5,8 @@ import FourierSection2.BoundedGlobalRep
 # Uniform distributions and Lemma U1
 
 A uniform distribution admits a finite signed family of representatives over the two radius
-codes. Lemma U1 is a named hypothesis on families of bounded objects. It controls their
-isomorphism classes by finitely many polynomial RV values.
+codes. Lemma U1, stated here as `LemmaU1` and proved in the modules `QuestionCU1*` (`lemmaU1_holds`), is about
+families of bounded objects: it controls their isomorphism classes by finitely many polynomial RV values.
 -/
 
 set_option autoImplicit false

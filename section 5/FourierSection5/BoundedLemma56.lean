@@ -16,8 +16,10 @@ Here the second step is proved, with the outcome of the first step as data (`Dis
 * **`Dist.Stab.lemma_5_6`**: for a test function `φ` supported in `V` and a radius `v(c)` that bounds `p` on its
   support, `𝔡'(φ) = ∫ φ f` with `f = 𝐨_{v(c)}^{-n} 𝔡(·, v(c))`, whatever the radius of constancy of `φ`.
 
-The first step is not proved: in the bounded ring the representatives have `VF`-coordinates in their fibres, and the
-lemma on locally constant functions (Lemma 8.9 of *Special transformations*) is about fibres in `RV^m`.
+The first step, the existence of `V` and `p` with `dim_VF (VFⁿ ∖ V) < n`, is not proved for an arbitrary distribution:
+in the bounded ring the representatives have `VF`-coordinates in their fibres, and the lemma on locally constant
+functions (Lemma 8.9 of *Special transformations*) is about fibres in `RV^m`. For a distribution given by one definable
+family it is `theoremU_unconditional`, with `VFⁿ ∖ V` a hypersurface.
 -/
 
 set_option autoImplicit false
@@ -91,9 +93,11 @@ theorem Dist.density_stable (D : Dist S n) (T : Setting M) (hST : (S.C.base : Se
 
 /-- **The data of the first step of the proof of Lemma 5.6**: an open set `V ⊆ VFⁿ` and an `𝔬`-partition `p` of `V`,
 both definable over `S`, such that every `𝔡(·, v(c))` is constant on the polydiscs `𝔬(a, p(a))`, `a ∈ V` (the radius is
-the value of a point `c`, as in the definition of a distribution). In the paper
-these come from the definability of `𝔡` on `VFⁿ × Γ` (its lemma on locally constant functions), with
-`dim_VF (VFⁿ ∖ V) < n`; the dimension plays no role in what follows. -/
+the value of a point `c`, as in the definition of a distribution). In the earlier version of the paper
+these came from the definability of `𝔡` on `VFⁿ × Γ` (its lemma on locally constant functions), with
+`dim_VF (VFⁿ ∖ V) < n`; in the bounded setting the paper takes them as data, and their existence is open for an
+arbitrary distribution (`theoremU_unconditional` gives them for a distribution given by one definable family).
+The dimension plays no role in what follows. -/
 structure Dist.Stab (D : Dist S n) where
   V : Set (Fin n → VF M)
   p : (Fin n → VF M) → Gamma M

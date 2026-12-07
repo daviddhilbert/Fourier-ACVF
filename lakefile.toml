@@ -88,8 +88,8 @@ globs = ["FourierSection5.+"]
 
 # Section 6 of the paper: Some technicalities. Its statements are proved in pinned dependencies or in
 # the sections that use them, and collected here under the numbering of the paper. (The Weil
-# representation, Section 6 of the original manuscript, is formalized in a separate project, which
-# depends on this one.)
+# representation, Section 6 of the original manuscript, is left to a separate paper; its formalization
+# is a separate project, which depends on this one.)
 [[lean_lib]]
 name = "FourierSection6"
 srcDir = "section 6"

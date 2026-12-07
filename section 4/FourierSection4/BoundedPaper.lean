@@ -5,8 +5,9 @@ import FourierSection2.BoundedFieldGenerated
 # Section 4 over `KRC^⋄`: the statements in the paper's wording
 
 `Γ(S) = S.Gam` is the group of the radii definable over the field part of the base. The main theorems hold for every
-setting; only Definition 4.5 with Lemma 4.8 (`iota_f`) and Lemma 4.9 (`lemma_4_9_gamma`, `lemma_4_9_form`) assume a
-field-generated base (`[S.FieldGenerated]`), which the paper takes as its standing hypothesis. Radii are elements of `Γ`, written
+setting; only Definition 4.5 with Lemma 4.8 (`iota_f`) and Lemma 4.9 (`lemma_4_9_gamma`, `lemma_4_9_form`) here, and
+`prop_4_10_first_step` in `BoundedClosures`, assume a field-generated base (`[S.FieldGenerated]`), which the paper takes
+as its standing hypothesis. Radii are elements of `Γ`, written
 additively in the docstrings: `𝔬(a, γ) = vfBall a γ = {x : v(xᵢ - aᵢ) > γ}`, `𝔠(0, γ) = {x : v(xᵢ) ≥ γ}`.
 The encodings (points standing for radii, the `d`-coordinate of representatives) are inside the definitions.
 

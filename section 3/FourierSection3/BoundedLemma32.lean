@@ -1,9 +1,10 @@
 import FourierSection3.BoundedConvSubgroup
 
 /-!
-# Section 3 over `KRC^⋄`: Lemma 3.2 for the fibres of a coordinate projection
+# Section 3 over `KRC^⋄`: comparison through the fibres of a coordinate projection
 
-Lemma 3.2 of the paper compares integrals through the fibres of a definable map `φ : A → VFᵐ × Γˡ`. In the
+Lemma 3.2 of the earlier version of the paper compared integrals through the fibres of a definable map
+`φ : A → VFᵐ × Γˡ`; the revised paper has an unnumbered paragraph and a remark after Proposition 3.11 instead. In the
 bounded setting a function can only be restricted to clopen pieces, and integrals over arbitrary definable
 sets are not available, so the statement is written for the fibration of `VF^{n₁+n₂}` by the projection to
 the first `n₁` coordinates, whose fibres are the clopen `{x₁} × VF^{n₂}`:

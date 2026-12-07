@@ -76,7 +76,7 @@ imported together).
 * `BoundedClosures`: the coding of `Γ`-parameters is narrow (`GammaFamily.value_const_large`, `value_zero_small`);
   base change of the transform (`kccBc_fourierAt`) and Proposition 4.10, constancy, at every pair of points
   (`fourier_constant_on_balls_all`); the radius `h(a)` (`exists_radius_on`); inversion at every point
-  (`fourier_inversion_pointwise`); Proposition 4.10, first step, with the bound of Lemma 4.8 (`prop_4_10_first_step`).
+  (`fourier_inversion_pointwise`); Proposition 4.10, first step: `f̂` vanishes outside `𝔠(0, -γ)` for some `γ ∈ Γ(S)` (`prop_4_10_first_step`).
 * `BoundedIotaGeneral`: `ι_f` by the general construction (`DefRadius`, `iota_general`), Lemma 4.8 for a general
   radius function (`lemma_4_8_general`), existence of a radius function (`exists_defRadius`).
 -/

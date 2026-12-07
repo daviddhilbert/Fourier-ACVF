@@ -1,12 +1,12 @@
 import FourierSection3.BoundedReindex
 
 /-!
-# Section 3 over `KRC^⋄`: integrable functions and their integrals (Definition 3.8, Proposition 3.9)
+# Section 3 over `KRC^⋄`: integrable functions and their integrals (Definition 3.7, Proposition 3.9)
 
 In the bounded setting a representative of a function on `VFⁿ` with values in `KCC^⋄` is a function
 `F(d, x)` on `VF¹⁺ⁿ` (first coordinate `d`, the `Ω`-variable) that is `𝔐`-invariant in `d`
 (`FirstInv mmSet F`). Every such `F` has bounded support, so **every function is integrable**: the
-uniform bound of Definition 3.8 holds automatically. Two representatives are equivalent when their
+uniform bound of Definition 3.7 holds automatically. Two representatives are equivalent when their
 difference is `𝒪`-invariant in `d`.
 
 * `IRep S n`: the representatives; `irepO S n`: those `𝒪`-invariant in `d`;

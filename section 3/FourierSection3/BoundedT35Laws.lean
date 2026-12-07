@@ -15,7 +15,8 @@ import Section3.GammaProjection
 * **`fn¹(K)[Ω]` is an ideal** (`fn1_starKfin`), **`fn(K)` and `fn^b(Ω)_fin` are subrings** of `fn^b(Ω)`
   (`fnK`, `fnOmegaFinRing`).
 * **The embedding `fn(VFⁿ) ↪ fn(VFⁿ, KCC)`**, `f ↦ (x ↦ e_{f(x)})` (`embIFn`, injective: `embIFn_injective`).
-* **The paper's generators of `𝒜`**: for `t ∈ 𝒪 ∩ VF(S)`, `A_{(t,-t)}` preserves `fn(K)[Ω]` (`antiDiag_mem`),
+* **Generators of `𝒜` with a constant shift** (the paper's generators `p − A_s(p)` are `antiDiagGens`): for
+  `t ∈ 𝒪 ∩ VF(S)`, `A_{(t,-t)}` preserves `fn(K)[Ω]` (`antiDiag_mem`),
   `ρ(A_{(t,-t)} p) = ρ(p)` (`rhoFun_antiDiag`), so `p - A_{(t,-t)} p ∈ 𝒜 = ker ρ` (`gen_mem_ker`).
 -/
 
@@ -447,7 +448,7 @@ theorem embIFn_injective (n : ℕ) : Function.Injective (embIFn S n) := by
   refine Agr.eq_of_def ((Agr.bc _ _).symm.trans h (fun b hb => Bounded.definable₁_of_mem (Or.inl (h0 hb))))
     Agr.zero (fun b hb => Bounded.definable₁_of_mem (h1 hb))
 
-/-! ### The paper's generators of `𝒜` -/
+/-! ### Generators of `𝒜` with a constant shift -/
 
 theorem antiDiag_mem_base {t : VF M} (ht : t.val ∈ (S.C.base : Set M)) :
     ∀ j, ((pt2 (cst t) (cst (-t))) j).val ∈ (S.C.base : Set M) :=
@@ -593,7 +594,7 @@ theorem rhoFun_antiDiag (t : VF M) (ht : t.val ∈ (S.C.base : Set M)) (p : S.Fu
     exact (agr_trans_cl (agr_trans_cl (agr_trans_cl (agr_trans_cl e1 e2 hB1) e3 hB2) e5.symm hB3) e4.symm hB4).symm
   rw [hsl, Setting.Fun.integral_translate]
 
-/-- **The paper's generators lie in `𝒜`**: `p - A_{(t,-t)} p ∈ ker ρ` for `p ∈ fn(K)[Ω]` and `t ∈ 𝒪 ∩ VF(S)`. -/
+/-- **The generators with a constant shift lie in `𝒜`**: `p - A_{(t,-t)} p ∈ ker ρ` for `p ∈ fn(K)[Ω]` and `t ∈ 𝒪 ∩ VF(S)`. -/
 theorem gen_mem_ker {t : VF M} (ht : t.val ∈ (S.C.base : Set M)) (htO : t ∈ ooSet) (p : fnKOfin S) :
     p - ⟨antiDiag S t ht p.1, antiDiag_mem ht htO p.2⟩ ∈ LinearMap.ker (rhoLin S) := by
   rw [LinearMap.mem_ker, map_sub, sub_eq_zero]

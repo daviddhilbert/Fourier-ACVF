@@ -164,7 +164,7 @@ and cannot be imported together with these.
 * `BoundedT35Laws`: `KCC^⋄ ≠ 0` (`kcc_nontrivial`); `e_ω` for every `ω ∈ Ω(S)` (`exists_base_point_of_coset`,
   `kccExpBall`, `kccExpBall_eq_iff`, `isUnit_kccExpBall`); the unit `𝟙_{𝔐×𝔐}` and associativity of `⋆` (`oneK`,
   `starKb_one_left/right`, `starKb_assoc`); `fn¹(K)[Ω]` an ideal (`fn1_starKb`); `fn(K)` and `fn^b(Ω)_fin` subrings
-  (`fnK`, `fnOmegaFinRing`); the embedding `fn(VFⁿ) ↪ ifn(VFⁿ)` (`embIFn`, `embIFn_injective`); the paper's
-  generators `p − A_{(t,−t)} p ∈ 𝒜` (`antiDiag`, `rhoFun_antiDiag`, `gen_mem_ker`); hypothesis-free
+  (`fnK`, `fnOmegaFinRing`); the embedding `fn(VFⁿ) ↪ ifn(VFⁿ)` (`embIFn`, `embIFn_injective`); the
+  generators with a constant shift, `p − A_{(t,−t)} p ∈ 𝒜` (`antiDiag`, `rhoFun_antiDiag`, `gen_mem_ker`); hypothesis-free
   `rhoKCC_surjective_bounded`, `ker_rhoKCC_bounded`, `starKb_comm`.
 -/
