@@ -23,8 +23,11 @@ import re
 
 ROOT = Path(__file__).resolve().parents[2]
 REPOSITORY = 'https://github.com/daviddhilbert/Fourier-ACVF'
-PROVIDERS = ['diamond_integral', 'integration_in_acvf', 'special_transformations', 'fubini_theorems',
-             'acvf_qe', 'hilbert-mathlib']
+# `acvf_qe` comes before `special_transformations`: the `Archive/` folder of the latter keeps unbuilt
+# copies of declarations of the module `Enc` of the former (the language and the theory of ACVF),
+# and the build uses `Enc`.
+PROVIDERS = ['diamond_integral', 'integration_in_acvf', 'acvf_qe', 'special_transformations',
+             'fubini_theorems', 'hilbert-mathlib']
 ROOT_MODULES = ['FourierACVFBounded', 'FourierACVF']
 KEYWORDS = 'theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque|axiom|alias'
 
