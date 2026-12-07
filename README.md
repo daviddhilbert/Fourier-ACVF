@@ -11,7 +11,8 @@ the paper, which is in this repository: [`paper/fourier-acvf.pdf`](paper/fourier
 - Release [`v1.1.1`](https://github.com/daviddhilbert/Fourier-ACVF/releases/tag/v1.1.1) is the revision
   that the paper cites; its paper corrects that of
   [`v1.1.0`](https://github.com/daviddhilbert/Fourier-ACVF/releases/tag/v1.1.0) after a full comparison of the
-  paper with the formalization. The first release,
+  paper with the formalization, and settles, with a formal proof, the two points that Remark 5.12 had left
+  open. The first release,
   [`v1.0.0`](https://github.com/daviddhilbert/Fourier-ACVF/releases/tag/v1.0.0), states Question C as open.
 
 The arXiv version of the paper is written over a theory with a cross-section. The revised paper and this
@@ -66,9 +67,14 @@ over every setting (`FourierSection2.Setting.krcDiamond_nontrivial`).
   distributions, the Fourier transform of distributions (Lemma 5.8 to Theorem 5.10), support, Lemma
   5.14 with almost integrable functions, products, tensor products, convolution and Theorem 5.19.
   Lemma 5.2 and Lemma 5.13 in the paper's form, with radii definable over `S⟨a⟩`, through a new Lemma E
-  (a nonzero element of `KCC^⋄` stays nonzero after adjoining some point of value above `Γ(S)`); Remark
-  5.12 for a bound above some element of `Γ(S)`, and the map `ι_𝔡` on open definable sets without
-  essential points (`Dist.exists_iota`). Lemma 5.6 is proved for a given open set and `𝔬`-partition of constancy, and without
+  (a nonzero element of `KCC^⋄` stays nonzero after adjoining some point of value above `Γ(S)`; in fact after
+  adjoining any such point, `genericInjective_holds`). Remark 5.12 in full (module
+  `FourierSection5.BoundedRemark512`): the zero set of an integrable function is a union of sets definable
+  over its base (property (F), `propertyF_holds`); the support of a distribution is closed and type-definable
+  (`Dist.isOpen_inessential`, `Dist.exists_open_definable_inessential_nbhd`); a distribution whose support lies
+  in some `𝔠(0, γ₀)`, `γ₀ ∈ Γ`, has bounded support (`Dist.hasBoundedSupport_of_inessential_outside_cBall`);
+  and the map `ι_𝔡` exists on every definable set without essential points (`Dist.exists_iota_definable`).
+  Lemma 5.6 is proved for a given open set and `𝔬`-partition of constancy, and without
   that datum for regular distributions, the Dirac distribution and Fourier transforms of distributions
   with bounded support.
   Question C, the analogue of Bernstein's theorem, is answered positively, with no hypotheses, in the modules
@@ -96,8 +102,7 @@ over every setting (`FourierSection2.Setting.krcDiamond_nontrivial`).
   paper; each is proved in a pinned dependency or in the section that uses it.
 
 Open: the open set and the `𝔬`-partition of Lemma 5.6 for a distribution that is not given by one definable
-family; Remark 5.12 for a bound below every element of `Γ(S)`, and `ι_𝔡` on a definable set without
-essential points that is not contained in an open definable set without essential points; whether `𝐥` is a zero divisor of `KCC^⋄` (if it is not, the factor `𝐥`
+family; whether `𝐥` is a zero divisor of `KCC^⋄` (if it is not, the factor `𝐥`
 can be dropped from the integrals through fibres with parameters in `Γ`); that a definable bijection with
 continuous partial derivatives has the Jacobian property (this would give the change of variables for an
 arbitrary definable bijection), the change of variables for integrable functions along such maps, and the
@@ -133,8 +138,8 @@ axiom audits.
 `FourierACVFBounded.lean` imports the entry points `FourierSectionN.BoundedLibrary` and
 `FourierSection6.Library`, the modules `FourierSectionN.BoundedPaper`, the further libraries of Sections 2–4
 (`BoundedGlobalLibrary`, `BoundedSupplementLibrary`, `BoundedLooseEndsLibrary`, `BoundedGlobalIFn`,
-`BoundedClauseLibrary`) and the last modules of the answer to Question C (`FourierSection5.QuestionC*`); its
-docstring lists them. `FourierACVF.lean` imports the
+`BoundedClauseLibrary`), the last modules of the answer to Question C (`FourierSection5.QuestionC*`) and the
+module `FourierSection5.BoundedRemark512` of Remark 5.12; its docstring lists them. `FourierACVF.lean` imports the
 modules `KRCZero` and `NormalizedZero` of the first version. For Sections 3–5 the
 `BoundedLibrary` is also the root of the section's library in `lakefile.toml`.
 

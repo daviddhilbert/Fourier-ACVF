@@ -18,6 +18,7 @@ import FourierSection5.QuestionCSeparationFinal
 import FourierSection5.QuestionCSeparationMeasured
 import FourierSection5.QuestionCU1OneParam
 import FourierSection5.QuestionCU1Zero
+import FourierSection5.BoundedRemark512
 import FourierSection6.Library
 
 /-!
@@ -44,4 +45,10 @@ every nonzero polynomial (`questionC_poly_unconditional`), with the definable de
 statements first taken as named hypotheses are proved: Lemma U1 (`lemmaU1_holds`), Lemma 8.10 of *Specialization of
 the Hrushovski–Kazhdan integral to local fields* (`SpecHK.specHK_lemma810`) and the separation of the classes
 `[γ]₀` (`namedJacobianSeparatesValues_holds`). The versions of the theorems that take them as arguments are kept.
+It also imports `FourierSection5.BoundedRemark512`, which settles the two statements that Remark 5.12 left open in the
+bounded setting, for every distribution: the zero set of a function in `ifn(VFⁿ)` is a union of definable sets
+(property (F), `propertyF_holds`); the inessential points form a union of open definable sets, so `ι_𝔡` exists on
+every definable set without essential points (`Dist.exists_iota_definable`, `Dist.exists_iota_definable_bounded`);
+and a distribution with no essential point outside some `𝔠(0, γ₀)`, `γ₀ ∈ Γ` arbitrary, has bounded support
+(`Dist.hasBoundedSupport_of_inessential_outside_cBall`).
 -/

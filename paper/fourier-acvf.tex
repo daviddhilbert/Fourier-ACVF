@@ -1427,11 +1427,36 @@ In the bounded setting we say that $\gD$ has \emph{bounded support} if there is 
 \end{defn}
 
 \begin{rem}\label{opar:dist}
-In general, $\supp(\gD)$ is \emph{not} guaranteed to be definable. If the set of essential points of $\gD$ is type-definable over $S$ and $\supp(\gD)$ is bounded, then, by compactness, $\supp(\gD) \sub \gc(0,\gamma)$ for some $\gamma \in \Gamma(S)$. In the bounded setting: for $\gamma \in \Gamma(S)$, $\gc(0, \gamma)$ contains the support of $\gD$ in the sense of Definition~5.11 if and only if no point outside $\gc(0, \gamma)$ is an essential point of $\gD$, by Lemma~\ref{dis:supp:bound}. If $\supp(\gD) \sub \gc(0, \gamma_0)$ for some $\gamma_0 \in \Gamma$ and some element of $\Gamma(S)$ is $\leq \gamma_0$, then $\gD$ has bounded support.
+In general, $\supp(\gD)$ is \emph{not} guaranteed to be definable. It is, however, closed and type-definable over $S$, and if $\supp(\gD) \sub \gc(0, \gamma_0)$ for some $\gamma_0 \in \Gamma$, then $\gD$ has bounded support, with a radius in $\Gamma(S)$. Moreover, every definable set without essential points of $\gD$ is contained in an open definable set without essential points. For $\gamma \in \Gamma(S)$, $\gc(0, \gamma)$ contains the support of $\gD$ in the sense of Definition~5.11 if and only if no point outside $\gc(0, \gamma)$ is an essential point of $\gD$, by Lemma~\ref{dis:supp:bound}.
 
-Let $A' \sub \VF^n$ be open and parametrically definable, without essential points of $\gD$. As in Lemma~B, there is a parametrically definable $\go$-partition $\iota_{\gD}$ of $A'$ with $\go(a, \iota_{\gD}(a)) \sub A'$ for every $a \in A'$; then $\gD(a', \gamma') = \bm 0$ for every $a' \in \go(a, \iota_{\gD}(a))$ and every $\gamma' \geq \iota_{\gD}(a)$, by Lemma~5.2 applied on the polydiscs contained in $\go(a, \iota_{\gD}(a))$. If, in addition, $A \sub A'$ is definable, bounded and closed then, by Lemma~\ref{vol:par:bounded}, there is a parametrically definable upper bound of $\iota_{\gD}(A)$. Also, if $\supp(\gD) \sub \gc(0,\gamma)$ then $\gD$ vanishes at every $a \notin \gc(0, \gamma)$, with the radius $\vv(a)$.
+These statements rest on the following fact.
 
-\emph{Open in the bounded setting:} bounded support when $\gamma_0$ lies below every element of $\Gamma(S)$; and $\iota_{\gD}$ on a definable set without essential points that is not contained in an open definable set without essential points. Both would follow if the set of points at which a function in $\ifn(\VF^n)$ vanishes were a union of sets definable over the base of the function; this is not known in the bounded setting.
+\textbf{(F)} \emph{Let $U \supseteq S$ be a base and $\bm f \in \ifn(\VF^n)$ defined over $U$. The set of $x$ with $\bm f(x) = 0$ in $\KCC_{U \la x \ra}$ is a union of sets definable over $U$.}
+
+\emph{Proof.} By the definition of $\KCC$, $\bm f(x) = 0$ if and only if $\tilde{\bm f}(x)(d) = \tilde{\bm f}(x)(d + e)$ in $\KRC_{U \la x, d, e \ra}$ for all $d \in \VF$ and $e \in \OO$, where $\tilde{\bm f}$ is a representative. As in the proof of Lemma~A, each such equality has a witness: a power of $\bm c_0 \bm o_0$, a cancelling object and an isomorphism of $\mu_{\Gamma} \VF^{\diamond}$ over $U \la x, d, e \ra$. The witness is given by finitely many formulas over $U$ with the parameters $(x, d, e)$, and the set of parameters at which fixed formulas give a valid witness is definable over $U$. For a zero $x$ of $\bm f$, by compactness, finitely many choices of formulas give valid witnesses at all $(x, d, e)$. The set of $y$ at which they do so for all $(d, e)$ is definable over $U$, contains $x$, and consists of zeros of $\bm f$.
+
+For a base $T$ write $t \models p_T$ if $t \neq 0$ and $\vv(t) > \Gamma(T)$. By C-minimality, $p_T$ is a complete type over $T$. It is definable: for a formula $\phi(z, s)$ over $S$, ``$\phi(z, t)$ for $t \models p_{S \la z \ra}$'' is expressed by $\exists \rho\, \forall s\, (s \neq 0 \wedge \vv(s) > \rho \fun \phi(z, s))$. By Lemma~E and the completeness of $p_T$, the map $\KCC_T \fun \KCC_{T \la t \ra}$ is injective for every $t \models p_T$.
+
+For $t \neq 0$ with $\lambda = \vv(t) > 0$, define the function
+\[
+\bm G_t(a, c) = \bm o_{\lambda}^{-n} \int_{y \in \go(a, \vv(c))} \gD_{t, t^{-1}}(y)
+\]
+for $a \in \gc(0, - \lambda)$ and $- \lambda \leq \vv(c) \leq \lambda$, and $\bm G_t = \bm 0$ elsewhere. It is a function in $\ifn^b_{n+1}$ over $S \la t \ra$, by the Fubini property. If $t \models p_{S \la a, c \ra}$, then $\bm G_t(a, c) = \gD(a, \vv(c))$ over $S \la a, c, t \ra$, by coherence. So $\gD(a, \vv(c)) = 0$ if and only if $\bm G_t(a, c) = 0$.
+
+Consequently the values of $\gD$ are invariant under automorphisms over $S$. Given $\sigma$, choose $t \models p_{S \la a, c, \sigma(a), \sigma(c) \ra}$ and an automorphism that agrees with $\sigma$ on $S \la a, c \ra$ and fixes $t$, and apply it to $\bm G_t$. By (F) applied to $\bm G_{t_0}$ for one $t_0 \models p_S$, the set of $(a, c)$ with $\gD(a, \vv(c)) = 0$ is a union of $S$-definable sets $Z_i$. For a finite set $J$ let $O_J$ be the set of $a$ for which there is an $r$ such that $(b, c) \in \bigcup_{i \in J} Z_i$ for every $b \in \go(a, r)$ and every $c$ with $\vv(c) \geq r$. Each $O_J$ is open, definable over $S$, and without essential points. By compactness, every point that is not essential lies in some $O_J$. This gives type-definability, and compactness gives the other two statements.
+\begin{itemize}
+ \item \emph{Bounded support.} If $\supp(\gD) \sub \gc(0, \gamma_0)$, then $\supp(\gD)$ lies in a definable $Y \sub \gc(0, \gamma_0)$, and the definable set of $\gamma$ with $Y \sub \gc(0, \gamma)$ contains an element $\gamma$ of $\Gamma(S)$; so $\gc(0, \gamma)$ contains the support of $\gD$, by Lemma~\ref{dis:supp:bound}.
+ \item \emph{Open neighbourhoods.} A definable set without essential points lies in finitely many of the sets $O_J$.
+\end{itemize}
+
+Let $A' \sub \VF^n$ be open and parametrically definable, without essential points of $\gD$. As in Lemma~B, there is a parametrically definable $\go$-partition $\iota_{\gD}$ of $A'$ with $\go(a, \iota_{\gD}(a)) \sub A'$ for every $a \in A'$. Then $\gD(a', \gamma') = \bm 0$ for every $a' \in \go(a, \iota_{\gD}(a))$ and every $\gamma' \geq \iota_{\gD}(a)$, by Lemma~5.2 applied on the polydiscs contained in $\go(a, \iota_{\gD}(a))$. If, in addition, $A \sub A'$ is definable, bounded and closed, then by Lemma~\ref{vol:par:bounded} there is a parametrically definable upper bound of $\iota_{\gD}(A)$. By the above, every definable set without essential points is contained in such an $A'$. Also, if $\supp(\gD) \sub \gc(0,\gamma)$, then $\gD$ vanishes at every $a \notin \gc(0, \gamma)$, with the radius $\vv(a)$.
+
+All of this is formalized: (F) is \texttt{propertyF\_\allowbreak holds}, and the statements of this remark are the following.
+\begin{itemize}\raggedright
+ \item \texttt{Dist.isOpen\_\allowbreak inessential}, \texttt{Dist.exists\_\allowbreak open\_\allowbreak definable\_\allowbreak inessential\_\allowbreak nbhd}: the support is closed and type-definable over $S$.
+ \item \texttt{Dist.hasBoundedSupport\_\allowbreak of\_\allowbreak inessential\_\allowbreak outside\_\allowbreak cBall}: bounded support.
+ \item \texttt{Dist.exists\_\allowbreak iota\_\allowbreak definable}, \texttt{Dist.exists\_\allowbreak iota\_\allowbreak definable\_\allowbreak bounded}: $\iota_{\gD}$ on a definable set without essential points, and its bound.
+\end{itemize}
 \end{rem}
 
 \begin{lem}\label{dis:supp:bound}

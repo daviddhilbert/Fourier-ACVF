@@ -25,9 +25,10 @@ A point `a` is not an essential point of `𝔡` if `𝔡` vanishes near `a` with
   `γ_a ∈ Γ(S⟨a⟩)` as an element of `(ext0 S a).Gam`.
 * `Dist.hasBoundedSupport_of_supportIn`: `supp 𝔡 ⊆ 𝔠(0, γ₀)` gives bounded support if some `γ ∈ Γ(S)` is `≤ γ₀`.
 
-Not proved here: the same statements for a definable set `A` of inessential
-points that is not contained in an open definable set of inessential points, and bounded support from
-`supp 𝔡 ⊆ 𝔠(0, γ₀)` when `γ₀` lies below every element of `Γ(S)`.
+The two remaining cases are proved in `BoundedRemark512`, from property (F): every definable set of inessential
+points lies in an open definable set of inessential points (`Dist.exists_iota_definable`), and
+`supp 𝔡 ⊆ 𝔠(0, γ₀)` gives bounded support for every `γ₀ ∈ Γ`, also below every element of `Γ(S)`
+(`Dist.hasBoundedSupport_of_inessential_outside_cBall`).
 -/
 
 set_option autoImplicit false
