@@ -1,18 +1,18 @@
 {
-  "proof_revision": "3abd25b24d8616d66234429eca1e61c4f40f1ec3",
+  "proof_revision": "9c6ec598b306b352eaa198b972775f2d27155118",
   "evidence": "The Lean build workflow (.github/workflows/lean.yml) builds the default targets and runs verification/AxiomAuditBounded.lean, which checks every theorem and definition of the modules of FourierSection2-6 imported by FourierACVFBounded: only propext, Classical.choice and Quot.sound occur. The blueprint links a declaration of this repository only if its module is imported by FourierACVFBounded; a declaration of a provider is linked at the provider's pinned revision, where that provider's own audit covers it. This documentation build reads the sources; it does not run Lean.",
   "pins": {
     "acvf_qe": "1018f7a36f0c2435e9146915ef7a0f60ba19dbd4",
     "diamond_integral": "3924de213bae694a226810b5ee5aa0db8d208dec",
     "fubini_theorems": "5b547c1ab198c59ca380993afb3a779579696a80",
-    "hilbert-mathlib": "3f3efa86f6dd85c00db1cb9a7ad242b1e0a49ecf",
+    "hilbert-mathlib": "cc6cace1f1b0b1319259318269ae39a800ad93a8",
     "integration_in_acvf": "7238c3863ef7ea65ab3c21bcb0982be4cac9728f",
     "special_transformations": "37e4dfacb293f38db28b2d8eca46a285eead3127"
   },
   "sha256": {
     "paper/fourier-acvf.tex": "34666a86beba8e9ab6f190e1fd4671099921a537486f10e6203aea610ae65457",
-    "lake-manifest.json": "0fd0724389d12b2c6c7de0920724da9be71909731743756bd1b61c0034b5cb0a",
-    "lakefile.toml": "2021fd6e43db454632983ffde3346fade04c2ab7b9cb49f2adb4d62413b5495f",
+    "lake-manifest.json": "8e765544c2e5b24e757d18236612d7f64573743d58967a33eafe57e82d20e354",
+    "lakefile.toml": "7480e4ede72310818d2adf89445466cb8d05bda4006a2fe13299ed09dd292faa",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "FourierACVF.lean": "02c5c24b3892d9c158b7ca32ac0d0e325f346f22e1e82c063628b958c1216a26",
     "FourierACVFBounded.lean": "2f59f035da73e2a85e293cf74cb13958942b110dd0c31261aba52430eb3297a8",
