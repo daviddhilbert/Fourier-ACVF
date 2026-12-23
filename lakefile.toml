@@ -19,7 +19,7 @@ rev = "1018f7a36f0c2435e9146915ef7a0f60ba19dbd4"
 [[require]]
 name = "hilbert-mathlib"
 git = "https://github.com/daviddhilbert/hilbert-mathlib.git"
-rev = "3f3efa86f6dd85c00db1cb9a7ad242b1e0a49ecf"
+rev = "cc6cace1f1b0b1319259318269ae39a800ad93a8"
 
 [[require]]
 name = "special_transformations"
